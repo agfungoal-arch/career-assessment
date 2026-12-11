@@ -592,7 +592,7 @@ function parentExtras(R) {
   out.push(section('p-qual', 'Quality and validity panel (counsellor only)', para('Soft flags only. None of these removes any answer. They lower the confidence dots. Thresholds are judgements, not validated cut-offs.'),
     P.flags.length ? h('table', null, h('tbody', null, [['Check', 'Part', 'Level', 'Detail']].concat(P.flags.map(f => [f.check, f.block, (f.level === 'red' ? 'RED' : f.level === 'amber' ? 'AMBER' : 'note'), f.detail])).map((r, i) => h('tr', null, r.map(c => h(i === 0 ? 'th' : 'td', null, c)))))) : para('No flags were raised.'),
     h('h3', null, 'Paradata (facts, not accusations)'), h('pre', null, JSON.stringify(P.paradata, null, 1)), R.arrivedByFile ? para('These results arrived by encrypted file, not by the server.') : null, R.extendedTime ? para('Extended time was used (x' + R.extendedTime + '). Timed results are not comparable with standard timing.') : null));
-  out.push(section('p-detail', 'Timed numbers and calculator (counsellor)', para('Quick block: ' + P.twin.timedCorrect + ' of ' + P.twin.timedTotal + ' right, against ' + P.twin.ladderCorrect + ' right on the matched ladder questions (' + P.twin.pairs + ' pairs). Gap ' + P.twin.gap + '. Read it as a hint of a time-pressure effect only if the gap is 3 or more and maths tension is 3.4 or more. The quick block comes second and eight pairs is a small sample.'),
+  out.push(section('p-detail', 'Timed numbers and calculator (counsellor)', P.twin.void ? para('Quick block: not used. A technical fault on the first version of the site could move a question on by itself in this timed block, so these answers are not reliable. The rest of the number results are unaffected.') : para('Quick block: ' + P.twin.timedCorrect + ' of ' + P.twin.timedTotal + ' right, against ' + P.twin.ladderCorrect + ' right on the matched ladder questions (' + P.twin.pairs + ' pairs). Gap ' + P.twin.gap + '. Read it as a hint of a time-pressure effect only if the gap is 3 or more and maths tension is 3.4 or more. The quick block comes second and eight pairs is a small sample.'),
     para('Calculator on: ' + P.calcGap.on[0] + ' of ' + P.calcGap.on[1] + ' right. Calculator off: ' + P.calcGap.off[0] + ' of ' + P.calcGap.off[1] + ' right. Maths avoidance mean ' + R.maths.avoid + '. Why answers go wrong: rushing ' + R.maths.attribution.rush + ', not understanding ' + R.maths.attribution.understand + ', nerves ' + R.maths.attribution.panic + ' (out of 5). State tension after the ladder: ' + P.state.tension + ' (0 to 10); effort ' + P.state.effort + ' (0 to 10).'),
     P.schoolGrade && (P.schoolGrade.now || P.schoolGrade.forecast) ? para('School maths grade: now ' + P.schoolGrade.now + ', forecast ' + P.schoolGrade.forecast + '.') : null,
     R.maths.skipped.length ? para('Skipped maths-feelings questions: ' + R.maths.skipped.join(', ') + '.') : null));
@@ -657,7 +657,7 @@ const DemoServer = (function () {
     DM1: { id: 'DM1', type: 'matrix_svg', spec: DEMO_SPECS.matrix1 }, DM2: { id: 'DM2', type: 'matrix_svg', spec: DEMO_SPECS.matrix2 },
     DL1: { id: 'DL1', type: 'mc', text: 'Demo ladder question 1 (level 1). Choose B.', options: mcOpts, calculator: true }, DL2: { id: 'DL2', type: 'mc', text: 'Demo ladder question 2 (level 1). Choose B.', options: mcOpts, calculator: false },
     DL3: { id: 'DL3', type: 'mc', text: 'Demo ladder question 3 (level 2). Choose B.', options: mcOpts, calculator: true }, DL4: { id: 'DL4', type: 'mc', text: 'Demo ladder question 4 (level 2). Choose B.', options: mcOpts, calculator: true },
-    DS1: { id: 'DS1', type: 'mc', text: 'Demo quick question 1. Choose B.', options: mcOpts, calculator: true }, DS2: { id: 'DS2', type: 'mc', text: 'Demo quick question 2. Choose B.', options: mcOpts, calculator: false },
+    DS1: { id: 'DS1', type: 'mc', text: 'Demo quick question 1. Choose B.', options: mcOpts, calculator: true }, DS2: { id: 'DS2', type: 'mc', text: 'Demo quick question 2. Choose B.', options: mcOpts, calculator: false }, DS3: { id: 'DS3', type: 'mc', text: 'Demo quick question 3. Choose B.', options: mcOpts, calculator: false },
     DR1: { id: 'DR1', type: 'likert5', text: 'Demo statement one. Pick any answer.', options: lik }, DR2: { id: 'DR2', type: 'likert5', text: 'Demo statement two.', options: lik }, DR3: { id: 'DR3', type: 'likert5', text: 'Demo statement three.', options: lik },
     CI1: { id: 'CI1', type: 'slider0_10', text: 'How tense did the demo puzzles feel? (0 = not at all, 10 = extremely)' }, CI2: { id: 'CI2', type: 'slider0_10', text: 'How hard did you try? (0 to 10)' },
     W1S1: { id: 'W1S1', type: 'faces5', text: 'How are you feeling right now?', options: ['Very low', 'Low', 'OK', 'Good', 'Very good'] }, W1S2: { id: 'W1S2', type: 'faces5', text: 'How are you feeling right now?', options: ['Very low', 'Low', 'OK', 'Good', 'Very good'] },
@@ -706,7 +706,7 @@ const DemoServer = (function () {
   };
   const sections = {
     D_MATRIX: { sitting: 1, mode: 'timed', limitSec: 90, itemIds: ['DM1', 'DM2'] }, D_LADDER: { sitting: 1, mode: 'soft', limitSec: 600, extraSec: 300, groupSize: 2, itemIds: ['DL1', 'DL2', 'DL3', 'DL4'] },
-    D_SPEED: { sitting: 1, mode: 'speeded', limitSec: 60, perItemSec: 8, itemIds: ['DS1', 'DS2'] }, D_CUBE: { sitting: 2, mode: 'timed', limitSec: 120, itemIds: ['DC1'] }
+    D_SPEED: { sitting: 1, mode: 'speeded', limitSec: 60, perItemSec: 8, itemIds: ['DS1', 'DS2', 'DS3'] }, D_CUBE: { sitting: 2, mode: 'timed', limitSec: 120, itemIds: ['DC1'] }
   };
   const sectionOf = {}; Object.keys(sections).forEach(k => sections[k].itemIds.forEach(i => (sectionOf[i] = k)));
   const sittingOf = {}; [1, 2, 3].forEach(n => steps[n].forEach(st => (st.itemIds || []).forEach(i => (sittingOf[i] = n)))); Object.keys(sections).forEach(k => sections[k].itemIds.forEach(i => (sittingOf[i] = sections[k].sitting)));
@@ -1097,7 +1097,7 @@ async function rSection(st) {
     counter.textContent = 'Question ' + Math.min(idx, total) + ' of ' + total;
     const it = makeItem(item, { onChange: () => ok.disabled = false });
     cur = { item, get: it.get, t0: performance.now() };
-    const ok = btn(queue.length === 1 ? 'Finish' : 'Next', () => { const v = it.get(); if (v === null) return; record(item, v); queue.shift(); afterAnswer(item); }, 'primary', { disabled: true });
+    const ok = btn(queue.length === 1 ? 'Finish' : 'Next', () => { const v = it.get(); if (v === null || queue[0] !== item) return; cancelAnimationFrame(raf); record(item, v); queue.shift(); afterAnswer(item); }, 'primary', { disabled: true });
     const buttons = [ok];
     if (mode === 'soft') buttons.push(btn(skippedOnce.has(item.id) ? 'Leave blank' : 'Skip for now', () => { if (skippedOnce.has(item.id)) { record(item, null); queue.shift(); afterAnswer(item); } else { skippedOnce.add(item.id); queue.shift(); const lvlEnd = groupEnd(item); queue.splice(lvlEnd, 0, item); draw(); } }, 'secondary'));
     const calc = item.calculator ? calculator() : null;
@@ -1119,8 +1119,9 @@ async function rSection(st) {
   async function finishSection() { await finish(); area.replaceChildren(h('div', { class: 'card' }, h('h2', null, 'That part is finished'), para('Your answers are saved.')), btn('Continue', () => endSection(st), 'primary')); }
   function speededBar(item, okBtn) {
     const dur = r.perItemMs, fill = h('div', { class: 'timebar-fill' }), bar = h('div', { class: 'timebar', role: 'img', 'aria-label': 'Time left for this question' }, fill);
-    area.prepend(bar); const t0 = performance.now();
-    const tick = () => { if (over || paused) return; const f = 1 - (performance.now() - t0) / dur; fill.style.width = Math.max(0, f * 100) + '%'; if (f <= 0) { const v = cur.get(); record(item, v); queue.shift(); afterAnswer(item); return; } raf = requestAnimationFrame(tick); };
+    cancelAnimationFrame(raf); area.prepend(bar); const t0 = performance.now();
+    // each question has its own clock; a clock left over from an earlier question must never move the current one on
+    const tick = () => { if (over || paused || !cur || cur.item !== item || queue[0] !== item) return; const f = 1 - (performance.now() - t0) / dur; fill.style.width = Math.max(0, f * 100) + '%'; if (f <= 0) { const v = cur.get(); record(item, v); queue.shift(); afterAnswer(item); return; } raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick);
   }
   draw();
