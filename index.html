@@ -1077,7 +1077,7 @@ async function rSection(st) {
     await finish();
     show(h('h1', null, 'Time is up for this part'), para('Well done. Your answers are saved.'), btn('Continue', () => endSection(st), 'primary'));
   }
-  async function softPrompt() { paused = true; area.replaceChildren(h('h1', { tabindex: '-1' }, 'You have used 20 minutes'), h('div', { class: 'card' }, para('You can stop here, or finish the remaining questions. You have up to 10 more minutes.')), h('div', { class: 'row' }, btn('Finish the remaining questions', () => { paused = false; draw(); }, 'primary'), btn('Stop here', async () => { await finish(); endSection(st); }, 'secondary'))); }
+  async function softPrompt() { paused = true; area.replaceChildren(h('h1', { tabindex: '-1' }, 'You have used about ' + Math.round((r.remainingMs + (r.visibleMs || 0)) / 60000) + ' minutes'), h('div', { class: 'card' }, para('You can stop here, or finish the remaining questions. You have up to ' + Math.round(r.extraMs / 60000) + ' more minutes.')), h('div', { class: 'row' }, btn('Finish the remaining questions', () => { paused = false; draw(); }, 'primary'), btn('Stop here', async () => { await finish(); endSection(st); }, 'secondary'))); }
   function record(item, v, force) { const rt = Math.round(performance.now() - cur.t0); A.save.put(item.id, v === null ? { v: null, skipped: true, rt, scr: 1 } : { v, rt, scr: 1 }); answered[item.id] = 1; }
   async function doPause() {
     if (paused || over) return; const item = cur && cur.item; const pr = await A.api.call('pause', { n: S.n, sectionId: st.id, voidItem: item && item.id });
