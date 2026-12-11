@@ -786,7 +786,7 @@ const DemoServer = (function () {
 const S = A.S; S.answers = {}; S.n = null;
 const main = () => document.getElementById('main');
 function show(...nodes) {
-  const m = main(); m.replaceChildren(...nodes);
+  const m = main(); m.replaceChildren(...nodes.filter(n => n != null && n !== false));
   const hd = m.querySelector('h1'); if (hd) { hd.setAttribute('tabindex', '-1'); hd.focus({ preventScroll: false }); }
   window.scrollTo(0, 0);
 }
