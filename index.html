@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Career guidance test</title>
+<style>
+:root{--ink:#1b1b1b;--bg:#fbfaf7;--card:#fff;--line:#c9c6bd;--blue:#1f5fa8;--blue-d:#143f73;--orange:#b85400;--grey:#5b5b5b;--ok:#0b6b2f;--no:#9b1c1c}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Verdana,sans-serif;letter-spacing:.01em}
+body.easy-font{font-family:Verdana,Tahoma,"Trebuchet MS",sans-serif;letter-spacing:.06em;word-spacing:.12em;line-height:1.8}
+.skip-link{position:absolute;left:-999px;top:0;background:#000;color:#fff;padding:.6rem 1rem;z-index:99}.skip-link:focus{left:0}
+header.top{display:flex;gap:.75rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.6rem 1rem;background:#fff;border-bottom:2px solid var(--line)}
+header.top .brand{font-weight:700}
+header.top .tools{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+#saving{font-size:.9rem;color:var(--grey)}
+#demobanner{background:#ffe08a;color:#3a2a00;border-bottom:3px solid #8a6500;padding:.6rem 1rem;font-weight:700;text-align:center}
+#offline{background:#fde7e7;color:#5c0d0d;border-bottom:3px solid var(--no);padding:.6rem 1rem;text-align:center;font-weight:700}
+main{max-width:56rem;margin:0 auto;padding:1rem 1rem 4rem}
+h1{font-size:1.75rem;line-height:1.25;margin:1rem 0}
+h1.sub{font-size:1.4rem}
+h2{font-size:1.35rem}h3{font-size:1.15rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.25rem;margin:1rem 0}
+.card.support{border:3px solid var(--blue)}
+.notice{background:#eef4fb;border-left:5px solid var(--blue);padding:.6rem 1rem;margin:1rem 0}
+.hint{color:var(--grey);font-size:.95rem}
+.error{color:var(--no);font-weight:700;min-height:1.6em}
+.row{display:flex;gap:.75rem;flex-wrap:wrap;margin:1rem 0}
+.btn{font:inherit;min-height:48px;min-width:48px;padding:.55rem 1.1rem;border-radius:8px;border:2px solid var(--blue);background:#fff;color:var(--blue-d);cursor:pointer;font-weight:600}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.small{min-height:44px;padding:.3rem .8rem;font-size:1rem}
+.btn.link{border:0;background:none;text-decoration:underline;color:var(--blue-d)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:hover:not(:disabled){filter:brightness(.93)}
+:focus-visible{outline:4px solid #ff9f1c;outline-offset:2px}
+input[type=text]{font:inherit;width:100%;padding:.7rem;border:2px solid var(--grey);border-radius:8px;min-height:48px}
+.lbl{display:block;font-weight:700;margin:.5rem 0 .25rem}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset.item{border-bottom:1px solid var(--line);padding:1rem 0}
+legend.q{font-weight:600;margin-bottom:.5rem;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.opts{display:flex;gap:.5rem;flex-wrap:wrap}
+.opt{display:flex;align-items:center;gap:.5rem;border:2px solid var(--line);border-radius:8px;padding:.5rem .8rem;min-height:48px;cursor:pointer;background:#fff;flex:1 1 9rem}
+.opt:has(input:checked){border-color:var(--blue);background:#e6effa;box-shadow:inset 0 0 0 2px var(--blue)}
+.opt:has(input:focus-visible){outline:4px solid #ff9f1c;outline-offset:2px}
+.opt input{width:1.3rem;height:1.3rem;flex:none}
+.opts.mc,.opts.fc,.opts.scale3{flex-direction:column}
+.opts.mc .opt,.opts.fc .opt{flex:none}
+.opts.fc .opt{padding:1rem}
+.letter{font-weight:700}
+.num{display:inline-block;min-width:1.2em;font-weight:700}
+fieldset.skipped{opacity:.7}
+fieldset.skipped legend::after{content:" (skipped)";font-weight:400;color:var(--grey)}
+.skip{margin-top:.5rem;font:inherit;font-size:.95rem;border:0;background:none;text-decoration:underline;color:var(--grey);cursor:pointer;min-height:44px}
+.matrix{width:min(100%,22rem);height:auto;display:block;margin:.5rem 0 1rem}
+.matrix-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.matrix-opts .opt,.cube-opts .opt{flex-direction:column;padding:.4rem;align-items:center}
+.opt-cell{width:100%;max-width:6.5rem;height:auto}
+.cube-opts{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+.cubes{width:100%;max-width:9rem;height:auto}
+.cube-target{background:#fff;border:2px solid var(--grey);border-radius:8px;padding:.5rem;width:min(100%,14rem);margin-bottom:1rem}
+.cube-target .cubes{max-width:11rem;margin:0 auto;display:block}
+.cap{font-weight:700;text-align:center}
+.qa{display:flex;gap:1.5rem;flex-wrap:wrap;align-items:flex-start}.qcol{flex:1 1 20rem;min-width:0}
+.calc{background:#f1f0ec;border:2px solid var(--grey);border-radius:10px;padding:.6rem;width:15rem}
+.calc-display{display:block;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:.4rem .6rem;font:700 1.6rem/1.2 ui-monospace,monospace;text-align:right;min-height:3rem;overflow:hidden}
+.calc-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:.5rem}
+.calc-key{min-height:48px;font:700 1.2rem inherit;border:2px solid var(--grey);background:#fff;border-radius:8px;cursor:pointer}.calc-key.op{background:#dbe7f6}
+.secbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem 0;border-bottom:2px solid var(--line);flex-wrap:wrap;position:sticky;top:0;background:var(--bg);z-index:5}
+.timer{font:700 1.25rem ui-monospace,monospace}
+.timebar{height:14px;background:#e4e1d8;border-radius:7px;overflow:hidden;margin:.5rem 0 1rem;border:1px solid var(--grey)}
+.timebar-fill{height:100%;width:100%;background:var(--blue)}
+.timebar-fill.demo{width:60%}
+.big{font:700 2.2rem ui-monospace,monospace;text-align:center}
+.feedback{margin:1rem 0;padding:.75rem 1rem;border-left:6px solid var(--grey);background:#f3f3f3}
+.feedback.ok{border-color:var(--ok)}.feedback.no{border-color:var(--no)}
+.practice-banner{display:inline-block;background:#e7e2f5;border:1px solid #6a5aa6;padding:.15rem .6rem;border-radius:6px;font-weight:700;margin-bottom:.5rem}
+.slider{display:flex;gap:1rem;align-items:center}.slider input{flex:1;min-height:44px}.slider-out{min-width:2rem;font-weight:700}
+textarea{width:100%;font:inherit;padding:.6rem;border:2px solid var(--grey);border-radius:8px}
+.attribution{border-left:6px solid var(--blue)}.attribution-foot{margin-top:1.5rem}
+.sits{list-style:none;padding:0}.sit h2{margin:0 0 .25rem}
+.progress{color:var(--grey);font-weight:600}
+details.gloss{margin:.25rem 0 .5rem;font-size:.95rem}
+.tick{display:block;margin:.6rem 0}.tick input{width:1.3rem;height:1.3rem}
+/* report */
+.report h2{border-bottom:3px solid var(--blue);padding-bottom:.25rem;margin-top:2rem}
+.chart{margin:1.25rem 0;padding:1rem;background:#fff;border:1px solid var(--line);border-radius:10px}
+.chart-svg{width:100%;height:auto;max-width:42rem;display:block}.chart-svg.hex{max-width:20rem}
+.not{background:#fff4e5;border-left:5px solid var(--orange);padding:.4rem .8rem;margin:.5rem 0}
+.dots{letter-spacing:.15em;color:var(--blue-d);white-space:nowrap}.dots-w{letter-spacing:0;font-size:.85rem;color:var(--grey)}
+.dotchip{margin-right:1rem;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}th{background:#f1f0ec}
+.fam{border-top:1px solid var(--line);padding:.6rem 0}.minis{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem}.mini{display:flex;align-items:center;gap:.35rem;font-size:.9rem}.mini-b{display:inline-block;width:6rem;height:10px;background:#e4e1d8;border:1px solid var(--grey)}.mini-f{display:block;height:100%;background:var(--blue)}
+.tag{font-size:.8rem;border:1px solid var(--grey);border-radius:999px;padding:0 .5rem}.tag.se{border-color:var(--orange);color:var(--orange)}.gate{font-size:.9rem;color:var(--grey)}
+.two{display:flex;flex-wrap:wrap;gap:1rem}.verdict{font-size:1.3rem}.demo-note{background:#ffe08a;padding:.5rem 1rem;font-weight:700;border:2px solid #8a6500}
+pre{white-space:pre-wrap;background:#f1f0ec;padding:.5rem;font-size:.85rem}
+@media (max-width:640px){.matrix-opts{grid-template-columns:repeat(4,1fr)}.cube-opts{grid-template-columns:repeat(3,1fr)}.calc{width:100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header.top,.noprint,#demobanner,#offline,.btn{display:none!important}body{background:#fff;font-size:11pt}.chart{break-inside:avoid}details.tbl,details.tbl>*{display:block}.rsec{break-before:auto}}
+
+/* registration, start screen, footer, sample */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.field{margin:.8rem 0}.field input,.field select{width:100%;max-width:34rem;font:inherit;padding:.6rem .7rem;border:2px solid #6b6b6b;border-radius:6px;background:#fff;min-height:44px}
+.field input[aria-invalid=true],.field select[aria-invalid=true]{border-color:var(--no);background:#fff6f6}
+.field input:focus,.field select:focus,.btn:focus-visible,summary:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.req{font-weight:400;color:var(--grey);font-size:.9em}.optl{font-weight:400;color:var(--grey);font-size:.9em}
+fieldset.card{margin:1rem 0}fieldset.card legend{font-weight:700;padding:0 .4rem;font-size:1.1rem}
+.error{color:var(--no);font-weight:600;margin:.25rem 0;min-height:0}.error:empty{display:none}
+.error-summary{border:3px solid var(--no);background:#fff6f6;padding:.6rem 1rem;border-radius:8px;font-weight:700}.error-summary:empty{display:none}
+.code{font-size:1.9rem;font-weight:800;letter-spacing:.04em;background:#eef4fb;border:2px dashed var(--blue-d);border-radius:10px;padding:1rem;text-align:center;user-select:all;word-break:break-word}
+.poc{background:#fff3cd;border:2px solid #b8860b;color:#4a3500;padding:.5rem .8rem;border-radius:8px;font-size:.95rem}
+.foot{max-width:60rem;margin:2rem auto 1rem;padding:0 1rem;font-size:.85rem;color:#444;border-top:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:.5rem}
+@media print{.foot{display:block}}
+.field .hint{margin:.1rem 0 .3rem}
+
+</style>
+</head>
+<body>
+<script src="config.js"></script>
+<a class="skip-link" href="#main">Skip to the content</a>
+<div id="demobanner" role="status" hidden>DEMO MODE: nothing is sent anywhere. The questions are invented and the key is a mock. Invite code: DEMO-INVITE. Resume code: demo. For a finished sample report add &amp;sample=1 to the address.</div>
+<div id="offline" role="alert" hidden>We cannot reach the server. Your answers are kept on this device and will be sent when the connection is back.</div>
+<header class="top"><span class="brand"><img id="brandlogo" alt="" hidden height="28"> <span id="brandname">MentoraVibes Career Assessment</span></span><span class="tools"><span id="saving" role="status" aria-live="polite"></span><button type="button" class="btn small" id="fontbtn" aria-pressed="false">Easy-read font</button><button type="button" class="btn small" id="stopbtn" hidden>Stop for now</button></span></header>
+<main id="main" tabindex="-1"><noscript>This test needs JavaScript. Please turn it on in your browser.</noscript></main>
+<footer class="foot"><p><strong>Proof of concept. Not for clinical or commercial use.</strong> An unvalidated guidance tool: not a diagnosis, not an IQ test. Parent or guardian consent is required for under-18s.</p><p>Interests: O*NET&reg; Interest Profiler Short Form, U.S. Department of Labor, Employment and Training Administration, used under <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener">CC BY-ND 4.0</a>. Personality items: IPIP (public domain).</p></footer>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<script>
+/* core.js - utilities, server API, autosave queue, device and paradata. No instrument content lives in this file. */
+'use strict';
+const A = { cfg: window.CAREER_CONFIG || {}, demo: /[?&]demo=1\b/.test(location.search), sample: /[?&]sample=1\b/.test(location.search), S: {}, brand: { name: 'MentoraVibes Career Assessment', logo: '', accent: '', contact: '', privacy: '' } };
+
+// ---------------------------------------------------------------------------------------------- DOM helpers
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in (attrs || {})) {
+    const v = attrs[k];
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;          // only used with fixed strings, never with server or user text
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'dataset') Object.assign(e.dataset, v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat(Infinity)) if (kid !== null && kid !== undefined && kid !== false) e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return e;
+}
+const svgNS = 'http://www.w3.org/2000/svg';
+function s(tag, attrs, ...kids) {
+  const e = document.createElementNS(svgNS, tag);
+  for (const k in (attrs || {})) if (attrs[k] !== null && attrs[k] !== undefined) e.setAttribute(k, attrs[k]);
+  for (const kid of kids.flat(Infinity)) if (kid) e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return e;
+}
+/** Plain text with **bold** only. Everything else is shown as text, so server wording cannot inject markup. */
+function md(text) {
+  const frag = document.createDocumentFragment();
+  String(text).split(/\*\*/).forEach((part, i) => { if (part) frag.append(i % 2 ? h('strong', null, part) : document.createTextNode(part)); });
+  return frag;
+}
+function para(text, cls) { return h('p', { class: cls || '' }, md(text)); }
+function announce(msg) { const l = document.getElementById('live'); if (l) { l.textContent = ''; setTimeout(() => (l.textContent = msg), 30); } }
+function mmss(ms) { const t = Math.max(0, Math.round(ms / 1000)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ---------------------------------------------------------------------------------------------- server API
+A.api = {
+  /** One call. Retries network errors with back-off; returns {ok:false,error:'network'} if all fail. */
+  async call(action, data, opts) {
+    opts = opts || {};
+    const body = JSON.stringify(Object.assign({ action, pass: A.S.pass }, data || {}));
+    if (A.demo) return DemoServer.call(JSON.parse(body));
+    if (!A.cfg.serverUrl) return { ok: false, error: 'not_configured' };
+    const tries = opts.tries || 3;
+    for (let i = 0; i < tries; i++) {
+      try {
+        const r = await fetch(A.cfg.serverUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, keepalive: !!opts.keepalive });
+        const j = await r.json();
+        A.setOnline(true); return j;
+      } catch (e) { A.setOnline(false); if (i < tries - 1) await sleep(1000 * Math.pow(2, i)); }
+    }
+    return { ok: false, error: 'network' };
+  }
+};
+A.online = true;
+A.setOnline = function (on) {
+  A.online = on;
+  const b = document.getElementById('offline');
+  if (b) b.hidden = on;
+};
+
+// ---------------------------------------------------------------------------------------------- local cache and autosave queue
+const LS = {
+  key(k) { const per = (k === 'answers' || k === 'pending') ? (A.S.rid || 'x') + '_' : ''; return 'ca1_' + (A.demo ? 'demo_' : '') + per + k; },
+  get(k, d) { try { const v = localStorage.getItem(this.key(k)); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(this.key(k), JSON.stringify(v)); } catch (e) { /* storage may be full or blocked: the server copy still exists */ } },
+  del(k) { try { localStorage.removeItem(this.key(k)); } catch (e) { } }
+};
+A.save = {
+  pending: {}, step: null, timer: null, busy: false, sectionId: null, vis: 0, closedSection: null,
+  /** Queue answers; they are written to the cache at once and to the server within about a second. */
+  put(id, rec, n) {
+    this.pending[id] = rec;
+    const all = LS.get('answers', {}); all[id] = rec; LS.set('answers', all);
+    LS.set('pending', this.pending);
+    clearTimeout(this.timer); this.timer = setTimeout(() => this.flush(n), 900);
+    A.S.answers[id] = rec;
+  },
+  async flush(n, force) {
+    n = n || A.S.n; if (!n || this.busy) return { ok: true };
+    const ids = Object.keys(this.pending);
+    if (!ids.length && !force && !this.step && !this.sectionId) return { ok: true };
+    this.busy = true; setSaving(true);
+    const batch = {}; ids.forEach(i => (batch[i] = this.pending[i]));
+    const r = await A.api.call('save', { n, answers: batch, step: this.step, para: A.para.snapshot(), sectionId: this.sectionId, vis: this.vis, sectionClosed: this.closedSection, localTime: new Date().toString() });
+    this.busy = false; setSaving(false);
+    if (r.ok) { ids.forEach(i => { if (this.pending[i] === batch[i]) delete this.pending[i]; }); LS.set('pending', this.pending); this.closedSection = null; if (r.signals) A.onSignals && A.onSignals(r.signals); if (Object.keys(this.pending).length) this.timer = setTimeout(() => this.flush(n), 300); }
+    else { if (r.error === 'locked') return r; this.retry(n); }
+    return r;
+  },
+  retry(n) { clearTimeout(this.timer); this.fails = (this.fails || 0) + 1; this.timer = setTimeout(() => { this.flush(n, true); }, Math.min(30000, 2000 * this.fails)); },
+  reset() { this.pending = {}; this.step = null; this.sectionId = null; this.vis = 0; }
+};
+function setSaving(on) { const e = document.getElementById('saving'); if (e) { e.textContent = on ? 'Saving...' : 'Saved'; } }
+window.addEventListener('online', () => { A.save.flush(A.S.n, true); });
+
+// ---------------------------------------------------------------------------------------------- paradata (switching away from the page)
+A.para = {
+  tabAways: 0, hiddenMs: 0, hiddenAt: null,
+  snapshot() { return { tabAways: this.tabAways, hiddenMs: this.hiddenMs + (this.hiddenAt ? Date.now() - this.hiddenAt : 0) }; },
+  init() {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') { this.tabAways++; this.hiddenAt = Date.now(); if (A.S.n) A.save.flush(A.S.n, true); }
+      else if (this.hiddenAt) { this.hiddenMs += Date.now() - this.hiddenAt; this.hiddenAt = null; }
+    });
+    window.addEventListener('pagehide', () => { if (A.S.n && !A.demo && A.cfg.serverUrl && Object.keys(A.save.pending).length) A.api.call('save', { n: A.S.n, answers: A.save.pending, step: A.save.step, para: this.snapshot(), sectionId: A.save.sectionId, vis: A.save.vis }, { keepalive: true, tries: 1 }); });
+  }
+};
+A.deviceId = function () { return [navigator.userAgent.replace(/\d+(\.\d+)*/g, '').slice(0, 60), screen.width + 'x' + screen.height, Intl.DateTimeFormat().resolvedOptions().timeZone].join('|'); };
+
+/* render.js - item rendering: matrices and cubes drawn from specs, rating scales, choices, calculator. */
+'use strict';
+
+// ---------------------------------------------------------------------------------------------- matrix cells (Appendix A geometry)
+const MX = { R: { S: 8, M: 13, L: 19 }, POS: { 1: [[0, 0]], 2: [[-22, 0], [22, 0]], 3: [[0, -22], [-22, 16], [22, 16]] } };
+function shapePath(shape, r, rot) {
+  if (shape === 'circle') return null;
+  if (shape === 'square') return [[-r, -r], [r, -r], [r, r], [-r, r]];
+  const pts = [0, 120, 240].map(a => { const t = (a + (rot || 0) - 90) * Math.PI / 180; return [r * Math.cos(t), r * Math.sin(t)]; });   // rot 0 = apex up, clockwise
+  return pts;
+}
+function drawCell(cell, size, uid) {
+  const g = s('g');
+  if (!cell) { g.append(s('rect', { x: 2, y: 2, width: 96, height: 96, fill: '#fff', stroke: '#000', 'stroke-width': 2 }), s('text', { x: 50, y: 62, 'text-anchor': 'middle', 'font-size': 40, 'font-weight': 700, fill: '#000' }, '?')); return g; }
+  g.append(s('rect', { x: 1, y: 1, width: 98, height: 98, fill: '#fff', stroke: '#000', 'stroke-width': 2 }));
+  const r = MX.R[cell.size];
+  MX.POS[cell.count].forEach(([dx, dy], k) => {
+    const id = 'hatch' + uid;
+    const grp = s('g', { transform: `translate(${50 + dx},${50 + dy})` });
+    const fill = cell.fill === 'solid' ? '#000' : cell.fill === 'stripes' ? `url(#${id})` : '#fff';
+    if (cell.shape === 'circle') grp.append(s('circle', { r, fill, stroke: '#000', 'stroke-width': 3 }));
+    else grp.append(s('polygon', { points: shapePath(cell.shape, cell.shape === 'square' ? r : r, cell.rot).map(p => p.join(',')).join(' '), fill, stroke: '#000', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+    g.append(grp);
+  });
+  return g;
+}
+let uidN = 0;
+function hatchDefs(id) {   // 45-degree black hatch, 2-unit lines, 6-unit spacing (screen angle, not rotated with shapes)
+  return s('defs', null, s('pattern', { id: 'hatch' + id, width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, s('rect', { width: 6, height: 6, fill: '#fff' }), s('rect', { width: 2, height: 6, fill: '#000' })));
+}
+function matrixSvg(spec) {
+  const id = ++uidN, W = 3 * 100 + 2 * 6;
+  const svg = s('svg', { viewBox: `0 0 ${W} ${W}`, class: 'matrix', role: 'img', 'aria-label': 'A three by three grid of shapes with the bottom right piece missing. Choose the piece that completes the pattern. The rules work along each row.' }, hatchDefs(id));
+  spec.grid.forEach((row, r) => row.forEach((cell, c) => { const g = drawCell(cell, 100, id); g.setAttribute('transform', `translate(${c * 106},${r * 106})`); svg.append(g); }));
+  return svg;
+}
+function optionCellSvg(cell) {
+  const id = ++uidN;
+  return s('svg', { viewBox: '0 0 100 100', class: 'opt-cell', 'aria-hidden': 'true' }, hatchDefs(id), drawCell(cell, 100, id));
+}
+
+// ---------------------------------------------------------------------------------------------- cubes (Appendix B projection)
+function cubesSvg(cubes, label) {
+  const sz = 24, c30 = Math.cos(Math.PI / 6);
+  const P = (x, y, z) => [(x - y) * c30 * sz, (x + y) * 0.5 * sz - z * sz];
+  const order = cubes.slice().sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]));
+  const polys = [];
+  let minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+  const add = (pts, fill) => { polys.push([pts.map(p => P(...p)), fill]); };
+  order.forEach(([x, y, z]) => {
+    add([[x, y, z + 1], [x + 1, y, z + 1], [x + 1, y + 1, z + 1], [x, y + 1, z + 1]], '#E8E8E8');           // top
+    add([[x, y + 1, z], [x + 1, y + 1, z], [x + 1, y + 1, z + 1], [x, y + 1, z + 1]], '#C0C0C0');           // +y face (screen left)
+    add([[x + 1, y, z], [x + 1, y + 1, z], [x + 1, y + 1, z + 1], [x + 1, y, z + 1]], '#9A9A9A');           // +x face (screen right)
+  });
+  polys.forEach(([pts]) => pts.forEach(([px, py]) => { minx = Math.min(minx, px); maxx = Math.max(maxx, px); miny = Math.min(miny, py); maxy = Math.max(maxy, py); }));
+  const pad = 6, svg = s('svg', { viewBox: `${minx - pad} ${miny - pad} ${maxx - minx + 2 * pad} ${maxy - miny + 2 * pad}`, class: 'cubes', role: 'img', 'aria-label': label });
+  polys.forEach(([pts, fill]) => svg.append(s('polygon', { points: pts.map(p => p.join(',')).join(' '), fill, stroke: '#000', 'stroke-width': 2, 'stroke-linejoin': 'round' })));
+  return svg;
+}
+
+// ---------------------------------------------------------------------------------------------- calculator (basic, no memory keys)
+function calculator() {
+  let acc = null, op = null, cur = '0', fresh = true;
+  const out = h('output', { class: 'calc-display', 'aria-live': 'off', 'aria-label': 'Calculator display' }, '0');
+  const show = () => { out.textContent = cur; };
+  const compute = (a, b, o) => o === '+' ? a + b : o === '-' ? a - b : o === '*' ? a * b : o === '/' ? (b === 0 ? NaN : a / b) : b;
+  const fmt = v => isFinite(v) ? String(parseFloat(v.toPrecision(10))) : 'Error';
+  function press(k) {
+    if (/\d/.test(k)) { cur = fresh || cur === '0' ? k : cur + k; fresh = false; }
+    else if (k === '.') { if (fresh) { cur = '0.'; fresh = false; } else if (!cur.includes('.')) cur += '.'; }
+    else if (k === 'C') { acc = null; op = null; cur = '0'; fresh = true; }
+    else if (k === 'B') { cur = cur.length > 1 && !fresh ? cur.slice(0, -1) : '0'; }
+    else if ('+-*/'.includes(k)) { if (op && !fresh) { acc = compute(acc, parseFloat(cur), op); cur = fmt(acc); } else acc = parseFloat(cur); op = k; fresh = true; }
+    else if (k === '=') { if (op) { acc = compute(acc, parseFloat(cur), op); cur = fmt(acc); op = null; fresh = true; } }
+    if (cur === 'Error') { acc = null; op = null; fresh = true; }
+    show();
+  }
+  const keys = [['7', '8', '9', '/'], ['4', '5', '6', '*'], ['1', '2', '3', '-'], ['0', '.', '=', '+'], ['C', 'B']];
+  const label = { '/': 'divide', '*': 'times', '-': 'minus', '+': 'plus', '=': 'equals', C: 'clear', B: 'delete', '.': 'point' };
+  const sym = { '/': '÷', '*': '×', '-': '−', B: '⌫' };
+  const pad = h('div', { class: 'calc-pad' }, keys.flat().map(k => h('button', { type: 'button', class: 'calc-key' + ('+-*/='.includes(k) ? ' op' : ''), 'aria-label': label[k] || k, onclick: () => press(k) }, sym[k] || k)));
+  const el = h('div', { class: 'calc', role: 'group', 'aria-label': 'Calculator', tabindex: '-1' }, out, pad);
+  el.addEventListener('keydown', e => { const k = e.key === 'Enter' ? '=' : e.key === 'Backspace' ? 'B' : e.key === 'Escape' ? 'C' : e.key; if (/^[\d.+\-*\/=CB]$/.test(k) && e.target.tagName !== 'BUTTON') { e.preventDefault(); press(k); } });
+  return el;
+}
+
+// ---------------------------------------------------------------------------------------------- items
+let radioN = 0;
+/** Returns {el, get(), set(v), skip(), focus()} for one item. */
+function makeItem(item, opt) {
+  opt = opt || {};
+  const name = 'r' + (++radioN), t = item.type;
+  const onChange = opt.onChange || (() => { });
+  const fs = h('fieldset', { class: 'item item-' + t, dataset: { id: item.id } });
+  let getter = () => null, setter = () => { }, focusEl = null, skipped = false;
+  const legendText = (item.stem === 'I ...' && !item.no_stem && !opt.hideStem ? 'I ... ' : '') + (item.text || '');
+  if (t !== 'forced_choice' && t !== 'matrix_svg' && t !== 'cube_rotation_svg' && t !== 'mc') fs.append(h('legend', { class: 'q' }, legendText));
+  if (item.gloss) fs.append(h('details', { class: 'gloss' }, h('summary', null, 'Word help'), h('ul', null, Object.entries(item.gloss).map(([w, d]) => h('li', null, h('strong', null, w), ': ' + d)))));
+
+  function radios(opts, valueOf, labelOf, cls) {
+    const wrap = h('div', { class: 'opts ' + (cls || ''), role: 'radiogroup' });
+    opts.forEach((o, i) => {
+      const id = name + '_' + i, v = valueOf(o, i);
+      const inp = h('input', { type: 'radio', name, id, value: String(v) });
+      inp.addEventListener('change', () => { skipped = false; fs.classList.remove('skipped'); onChange(getter()); });
+      wrap.append(h('label', { for: id, class: 'opt' }, inp, h('span', { class: 'opt-text' }, labelOf(o, i))));
+    });
+    return wrap;
+  }
+  const getRadio = conv => () => { const c = fs.querySelector('input[type=radio]:checked'); return c ? conv(c.value) : null; };
+  const setRadio = v => { fs.querySelectorAll('input[type=radio]').forEach(r => { r.checked = String(r.value) === String(v); }); };
+
+  if (t === 'likert5' || t === 'tension5' || t === 'faces5') {
+    fs.append(radios(item.options, (o, i) => i + 1, (o, i) => h('span', null, h('span', { class: 'num', 'aria-hidden': 'true' }, i + 1), ' ', o), 'scale5'));
+    getter = getRadio(Number); setter = setRadio;
+  } else if (t === 'onet5') {
+    fs.append(radios(item.options, o => o.value, o => o.text, 'scale5'));
+    getter = getRadio(Number); setter = setRadio;
+  } else if (t === 'choice') {
+    fs.append(radios(item.options, (o, i) => i + 1, o => o, 'scale3'));
+    getter = getRadio(Number); setter = setRadio;
+  } else if (t === 'forced_choice') {
+    fs.append(h('legend', { class: 'sr-only' }, 'Choose one of the two'));
+    fs.append(radios(item.options, o => o.letter, o => h('span', null, h('span', { class: 'letter' }, o.letter), ' ', o.text), 'fc'));
+    getter = getRadio(String); setter = setRadio;
+  } else if (t === 'mc') {
+    fs.append(h('legend', { class: 'q' }, item.text));
+    fs.append(radios(item.options, o => o.letter, o => h('span', null, h('span', { class: 'letter' }, o.letter + '.'), ' ' + o.text), 'mc'));
+    getter = getRadio(String); setter = setRadio;
+  } else if (t === 'matrix_svg') {
+    fs.append(h('legend', { class: 'q' }, 'Which piece completes the pattern?'), matrixSvg(item.spec));
+    const wrap = h('div', { class: 'opts matrix-opts', role: 'radiogroup' });
+    item.spec.options.forEach(o => {
+      const id = name + o.letter, inp = h('input', { type: 'radio', name, id, value: o.letter });
+      inp.addEventListener('change', () => onChange(getter()));
+      wrap.append(h('label', { for: id, class: 'opt cell-opt', 'aria-label': 'Choice ' + o.letter }, inp, optionCellSvg(o.cell), h('span', { class: 'letter' }, o.letter)));
+    });
+    fs.append(wrap); getter = getRadio(String); setter = setRadio;
+  } else if (t === 'cube_rotation_svg') {
+    fs.append(h('legend', { class: 'q' }, 'Which picture shows the same shape, turned around?'), h('div', { class: 'cube-target' }, h('div', { class: 'cap' }, 'Target'), cubesSvg(item.spec.target, 'Target shape made of ' + item.spec.target.length + ' cubes')));
+    const wrap = h('div', { class: 'opts cube-opts', role: 'radiogroup' });
+    item.spec.options.forEach(o => {
+      const id = name + o.letter, inp = h('input', { type: 'radio', name, id, value: o.letter });
+      inp.addEventListener('change', () => onChange(getter()));
+      wrap.append(h('label', { for: id, class: 'opt cell-opt', 'aria-label': 'Choice ' + o.letter }, inp, cubesSvg(o.cubes, 'Choice ' + o.letter), h('span', { class: 'letter' }, o.letter)));
+    });
+    fs.append(wrap); getter = getRadio(String); setter = setRadio;
+  } else if (t === 'slider0_10') {
+    const out = h('output', { class: 'slider-out' }, '-'), inp = h('input', { type: 'range', min: 0, max: 10, step: 1, 'aria-valuetext': 'not moved' });
+    let touched = false;
+    inp.addEventListener('input', () => { touched = true; out.textContent = inp.value; inp.setAttribute('aria-valuetext', inp.value + ' out of 10'); onChange(Number(inp.value)); });
+    fs.append(h('div', { class: 'slider' }, inp, out));
+    getter = () => touched ? Number(inp.value) : null; setter = v => { if (v !== null && v !== undefined) { inp.value = v; out.textContent = v; touched = true; } }; focusEl = inp;
+  } else if (t === 'open') {
+    const ta = h('textarea', { rows: 4, maxlength: 1500, 'aria-label': item.text });
+    ta.addEventListener('input', () => onChange(ta.value));
+    fs.append(ta); getter = () => ta.value.trim() || null; setter = v => { ta.value = v || ''; }; focusEl = ta;
+  }
+  if (opt.skip) {
+    const b = h('button', { type: 'button', class: 'skip', onclick: () => { skipped = true; setter(null); fs.classList.add('skipped'); fs.querySelectorAll('input[type=radio]').forEach(r => (r.checked = false)); onChange('__skip'); } }, 'Skip this question');
+    fs.append(b);
+  }
+  return { el: fs, get: getter, set: setter, isSkipped: () => skipped, focus: () => (focusEl || fs.querySelector('input') || fs).focus() };
+}
+
+/* crypto.js - encrypted fallback file. AES-GCM, key from the resume code via PBKDF2-SHA-256 (600,000 iterations).
+   It protects the file while it travels (email, WhatsApp). It is not proof against the person who knows the resume code, and gives no integrity guarantee beyond AES-GCM's own tag. */
+'use strict';
+const FB = {
+  ITER: 600000,
+  b64(buf) { let s = ''; new Uint8Array(buf).forEach(b => (s += String.fromCharCode(b))); return btoa(s); },
+  unb64(t) { const s = atob(t), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; },
+  norm(p) { return String(p || '').toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-+|-+$/g, ''); },
+  async key(pass, salt, iter) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(FB.norm(pass)), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  },
+  /** payload: any JSON-able object. Returns the file object (JSON-able). */
+  async encrypt(pass, payload, iter) {
+    iter = iter || FB.ITER;
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await FB.key(pass, salt, iter), new TextEncoder().encode(JSON.stringify(payload)));
+    return { format: 'career-assessment-fallback', v: 1, kdf: 'PBKDF2-SHA256', iter, salt: FB.b64(salt), iv: FB.b64(iv), ct: FB.b64(ct) };
+  },
+  async decrypt(pass, file) {
+    if (!file || file.format !== 'career-assessment-fallback') throw new Error('This is not a result file from the test.');
+    const k = await FB.key(pass, FB.unb64(file.salt), file.iter);
+    try { return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: FB.unb64(file.iv) }, k, FB.unb64(file.ct)))); }
+    catch (e) { throw new Error('That resume code did not open the file.'); }
+  }
+};
+
+/* report.js - the results page with inline-SVG infographics (C1 to C15). Shared by index.html (student view) and scorer.html (counsellor view).
+   Every chart has a caption, a "does not mean" line, a text alternative and a data table. Colours: blue, orange, grey; nothing relies on colour alone. */
+'use strict';
+const COL = { blue: '#1f5fa8', orange: '#b85400', grey: '#6b6b6b', light: '#d9d9d9', ink: '#1b1b1b' };
+const f1 = x => (x === null || x === undefined ? '-' : (Math.round(x * 10) / 10).toString());
+function dotsEl(c) {
+  if (!c) return null; const d = c.dots, w = ['', 'Rough guide', 'Fair', 'Solid'][d];
+  return h('span', { class: 'dots', role: 'img', 'aria-label': 'Confidence: ' + d + ' of 3 dots, ' + w + (c.why && c.why.length ? '. Because: ' + c.why.join('; ') : '') }, '●'.repeat(d) + '○'.repeat(3 - d), h('span', { class: 'dots-w' }, ' ' + w));
+}
+function figure(title, svg, caption, notMean, table, ariaText) {
+  svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', ariaText || title);
+  const rows = table || [];
+  return h('figure', { class: 'chart' }, h('h3', null, title), svg, h('figcaption', null, para(caption), notMean ? h('p', { class: 'not' }, h('strong', null, 'This does NOT mean: '), notMean) : null),
+    rows.length ? h('details', { class: 'tbl' }, h('summary', null, 'Show the numbers as a table'), h('table', null, h('tbody', null, rows.map((r, i) => h('tr', null, r.map(c => h(i === 0 ? 'th' : 'td', null, c))))))) : null);
+}
+function T(x, y, txt, o) { o = o || {}; return s('text', { x, y, 'font-size': o.size || 13, 'text-anchor': o.anchor || 'start', 'font-weight': o.bold ? 700 : 400, fill: o.fill || COL.ink }, txt); }
+function Ln(x1, y1, x2, y2, o) { o = o || {}; return s('line', { x1, y1, x2, y2, stroke: o.c || COL.grey, 'stroke-width': o.w || 1, 'stroke-dasharray': o.d || null }); }
+function section(id, title, ...kids) { return h('section', { class: 'rsec', id }, h('h2', null, title), kids); }
+
+// ---- C1 interests: bars + hexagon
+function chartInterests(I) {
+  const order = I.order, W = 640, rowH = 34, H = 40 + order.length * rowH;
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H + 10}`, class: 'chart-svg' }), x0 = 190, sc = 22 * 11 / 40 * 0 + 8;   // 0..40 -> 0..320
+  [0, 15, 25, 40].forEach(v => { svg.append(Ln(x0 + v * 8, 22, x0 + v * 8, H - 6, { c: COL.light, d: v === 15 || v === 25 ? '4 3' : null })); svg.append(T(x0 + v * 8, 16, String(v), { anchor: 'middle', size: 11 })); });
+  svg.append(T(x0 + 15 * 8, H + 6, '15', { anchor: 'middle', size: 10 }));
+  order.forEach((c, i) => {
+    const sc_ = I.scales[c], y = 30 + i * rowH, rank = I.top3.indexOf(c);
+    svg.append(T(0, y + 18, c + ' ' + sc_.name, { bold: rank >= 0 }), s('rect', { x: x0, y: y + 3, width: sc_.sum * 8, height: 22, fill: rank >= 0 ? COL.blue : '#8aa9cf', stroke: COL.blue }), T(x0 + sc_.sum * 8 + 6, y + 19, sc_.sum + (rank >= 0 ? '  (top ' + (rank + 1) + ')' : '')), T(W, y + 19, (sc_.rel >= 0 ? '+' : '') + f1(sc_.rel), { anchor: 'end', size: 12, fill: COL.grey }));
+  });
+  svg.append(T(W, 16, 'vs your average', { anchor: 'end', size: 11, fill: COL.grey }));
+  // hexagon
+  const hex = s('svg', { viewBox: '0 0 300 300', class: 'chart-svg hex' }), cx = 150, cy = 150, R = 105, ord = ['R', 'I', 'A', 'S', 'E', 'C'];
+  const pt = (k, v) => { const a = (-90 + 60 * k) * Math.PI / 180; return [cx + R * v / 40 * Math.cos(a), cy + R * v / 40 * Math.sin(a)]; };
+  [10, 20, 30, 40].forEach(v => hex.append(s('polygon', { points: ord.map((c, k) => pt(k, v).join(',')).join(' '), fill: 'none', stroke: COL.light })));
+  ord.forEach((c, k) => { const p = pt(k, 40), q = pt(k, 47); hex.append(Ln(cx, cy, p[0], p[1], { c: COL.light }), T(q[0], q[1] + 4, c, { anchor: 'middle', bold: true })); });
+  hex.append(s('polygon', { points: ord.map((c, k) => pt(k, I.scales[c].sum || 0).join(',')).join(' '), fill: 'none', stroke: COL.orange, 'stroke-width': 2.5 }));
+  ord.forEach((c, k) => { const p = pt(k, I.scales[c].sum || 0); hex.append(s('circle', { cx: p[0], cy: p[1], r: 4.5, fill: COL.orange })); });
+  const both = h('div', { class: 'two' }, svg, hex);
+  const wrap = s('svg', { viewBox: '0 0 1 1', width: 0, height: 0 });
+  const table = [['Area', 'Sum (0-40)', 'Band', 'Compared with your own average']].concat(order.map(c => [c + ' ' + I.scales[c].name, I.scales[c].sum, I.scales[c].band, f1(I.scales[c].rel)]));
+  const f = figure('What you enjoy (interests)', svg, 'Each bar is the total of ten answers (0 to 40). Dashed lines at 15 and 25 mark "mostly dislike", "mixed" and "mostly like". The small numbers on the right show each area against your own average, so liking everything does not look like a strong preference. The hexagon shows the same totals in a fixed order.', 'You should only do jobs from your top letter. A high score shows what you enjoy, not what you will be good at.', table, 'Bars for six interest areas');
+  f.querySelector('svg').after(hex); return f;
+}
+// ---- C2 puzzle results
+function chartPuzzles(R) {
+  const a = R.abilities, rows = [['Shapes', a.abstract, 12, R.confidence.abstract], ['Words', a.verbal, 10, R.confidence.verbal], ['Cubes', a.spatial, 12, R.confidence.spatial], ['Numbers (ladder)', { x: a.numerical.score, n: 24, se: Math.round(Math.sqrt(24 * (a.numerical.score / 24) * (1 - a.numerical.score / 24)) * 10) / 10, chance: 4.8 }, 24, R.confidence.numerical]];
+  const W = 640, x0 = 150, sc = 300, svg = s('svg', { viewBox: `0 0 ${W} ${rows.length * 44 + 30}`, class: 'chart-svg' });
+  rows.forEach(([n, d, tot, c], i) => {
+    const y = 30 + i * 44, X = v => x0 + v / tot * sc;
+    svg.append(T(0, y + 5, n, { bold: true }), Ln(x0, y, x0 + sc, y, { c: COL.light, w: 6 }), Ln(X(d.x - d.se), y, X(d.x + d.se), y, { c: COL.blue, w: 2 }), s('circle', { cx: X(d.x), cy: y, r: 7, fill: COL.blue }), Ln(X(d.chance), y - 11, X(d.chance), y + 11, { c: COL.orange, w: 2.5 }), T(x0 + sc + 14, y + 5, d.x + ' of ' + tot));
+    svg.append(T(x0 + sc + 85, y + 5, '', {}));
+  });
+  svg.append(T(x0, 14, '0', { anchor: 'middle', size: 11 }), T(x0 + sc, 14, 'all', { anchor: 'middle', size: 11 }), T(W, 14, 'orange tick = chance level', { anchor: 'end', size: 11, fill: COL.orange }));
+  const t = [['Part', 'Score', 'Chance level', 'Hardest solved']].concat(rows.slice(0, 3).map(r => [r[0], r[1].x + ' of ' + r[2], f1(r[1].chance), r[1].hardestText]), [['Numbers', a.numerical.score + ' of 24', '4.8 (5 options)', 'level ' + a.numerical.level]]);
+  const f = figure('How your mind works: puzzles', svg, 'Dot = your score, line = about one question either way, orange tick = what guessing gives. These puzzles are new and have not been tried on other teenagers, so use them as a rough guide. Hardest solved: shapes with ' + a.abstract.hardestText.replace('puzzles with ', '') + '; words: ' + a.verbal.hardestText + '; cubes: ' + a.spatial.hardestText + '.', 'Your IQ, or how clever you are.', t, 'Scores on four puzzle parts');
+  const dotsRow = h('p', { class: 'dotsrow' }, 'Confidence: ', rows.map(r => h('span', { class: 'dotchip' }, r[0] + ' ', dotsEl(r[3]))));
+  f.querySelector('figcaption').prepend(dotsRow); return f;
+}
+// ---- C3 number ladder
+function chartLadder(N, texts) {
+  const names = ['Everyday sums, change, time', 'Ratio, fractions, scaling', 'Percentages and change', 'Tables, averages, graphs', 'Rates, conversions, scale', 'Multi-step problems, working backwards'];
+  const svg = s('svg', { viewBox: '0 0 640 ' + (6 * 34 + 40), class: 'chart-svg' });
+  for (let r = 0; r < 6; r++) {
+    const lv = 6 - r, y = 26 + r * 34, row = N.grid[lv - 1];
+    svg.append(T(0, y + 5, 'Level ' + lv, { bold: true }), T(330, y + 5, names[lv - 1], { size: 12, fill: COL.grey }));
+    row.forEach((st, k) => { const x = 100 + k * 36; if (st === 'correct') svg.append(s('circle', { cx: x, cy: y, r: 10, fill: COL.blue })); else if (st === 'wrong') svg.append(s('circle', { cx: x, cy: y, r: 10, fill: '#fff', stroke: COL.blue, 'stroke-width': 2.5 })); else svg.append(Ln(x - 8, y, x + 8, y, { c: COL.grey, w: 3 })); });
+    if (N.level === lv) svg.append(s('rect', { x: 84, y: y - 16, width: 156, height: 32, fill: 'none', stroke: COL.orange, 'stroke-width': 2.5, rx: 6 }), T(250, y + 5, '← secure up to here', { size: 11, fill: COL.orange, bold: true }));
+  }
+  svg.append(T(0, 6 * 34 + 34, '● correct   ○ wrong   – not tried', { size: 12 }));
+  const t = [['Level', 'Correct of 4', 'Not tried']].concat(N.levels.map(l => [l.level, l.correct, 4 - l.attempted]));
+  return figure('The number ladder', svg, (N.level > 0 ? 'Secure up to level ' + N.level : 'Not yet secure at level 1') + (N.patchyAt ? '; patchy at level ' + N.patchyAt : '') + '. ' + (texts.numberLevel || '') + ' "Secure" means at least 3 of 4 right at that level and most of the easier ones right too.', 'A school grade.', t, 'Grid of right and wrong answers by level');
+}
+// ---- C4 maths 2x2
+function chartMaths(R) {
+  const L = R.abilities.numerical.level, Tn = R.maths.tension, svg = s('svg', { viewBox: '0 0 560 400', class: 'chart-svg' });
+  const X = t => 70 + (t - 1) / 4 * 440, Y = l => 340 - l / 6 * 300;
+  svg.append(s('rect', { x: 70, y: 40, width: 440, height: 300, fill: '#fff', stroke: COL.grey }), Ln(X(3.0), 40, X(3.0), 340, { d: '5 4' }), Ln(70, Y(3.5), 510, Y(3.5), { d: '5 4' }));
+  [['Higher numerical, calmer', 100, 62], ['Higher numerical, tenser', 300, 62], ['Lower numerical, calmer', 100, 330], ['Lower numerical, tenser', 300, 330]].forEach(b => svg.append(T(b[1], b[2], b[0], { size: 12, fill: COL.grey })));
+  svg.append(T(290, 385, 'How tense maths feels (1 = not at all, 5 = very)', { anchor: 'middle' }), T(14, 190, 'Number ladder level', { size: 13, anchor: 'middle' }));
+  svg.lastChild.setAttribute('transform', 'rotate(-90 14 190)');
+  if (Tn !== null) {
+    svg.append(Ln(X(Tn - 0.4), Y(L), X(Tn + 0.4), Y(L), { c: COL.blue, w: 2.5 }), Ln(X(Tn), Y(Math.min(6, L + 1)), X(Tn), Y(Math.max(0, L - 1)), { c: COL.blue, w: 2.5 }), s('circle', { cx: X(Tn), cy: Y(L), r: 8, fill: COL.blue, stroke: '#fff', 'stroke-width': 2 }));
+    svg.append(Ln(X(2.6), 40, X(2.6), 340, { c: COL.light }), Ln(X(3.4), 40, X(3.4), 340, { c: COL.light }), Ln(70, Y(2.5), 510, Y(2.5), { c: COL.light }), Ln(70, Y(4.5), 510, Y(4.5), { c: COL.light }));
+  }
+  const t = [['Measure', 'Value'], ['Number ladder level', L], ['Maths tension (1 to 5)', Tn], ['Placement', R.box.key || 'on the boundary']];
+  const f = figure('Numbers: what you can do, and how maths feels', svg, R.box.text + ' The cross shows how sure we can be; a cross that crosses a dashed line is "on the boundary" and gets no label.', 'A diagnosis, or that you are anxious. Tension and maths scores go together in research (about -0.3 for teenagers), but nobody can say which causes which.', t, 'Chart of number ladder level against maths tension');
+  if (R.texts.timeCriticalNote && R.parent && R.parent.flags) f.append(h('p', { class: 'notice' }, h('strong', null, 'Time-critical for the counsellor: '), R.texts.timeCriticalNote));
+  return f;
+}
+// ---- C6 values
+function chartValues(V) {
+  const svg = s('svg', { viewBox: '0 0 640 ' + (V.list.length * 30 + 20), class: 'chart-svg' });
+  V.list.forEach((v, i) => { const y = 18 + i * 30, top = v.rank <= 3; svg.append(T(0, y + 14, v.rank + '.', { bold: top }), T(30, y + 14, v.name, { bold: top }), s('rect', { x: 190, y: y + 2, width: (v.mean - 1) / 4 * 300 + 4, height: 18, fill: top ? COL.blue : '#8aa9cf', stroke: COL.blue }), T(190 + (v.mean - 1) / 4 * 300 + 12, y + 16, f1(v.mean) + (v.wins ? '  (chosen ' + v.wins + 'x in trade-offs)' : ''))); });
+  return figure('What matters to you at work', svg, 'Your top three: ' + V.top3.map(c => V.list.find(x => x.code === c).name).join(', ') + (V.tiedTop ? ' (some are tied)' : '') + '. These can pull in different directions. Notice which one you picked when you had to choose.', 'What job you should do.', [['Rank', 'Value', 'Rated (1 to 5)', 'Chosen']].concat(V.list.map(v => [v.rank, v.name, v.mean, v.wins])), 'Ranked bar chart of ten work values');
+}
+// ---- C5 personality dot-on-line rows
+function dotRows(rows, opt) {   // rows: [{label, mean, conf, note}], scale 1..5
+  const svg = s('svg', { viewBox: '0 0 680 ' + (rows.length * 30 + 30), class: 'chart-svg' }), x0 = 255, w = 280, X = v => x0 + (v - 1) / 4 * w;
+  [2.5, 3.5].forEach(e => svg.append(Ln(X(e), 14, X(e), rows.length * 30 + 18, { c: COL.light, d: '4 3' })));
+  svg.append(T(x0, 10, opt.left || 'less like me', { size: 11, fill: COL.grey }), T(x0 + w, 10, opt.right || 'more like me', { size: 11, fill: COL.grey, anchor: 'end' }));
+  rows.forEach((r, i) => { const y = 32 + i * 30; svg.append(T(0, y + 4, r.label), Ln(x0, y, x0 + w, y, { c: COL.light, w: 3 })); if (r.mean !== null && r.mean !== undefined) svg.append(Ln(X(Math.max(1, r.mean - 0.5)), y, X(Math.min(5, r.mean + 0.5)), y, { c: COL.blue, w: 2 }), s('circle', { cx: X(r.mean), cy: y, r: 6.5, fill: COL.blue }), T(x0 + w + 12, y + 4, f1(r.mean) + (r.note ? ' ' + r.note : ''), { size: 12 })); else svg.append(T(x0 + 10, y + 4, 'not enough answers', { size: 12, fill: COL.grey })); });
+  return svg;
+}
+function chartPersonality(P, conf) {
+  const groups = [['With people', ['E3', 'E2', 'E1']], ['Caring', ['A6', 'A3']], ['Work habits', ['C2', 'C5', 'C4']], ['Ideas', ['O2', 'O5']], ['Under pressure', ['N1', 'N6']]];
+  const rows = []; groups.forEach(g => g[1].forEach(f => rows.push({ label: g[0] + ': ' + P.facets[f].name, mean: P.facets[f].mean })));
+  const f = figure('How you describe yourself', dotRows(rows, {}), 'Each dot is how strongly statements fit you (1 to 5); the line is about one step either way. Dashed lines mark "less like me", "in the middle" and "more like me". It says how you see yourself, not how you compare with other people.', 'Your personality type, or that you should avoid anything.', [['Facet', 'Mean', 'Band']].concat(P.headline.map(k => [P.facets[k].name, P.facets[k].mean, P.facets[k].band])), 'Dot-on-line chart of twelve facets');
+  return f;
+}
+function chartWork(R) {
+  const W = R.workstyle, M = R.motivation;
+  const rows = [['Needs structure', 'WS_STRUCT'], ['Likes a mentor', 'WS_MENTOR'], ['Comfortable debating', 'WS_DEBATE'], ['Likes explaining in words', 'WS_WORDS'], ['Likes making things', 'WS_MAKE'], ['Leading (IPIP Leadership)', 'WS_LEAD'], ['Teamwork (IPIP Citizenship)', 'WS_TEAM']].map(([l, k]) => ({ label: l, mean: W[k].mean, note: W[k].N < 3 ? '(2 questions only)' : '' }));
+  const mot = [['School: interest', 'MOT_SCH_INT'], ['School: outside reasons', 'MOT_SCH_EXT'], ['Own goals: interest', 'MOT_OWN_INT'], ['Own goals: outside reasons', 'MOT_OWN_EXT']].map(([l, k]) => ({ label: l, mean: M[k].mean }));
+  const f = figure('How you like to work, and what drives you', dotRows(rows.concat(mot), { left: 'disagree', right: 'agree' }), 'Only a few questions sit behind each line, so treat it as a rough guide. Pairs and one-to-one preference: ' + (R.singles.WS_PAIR.v || '-') + ' and ' + (R.singles.WS_121.v || '-') + ' out of 5.', 'A learning style.', [['Scale', 'Mean (1 to 5)']].concat(rows.concat(mot).map(r => [r.label, r.mean])), 'Dot-on-line chart of work style and motivation');
+  return f;
+}
+function chartCare(R) {
+  const C = R.care, rows = [['Sympathy and warmth', 'CARE_SYMP'], ['Staying calm with distress', 'CARE_DIST'], ['Caring with boundaries', 'CARE_BOUND']].map(([l, k]) => ({ label: l, mean: C[k].mean }));
+  rows.push({ label: 'People (1) to animals (5)', mean: C.CARE_PA.mean });
+  return figure('Care and people', dotRows(rows, { left: 'less', right: 'more' }), 'These show how you see yourself in caring situations. Animals-versus-people: a score above 3 leans to animals.', 'Whether you would be a good nurse, vet or carer.', [['Scale', 'Mean']].concat(rows.map(r => [r.label, r.mean])), 'Dot-on-line chart of care scales');
+}
+// ---- C9 art
+function chartArt(A_) {
+  const svg = s('svg', { viewBox: '0 0 640 330', class: 'chart-svg' }), x0 = 240, w = 260, X = v => x0 + (v - 1) / 4 * w;
+  [['Pull toward art', A_.pull, 40], ['Relief (a break from stress)', A_.relief, 80], ['Breadth (other things too)', A_.breadth, 120]].forEach(([l, v, y]) => { svg.append(T(0, y + 5, l, { size: 13 }), Ln(x0, y, x0 + w, y, { c: COL.light, w: 6 })); if (v !== null) svg.append(s('rect', { x: x0, y: y - 7, width: X(v) - x0, height: 14, fill: l.startsWith('Pull') ? COL.blue : l.startsWith('Relief') ? COL.orange : COL.grey }), T(x0 + w + 12, y + 5, f1(v))); });
+  svg.append(T(x0, 22, '1', { size: 11 }), T(x0 + w, 22, '5', { size: 11, anchor: 'end' }));
+  const c = A_.counts, tile = (x, y, label, n, key) => svg.append(s('rect', { x, y, width: 190, height: 56, fill: '#fff', stroke: key ? COL.orange : COL.grey, 'stroke-width': key ? 4 : 1.5 }), T(x + 8, y + 22, label, { size: 11, fill: COL.grey }), T(x + 8, y + 44, 'art chosen ' + n + ' of 4', { bold: true }));
+  svg.append(T(0, 205, 'Art without numbers', { size: 13, bold: true }), T(0, 265, 'Art with numbers', { size: 13, bold: true }), T(x0 + 95, 165, 'Other: no numbers', { size: 12, anchor: 'middle' }), T(x0 + 295, 165, 'Other: with numbers', { size: 12, anchor: 'middle' }));
+  tile(x0, 172, 'vs other, no numbers', c.A0N0, true); tile(x0 + 200, 172, 'vs other, with numbers', c.A0N1, false); tile(x0, 234, 'vs other, no numbers', c.A1N0, true); tile(x0 + 200, 234, 'vs other, with numbers', c.A1N1, false);
+  svg.append(T(0, 322, 'Outlined tiles are the two that compare like with like.', { size: 11, fill: COL.grey }));
+  return figure('Art: pull or relief?', svg, 'Two separate bars (not a needle), then how often art was chosen in each kind of pair.', null, [['Measure', 'Value'], ['Pull (1 to 5)', A_.pull], ['Relief (1 to 5)', A_.relief], ['Art chosen: no numbers vs no numbers', c.A0N0 + ' of 4'], ['Art chosen: numbers vs no numbers', c.A1N0 + ' of 4'], ['Verdict', A_.label]], 'Bars for pull, relief and breadth, and four tiles of art choices');
+}
+// ---- C10 careers
+function chartCareers(F) {
+  const el = h('div', { class: 'careers' });
+  [['strong', 'Strong match on this test'], ['possible', 'Possible match'], ['weaker', 'Weaker match']].forEach(([t, lab]) => {
+    const rows = F.filter(f => f.tier === t); el.append(h('h4', null, lab + ' (' + rows.length + ')'));
+    rows.forEach(f => {
+      const bar = (k, v) => h('span', { class: 'mini', title: k + ' ' + v }, h('span', { class: 'mini-l' }, k), h('span', { class: 'mini-b' }, h('span', { class: 'mini-f', style: 'width:' + (v || 0) + '%' })), h('span', { class: 'mini-n' }, v === null ? '-' : v));
+      el.append(h('div', { class: 'fam' }, h('div', { class: 'fam-h' }, h('strong', null, f.name), ' ', h('span', { class: 'tag ' + (f.stability === 'stable' ? 'st' : 'se') }, f.stability === 'stable' ? 'stable' : 'sensitive to weighting')), h('div', { class: 'minis' }, bar('Interest', f.I), bar('Ability', f.A), bar('Values', f.V), bar('Style', f.S)), h('div', { class: 'gate' }, 'Maths gate: ' + f.mathsGate)));
+    });
+  });
+  const fig = h('figure', { class: 'chart' }, h('h3', null, 'Careers worth exploring (11 families in three groups)'), el,
+    h('figcaption', null, para('Each family is rated from four parts: interests, ability, values and style (0 to 100). Families in the same group are not ranked against each other. "Sensitive to weighting" means the group changes if the parts count a little more or less. Numerical ability counts inside Ability; the Maths gate is separate and is never added in.'), h('p', { class: 'not' }, h('strong', null, 'This does NOT mean: '), 'the job you should take. It is a way to choose what to try next.')),
+    h('details', { class: 'tbl' }, h('summary', null, 'Show the numbers as a table'), h('table', null, h('tbody', null, [['Family', 'Group', 'Stability', 'Interest', 'Ability', 'Values', 'Style']].concat(F.map(f => [f.name, f.tier, f.stability, f.I, f.A, f.V, f.S])).map((r, i) => h('tr', null, r.map(c => h(i === 0 ? 'th' : 'td', null, c))))))));
+  return fig;
+}
+function confTable(R) {
+  const names = { abstract: 'Shape puzzles', verbal: 'Word puzzles', spatial: 'Cube puzzles', numerical: 'Number ladder', maths: 'Maths feelings', art: 'Art', values: 'Values' };
+  const rows = Object.keys(names).map(k => [names[k], R.confidence[k]]).concat(Object.keys(R.interests.scales).map(c => ['Interest: ' + R.interests.scales[c].name, R.confidence['ONET_' + c]]));
+  return h('figure', { class: 'chart' }, h('h3', null, 'How sure are we?'), para('Three dots = a solid guide, two = fair, one = a rough guide. Many puzzles and questions were written specially for this test and have not been tried on many other teenagers, so most are capped at two dots.'),
+    h('table', { class: 'conf' }, h('tbody', null, rows.map(([n, c]) => h('tr', null, h('th', { scope: 'row' }, n), h('td', null, dotsEl(c)), h('td', null, c ? c.why.join('; ') : ''))))), h('p', { class: 'not' }, h('strong', null, 'This does NOT mean: '), 'whether you were honest.'));
+}
+
+// ---- parent extras
+function parentExtras(R) {
+  const P = R.parent, out = [];
+  out.push(section('p-qual', 'Quality and validity panel (counsellor only)', para('Soft flags only. None of these removes any answer. They lower the confidence dots. Thresholds are judgements, not validated cut-offs.'),
+    P.flags.length ? h('table', null, h('tbody', null, [['Check', 'Part', 'Level', 'Detail']].concat(P.flags.map(f => [f.check, f.block, (f.level === 'red' ? 'RED' : f.level === 'amber' ? 'AMBER' : 'note'), f.detail])).map((r, i) => h('tr', null, r.map(c => h(i === 0 ? 'th' : 'td', null, c)))))) : para('No flags were raised.'),
+    h('h3', null, 'Paradata (facts, not accusations)'), h('pre', null, JSON.stringify(P.paradata, null, 1)), R.arrivedByFile ? para('These results arrived by encrypted file, not by the server.') : null, R.extendedTime ? para('Extended time was used (x' + R.extendedTime + '). Timed results are not comparable with standard timing.') : null));
+  out.push(section('p-detail', 'Timed numbers and calculator (counsellor)', para('Quick block: ' + P.twin.timedCorrect + ' of ' + P.twin.timedTotal + ' right, against ' + P.twin.ladderCorrect + ' right on the matched ladder questions (' + P.twin.pairs + ' pairs). Gap ' + P.twin.gap + '. Read it as a hint of a time-pressure effect only if the gap is 3 or more and maths tension is 3.4 or more. The quick block comes second and eight pairs is a small sample.'),
+    para('Calculator on: ' + P.calcGap.on[0] + ' of ' + P.calcGap.on[1] + ' right. Calculator off: ' + P.calcGap.off[0] + ' of ' + P.calcGap.off[1] + ' right. Maths avoidance mean ' + R.maths.avoid + '. Why answers go wrong: rushing ' + R.maths.attribution.rush + ', not understanding ' + R.maths.attribution.understand + ', nerves ' + R.maths.attribution.panic + ' (out of 5). State tension after the ladder: ' + P.state.tension + ' (0 to 10); effort ' + P.state.effort + ' (0 to 10).'),
+    P.schoolGrade && (P.schoolGrade.now || P.schoolGrade.forecast) ? para('School maths grade: now ' + P.schoolGrade.now + ', forecast ' + P.schoolGrade.forecast + '.') : null,
+    R.maths.skipped.length ? para('Skipped maths-feelings questions: ' + R.maths.skipped.join(', ') + '.') : null));
+  out.push(section('p-pred', 'Predictions versus results (optional, counsellor)', P.predictions ? h('table', null, h('tbody', null, [['', 'Your prediction', 'Result'], ['Top three families', (P.predictions.families || []).join('; '), R.families.filter(f => f.tier === 'strong').map(f => f.name).join('; ')], ['Art verdict', P.predictions.art, R.art.label], ['Maths box', P.predictions.box, R.box.key || 'on the boundary']].map((r, i) => h('tr', null, r.map(c => h(i === 0 ? 'th' : 'td', null, c)))))) : para('No predictions were written.'), para('Where results differ from your prediction, that is useful information, not an error.')));
+  out.push(section('p-six', 'Six statements note (counsellor only, neutral)', para('Each statement can come out supported, partly or not supported. Two to four questions sit behind each, and preferring words in a work setting is not a "verbal learning style".'),
+    h('table', null, h('tbody', null, [['#', 'Statement', 'Result', 'Evidence']].concat(P.statements.map(x => [x.n, x.statement, x.result, x.evidence])).map((r, i) => h('tr', null, r.map(c => h(i === 0 ? 'th' : 'td', null, c)))))), para('Judgement thresholds. A "not supported" result is as useful as a "supported" one.')));
+  out.push(section('p-open', 'Open answers (verbatim)', h('dl', null, Object.entries(P.openAnswers).map(([k, v]) => [h('dt', null, { RF01: 'If they could not do art for a year', RF02: 'A perfect Tuesday at 30', RF03: 'Anything they want to say to the adults', WB3: 'What felt uncomfortable' }[k]), h('dd', null, v || '(left blank)')]).flat())));
+  if (P.wellbeingReasons && P.wellbeingReasons.length) out.push(section('p-wb', 'Wellbeing note', para('Their answers suggest they may feel under a lot of pressure. This test cannot measure mood or detect risk. Please follow up in person, kindly and soon. If it continues, involve the school counsellor or the family doctor.'), h('ul', null, P.wellbeingReasons.map(x => h('li', null, x))), para((R.texts.support || '').replace(/^Thank you for telling us\.[^.]*\.[^.]*\. /, '') + ' Check the numbers before relying on them.')));
+  const G = P.registration;
+  if (G) out.push(section('p-reg', 'Registration details', h('table', null, h('tbody', null, [['ID', G.id], ['Full name', G.fullName], ['Age', G.age], ['Year / grade', G.year], ['Curriculum', G.curriculum], ['School', G.school || '-'], ['Country', G.country], ['Nationality', G.nationality || '-'], ['Student email', G.studentEmail || '-'], ['Parent / guardian', [G.parentName, G.parentEmail].filter(Boolean).join(', ') || '-'], ['Consent', G.consent], ['Referred by', G.referredBy || '-'], ['Registered', G.registered]].map(r => h('tr', null, h('th', { scope: 'row' }, r[0]), h('td', null, String(r[1]))))))));
+  if (P.rawScores) out.push(section('p-raw', 'Raw scale scores', h('table', null, h('tbody', null, [['Scale', 'Raw', 'Band', 'Confidence dots (0 to 3)']].concat(P.rawScores).map((r, i) => h('tr', null, r.map(c => h(i === 0 ? 'th' : 'td', null, String(c)))))))));
+  return out;
+}
+
+function renderReport(root, R, opt) {
+  opt = opt || {}; const parent = !!opt.parent, kids = [];
+  const name = (R.student && R.student.firstName) || '';
+  kids.push(h('h1', null, parent ? 'Counsellor report' + (name ? ': ' + name : '') : 'Your report' + (name ? ', ' + name : '')));
+  kids.push(h('p', { class: 'poc' }, 'Proof of concept. Not for clinical or commercial use. Unvalidated guidance tool: not a diagnosis, not an IQ test. Use with professional interpretation.'));
+  if (R.demo) kids.push(h('p', { class: 'demo-note' }, 'DEMO SAMPLE: invented answers from a made-up respondent. Not a real result.'));
+  kids.push(section('s1', 'About this report', para('This report is about what you said and how you did on these puzzles on three days. It is a starting point for thinking, not a verdict. If it does not feel like you, say so when you talk it through: your view counts. Real life is a better test than any test: where this and real life disagree, trust real life.'),
+    para('It is not a diagnosis and not an IQ test. There is no group of other teenagers to compare you with. It shows how strongly each statement describes you and where your own strengths sit. For a comparison with other students, use a normed test or your school\'s standardised results.'),
+    para('Some questions are similar to other career questionnaires you may have taken. A few were repeated on purpose, to check how steady your answers are.'),
+    R.extendedTime ? para('Extended time was used (x' + R.extendedTime + '). Timed results are not comparable with standard timing.') : null,
+    para('Interests use the O*NET® Interest Profiler Short Form questions from the O*NET Career Exploration Tools by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY-ND 4.0 license. O*NET® is a trademark of USDOL/ETA. USDOL/ETA has not approved or endorsed this test. Our use of the RIASEC scores in the career-family section is our own analysis and is not an O*NET® product.'), h('p', null, h('a', { href: 'https://creativecommons.org/licenses/by-nd/4.0/', target: '_blank', rel: 'noopener' }, 'CC BY-ND 4.0 license'), ' | ', h('a', { href: 'https://www.onetcenter.org/IP.html', target: '_blank', rel: 'noopener' }, 'onetcenter.org/IP.html'), ' | Personality questions: International Personality Item Pool (public domain).'),
+    h('p', { class: 'hint' }, 'How to read the dots: ', dotsEl({ dots: 3, why: [] }), ' ', dotsEl({ dots: 2, why: [] }), ' ', dotsEl({ dots: 1, why: [] }))));
+  kids.push(section('s2', 'What you enjoy', chartInterests(R.interests), h('p', null, 'Your three strongest areas: ' + R.interests.top3.map(c => R.interests.scales[c].name + ' (' + R.interests.scales[c].desc.toLowerCase().replace(/\.$/, '') + ')').join('; ') + '.' + (R.interests.topTied ? ' Some are tied.' : ''))));
+  kids.push(section('s3', 'How your mind works', chartPuzzles(R), chartLadder(R.abilities.numerical, R.texts)));
+  kids.push(section('s4', 'Numbers, and how maths feels', chartMaths(R)));
+  kids.push(section('s5', 'What matters to you at work', chartValues(R.values)));
+  kids.push(section('s6', 'How you work', chartPersonality(R.personality), chartWork(R)));
+  kids.push(section('s7', 'Care and people', chartCare(R)));
+  kids.push(section('s8', 'Art: pull or relief?', h('p', { class: 'verdict' }, h('strong', null, R.art.label)), para(R.texts.artIntro), R.art.modifiers.map(m => h('p', { class: 'mod' }, m)), chartArt(R.art), para('This is what you said about yourself today. It cannot read your mind. A mix is normal. The art choices come first in Sitting 3, before the other questions. The paired choices make the idea behind them easy to see, so one sitting cannot rule out that it was guessed.'), h('p', { class: 'not' }, h('strong', null, 'This does NOT mean: '), 'proof that your art is or is not real.')));
+  kids.push(section('s9', 'Careers worth exploring', chartCareers(R.families)));
+  if (R.person && R.person.notes) kids.push(section('s9b', 'Where you might study or work', R.person.notes.map(n => para(n)), h('p', { class: 'hint' }, [R.person.curriculum && ('Curriculum: ' + R.person.curriculum), R.person.country && ('Lives in: ' + R.person.country), R.person.nationality && ('Nationality: ' + R.person.nationality)].filter(Boolean).join('. ') + '.')));
+  const top = R.families.filter(f => f.tier === 'strong').slice(0, 2).concat(R.families.filter(f => f.tier === 'possible')).slice(0, 2);
+  kids.push(section('s10', 'Things to try in real life', para('Pick one idea from each of your top two families and test it in real life within three months.'), top.map(f => h('div', { class: 'card' }, h('h3', null, f.name), h('ul', null, (f.experiments || []).map(x => h('li', null, x)))))));
+  kids.push(section('s11', 'How sure are we?', confTable(R), R.wellbeing && R.wellbeing.triggered && !parent ? h('div', { class: 'card support' }, para('Some of your answers suggest you often feel under pressure. That is common and it can change. If it is getting in the way, talk to a trusted adult or your school counsellor.')) : null));
+  kids.push(h('details', { class: 'rsec', id: 's12' }, h('summary', null, h('strong', null, 'More detail')), para('Family-fit working (0 to 100 for each part), shown so you can see where a group comes from.'), h('table', null, h('tbody', null, [['Family', 'Interest', 'Ability', 'Values', 'Style']].concat(R.families.map(f => [f.name, f.I, f.A, f.V, f.S])).map((r, i) => h('tr', null, r.map(c => h(i === 0 ? 'th' : 'td', null, c))))))));
+  if (parent) parentExtras(R).forEach(x => kids.push(x));
+  root.append(...kids);
+}
+
+const DEMO_SPECS = {"matrix1":{"grid":[[{"shape":"circle","size":"S","fill":"solid","count":1,"rot":0},{"shape":"circle","size":"M","fill":"solid","count":1,"rot":0},{"shape":"circle","size":"L","fill":"solid","count":1,"rot":0}],[{"shape":"circle","size":"S","fill":"solid","count":1,"rot":0},{"shape":"circle","size":"M","fill":"solid","count":1,"rot":0},{"shape":"circle","size":"L","fill":"solid","count":1,"rot":0}],[{"shape":"circle","size":"S","fill":"solid","count":1,"rot":0},{"shape":"circle","size":"M","fill":"solid","count":1,"rot":0},null]],"options":[{"letter":"A","cell":{"shape":"circle","size":"M","fill":"none","count":1,"rot":0}},{"letter":"B","cell":{"shape":"square","size":"M","fill":"solid","count":1,"rot":0}},{"letter":"C","cell":{"shape":"circle","size":"L","fill":"solid","count":1,"rot":0}},{"letter":"D","cell":{"shape":"circle","size":"M","fill":"solid","count":1,"rot":0}},{"letter":"E","cell":{"shape":"circle","size":"L","fill":"none","count":1,"rot":0}},{"letter":"F","cell":{"shape":"square","size":"L","fill":"none","count":1,"rot":0}},{"letter":"G","cell":{"shape":"square","size":"M","fill":"none","count":1,"rot":0}},{"letter":"H","cell":{"shape":"square","size":"L","fill":"solid","count":1,"rot":0}}]},"matrix2":{"grid":[[{"shape":"square","size":"M","fill":"solid","count":1,"rot":0},{"shape":"square","size":"M","fill":"solid","count":1,"rot":0},{"shape":"square","size":"M","fill":"solid","count":1,"rot":0}],[{"shape":"square","size":"M","fill":"solid","count":2,"rot":0},{"shape":"square","size":"M","fill":"solid","count":2,"rot":0},{"shape":"square","size":"M","fill":"solid","count":2,"rot":0}],[{"shape":"square","size":"M","fill":"solid","count":3,"rot":0},{"shape":"square","size":"M","fill":"solid","count":3,"rot":0},null]],"options":[{"letter":"A","cell":{"shape":"circle","size":"M","fill":"solid","count":3,"rot":0}},{"letter":"B","cell":{"shape":"circle","size":"M","fill":"solid","count":2,"rot":0}},{"letter":"C","cell":{"shape":"circle","size":"S","fill":"solid","count":3,"rot":0}},{"letter":"D","cell":{"shape":"square","size":"M","fill":"solid","count":2,"rot":0}},{"letter":"E","cell":{"shape":"square","size":"S","fill":"solid","count":2,"rot":0}},{"letter":"F","cell":{"shape":"square","size":"M","fill":"solid","count":3,"rot":0}},{"letter":"G","cell":{"shape":"square","size":"S","fill":"solid","count":3,"rot":0}},{"letter":"H","cell":{"shape":"circle","size":"S","fill":"solid","count":2,"rot":0}}]},"cube":{"target":[[0,0,0],[0,0,1],[0,1,1],[1,0,0]],"options":[{"letter":"A","cubes":[[0,1,1],[1,0,0],[1,1,0],[1,1,1]]},{"letter":"B","cubes":[[0,1,0],[1,1,0],[2,0,0],[2,1,0]]},{"letter":"C","cubes":[[0,0,1],[0,1,0],[0,1,1],[1,0,1]]},{"letter":"D","cubes":[[0,0,0],[0,0,1],[1,0,0],[1,0,1]]},{"letter":"E","cubes":[[0,0,1],[1,0,0],[1,0,1],[1,0,2]]}]}};
+const DEMO_REPORT = {"version":"2.1","generatedAt":"2026-01-01T00:00:00Z","student":{"firstName":"Alex"},"person":{"firstName":"Alex","age":17,"year":"Year 12","curriculum":"IB","country":"New Zealand","nationality":"Irish","notes":["Where you can study or work depends on your nationality, the country you live in and each country's own rules, and rules change. This is general information, not advice. Check official government and university sources, and ask a professional adviser.","You entered a nationality (Irish) that may differ from where you live (New Zealand). Fees, visa routes, work rights and the recognition of qualifications can differ between the two, so check both.","Your curriculum is IB. Universities and employers in different countries set their own entry requirements for each curriculum, so check each course page."]},"extendedTime":null,"arrivedByFile":false,"interests":{"scales":{"R":{"desc":"Practical, hands-on work with tools, machines, plants or animals.","sum":21,"mean":2.1,"answered":10,"name":"Doing","band":"mixed","rel":0.1},"I":{"desc":"Working things out, researching, experimenting and solving problems.","sum":20,"mean":2,"answered":10,"name":"Thinking","band":"mixed","rel":0},"A":{"desc":"Making, designing, writing, performing and original ideas.","sum":18,"mean":1.8,"answered":10,"name":"Creating","band":"mixed","rel":-0.2},"S":{"desc":"Teaching, helping, caring and working with people.","sum":19,"mean":1.9,"answered":10,"name":"Helping","band":"mixed","rel":-0.1},"E":{"desc":"Leading, selling, persuading, starting things and taking risks.","sum":23,"mean":2.3,"answered":10,"name":"Persuading","band":"mixed","rel":0.3},"C":{"desc":"Organising information, keeping records and following clear procedures.","sum":19,"mean":1.9,"answered":10,"name":"Organising","band":"mixed","rel":-0.1}},"order":["E","R","I","S","C","A"],"top3":["E","R","I"],"topTied":false,"topWithTies":["E","R","I"],"avg":2},"abilities":{"abstract":{"x":9,"n":12,"answered":12,"chance":1.5,"se":1.5,"hardest":4,"hardestText":"puzzles with four changing rules"},"verbal":{"x":6,"n":10,"answered":10,"chance":2,"se":1.5,"hardest":4,"hardestText":"careful reasoning and spotting weak arguments"},"spatial":{"x":8,"n":12,"answered":12,"chance":2.4,"se":1.6,"hardest":8,"hardestText":"shapes made of 8 cubes"},"numerical":{"score":15,"n":24,"level":0,"patchyAt":null,"levels":[{"level":1,"correct":1,"attempted":4,"qualifies":false},{"level":2,"correct":4,"attempted":4,"qualifies":false},{"level":3,"correct":3,"attempted":4,"qualifies":false},{"level":4,"correct":2,"attempted":4,"qualifies":false},{"level":5,"correct":2,"attempted":4,"qualifies":false},{"level":6,"correct":3,"attempted":4,"qualifies":false}],"grid":[["wrong","correct","wrong","wrong"],["correct","correct","correct","correct"],["correct","wrong","correct","correct"],["correct","wrong","correct","wrong"],["wrong","correct","correct","wrong"],["correct","correct","correct","wrong"]],"calcOn":[11,19],"calcOff":[4,5],"twin":{"pairs":8,"ladderCorrect":5,"timedCorrect":4,"gap":1,"timedTotal":8,"timedAnswered":8}}},"values":{"list":[{"code":"VAL_VAR","name":"Variety","mean":5,"wins":0,"n":2,"rank":1},{"code":"VAL_SEC","name":"Security","mean":4,"wins":2,"n":2,"rank":2},{"code":"VAL_REC","name":"Recognition","mean":3,"wins":1,"n":2,"rank":3},{"code":"VAL_HLP","name":"Helping","mean":3,"wins":0,"n":2,"rank":4},{"code":"VAL_SUP","name":"Support","mean":2.5,"wins":1,"n":2,"rank":5},{"code":"VAL_CRE","name":"Creativity","mean":2.5,"wins":1,"n":2,"rank":5},{"code":"VAL_ACH","name":"Achievement","mean":2.5,"wins":0,"n":2,"rank":7},{"code":"VAL_REL","name":"Relationships","mean":2.5,"wins":0,"n":2,"rank":7},{"code":"VAL_INC","name":"Income","mean":2,"wins":1,"n":2,"rank":9},{"code":"VAL_IND","name":"Independence","mean":1.5,"wins":1,"n":2,"rank":10}],"top3":["VAL_VAR","VAL_SEC","VAL_REC"],"tiedTop":false},"personality":{"facets":{"N1":{"name":"Anxiety","mean":3,"n":4,"N":4,"halfA":4,"halfB":2,"band":"in the middle","rel":0.05},"N2":{"name":"Anger","mean":2.5,"n":4,"N":4,"halfA":3,"halfB":2,"band":"in the middle","rel":-0.45},"N4":{"name":"Self-consciousness","mean":3,"n":4,"N":4,"halfA":3,"halfB":3,"band":"in the middle","rel":0.05},"N6":{"name":"Vulnerability to stress","mean":2,"n":4,"N":4,"halfA":1.5,"halfB":2.5,"band":"less like me","rel":-0.95},"E1":{"name":"Friendliness","mean":2.75,"n":4,"N":4,"halfA":3,"halfB":2.5,"band":"in the middle","rel":-0.2},"E2":{"name":"Gregariousness","mean":2.5,"n":4,"N":4,"halfA":3,"halfB":2,"band":"in the middle","rel":-0.45},"E3":{"name":"Assertiveness","mean":4.25,"n":4,"N":4,"halfA":3.5,"halfB":5,"band":"more like me","rel":1.3},"E4":{"name":"Activity level","mean":2.25,"n":4,"N":4,"halfA":3,"halfB":1.5,"band":"less like me","rel":-0.7},"O1":{"name":"Imagination","mean":3.25,"n":4,"N":4,"halfA":4,"halfB":2.5,"band":"in the middle","rel":0.3},"O2":{"name":"Artistic interests","mean":3.5,"n":4,"N":4,"halfA":2.5,"halfB":4.5,"band":"in the middle","rel":0.55},"O5":{"name":"Intellect","mean":3.5,"n":4,"N":4,"halfA":3.5,"halfB":3.5,"band":"in the middle","rel":0.55},"A3":{"name":"Altruism","mean":3.5,"n":4,"N":4,"halfA":4,"halfB":3,"band":"in the middle","rel":0.55},"A4":{"name":"Cooperation","mean":3.5,"n":4,"N":4,"halfA":4,"halfB":3,"band":"in the middle","rel":0.55},"A6":{"name":"Sympathy","mean":3.5,"n":4,"N":4,"halfA":3.5,"halfB":3.5,"band":"in the middle","rel":0.55},"C1":{"name":"Self-efficacy","mean":2.5,"n":4,"N":4,"halfA":3,"halfB":2,"band":"in the middle","rel":-0.45},"C2":{"name":"Orderliness","mean":3.25,"n":4,"N":4,"halfA":4,"halfB":2.5,"band":"in the middle","rel":0.3},"C3":{"name":"Dutifulness","mean":2.5,"n":4,"N":4,"halfA":2,"halfB":3,"band":"in the middle","rel":-0.45},"C4":{"name":"Achievement-striving","mean":2.75,"n":4,"N":4,"halfA":4,"halfB":1.5,"band":"in the middle","rel":-0.2},"C5":{"name":"Self-discipline","mean":2,"n":4,"N":4,"halfA":1.5,"halfB":2.5,"band":"less like me","rel":-0.95},"C6":{"name":"Cautiousness","mean":3,"n":4,"N":4,"halfA":3,"halfB":3,"band":"in the middle","rel":0.05}},"headline":["E3","E2","E1","A6","A3","N1","N6","C2","C5","C4","O2","O5"],"avg":2.95},"workstyle":{"WS_STRUCT":{"mean":3.75,"n":4,"N":4},"WS_MENTOR":{"mean":3.33,"n":3,"N":3},"WS_DEBATE":{"mean":3.67,"n":3,"N":3},"WS_WORDS":{"mean":2,"n":2,"N":2},"WS_MAKE":{"mean":3,"n":2,"N":2},"WS_LEAD":{"mean":2.14,"n":7,"N":7},"WS_TEAM":{"mean":3.22,"n":9,"N":9}},"singles":{"WS_PAIR":{"v":1},"WS_121":{"v":3}},"motivation":{"MOT_SCH_INT":{"mean":3.67,"n":3,"N":3},"MOT_SCH_EXT":{"mean":3.67,"n":3,"N":3},"MOT_OWN_INT":{"mean":4,"n":3,"N":3},"MOT_OWN_EXT":{"mean":3.33,"n":3,"N":3}},"motDiff":{"sch":0,"own":0.67},"care":{"CARE_SYMP":{"mean":2,"n":4,"N":4},"CARE_DIST":{"mean":2.75,"n":4,"N":4},"CARE_BOUND":{"mean":1.67,"n":3,"N":3},"CARE_PA":{"mean":2.67,"n":3,"N":3}},"maths":{"tension":2.92,"evalMean":2.67,"learnMean":3.17,"avoid":3.25,"calm":3.67,"attribution":{"rush":5,"understand":1,"panic":5},"answered":12,"of":12,"skipped":[],"level":0},"box":{"numerical":"lower","tension":"boundary","key":null,"text":"Your tension answers sit between two boxes, so we will not put a label on it. There may be gaps to fill on the number puzzles.","timeCritical":false},"art":{"pull":2.5,"relief":3,"approval":3.5,"breadth":2.25,"D":-0.5,"Dband":"L","counts":{"A0N0":3,"A0N1":4,"A1N0":3,"A1N1":4},"answered":{"A0N0":4,"A0N1":4,"A1N0":4,"A1N1":4},"B":3,"K":3,"delta":0,"Tband":"hold","label":"Mixed or unclear","labelIndex":2,"modifiers":[],"complete":true},"families":[{"id":"1","name":"Allied health therapies","group":"1","I":49,"A":50,"V":50,"S":54,"tier":"possible","stability":"stable","mathsGate":"Usually GCSE or IGCSE Maths grade 4 or higher plus science A-levels for physiotherapy or occupational therapy degrees (typical; confirm for each course).","experiments":["Talk to a physiotherapist or occupational therapist about a normal day.","Volunteer for a few hours somewhere that supports people who are recovering.","Read about the training for two allied health jobs and compare them."]},{"id":"2","name":"Education","group":"2","I":47,"A":0,"V":33,"S":54,"tier":"weaker","stability":"stable","mathsGate":"Teaching training usually needs GCSE or IGCSE Maths at grade 4 or higher (typical; confirm for each country).","experiments":["Help a teacher or run a small club session for younger students.","Ask three teachers what they like and dislike about the job.","Explain a topic you know well to a friend and notice how it feels."]},{"id":"3","name":"Live experience and production","group":"3","I":52,"A":50,"V":33,"S":46,"tier":"weaker","stability":"stable","mathsGate":"No maths entry requirement; budgets and scheduling are used on the job.","experiments":["Join the crew for a school or community production in a new role.","Interview a stage manager or events producer.","Plan a small event from start to finish and note what you enjoyed."]},{"id":"4","name":"Nursing and welfare","group":"4","I":48,"A":50,"V":50,"S":48,"tier":"weaker","stability":"stable","mathsGate":"Nursing and midwifery degrees usually need GCSE or IGCSE Maths at grade 4 or higher, and a calculation test during training (typical; confirm).","experiments":["Spend a day shadowing a nurse or a social worker, if the school can arrange it.","Volunteer at a care home or a children's charity.","Talk with a nurse about the hard parts and the good parts."]},{"id":"5a","name":"Curation, exhibitions and stage design: Curation and exhibitions","group":"5","I":48,"A":100,"V":50,"S":60,"tier":"possible","stability":"sensitive to weighting","mathsGate":"No maths entry requirement for most routes; measuring and costing are used on the job.","experiments":["Visit a gallery or museum and ask a curator or designer how they started.","Design a small display or set model for a school event.","Write a short caption text for three objects and see if you enjoy it."]},{"id":"6","name":"Law and dispute resolution","group":"6","I":53,"A":0,"V":67,"S":56,"tier":"weaker","stability":"stable","mathsGate":"No maths entry requirement for law degrees; very good written reasoning is needed.","experiments":["Watch a mock trial or a school debate and note what interests you.","Join a debating or mooting club.","Talk with a lawyer about a typical week."]},{"id":"7","name":"Creative direction","group":"7","I":49,"A":100,"V":50,"S":67,"tier":"strong","stability":"sensitive to weighting","mathsGate":"No maths entry requirement; budgets and timing are used on the job.","experiments":["Put together a small portfolio of your own ideas and ask for feedback.","Direct a short piece or poster project with a few others.","Interview a creative director or art director."]},{"id":"8","name":"Psychology and therapy","group":"8","I":48,"A":0,"V":17,"S":56,"tier":"weaker","stability":"stable","mathsGate":"Psychology degrees usually need GCSE or IGCSE Maths at grade 4 or higher and include a statistics course (typical; confirm).","experiments":["Talk with a psychologist or a counsellor about what training is like.","Read a short, readable book about how people think or behave.","Look at a first-year psychology course outline, including the statistics."]},{"id":"9","name":"Media, communications and business","group":"9","I":52,"A":0,"V":67,"S":54,"tier":"weaker","stability":"stable","mathsGate":"Usually no maths entry requirement; some business degrees ask for GCSE or IGCSE Maths at grade 4 or higher.","experiments":["Help run the social media or newsletter for a club.","Interview someone who works in media or communications.","Write and edit a short piece, and ask someone to read it."]},{"id":"10","name":"Visual production","group":"10","I":48,"A":100,"V":50,"S":58,"tier":"possible","stability":"sensitive to weighting","mathsGate":"No maths entry requirement; timing and technical settings are used on the job.","experiments":["Make a short film, animation or photo series with a simple plan.","Shadow someone who edits or lights a production.","Learn one editing tool for a few weeks and see if you keep going."]},{"id":"11","name":"Public service and international","group":"11","I":51,"A":0,"V":50,"S":42,"tier":"weaker","stability":"stable","mathsGate":"Many routes ask for GCSE or IGCSE Maths at grade 4 or higher (typical; confirm).","experiments":["Join a model UN or a community project.","Talk with someone who works in public service or an international organisation.","Volunteer for a cause and notice which tasks you enjoy."]}],"wellbeing":{"triggered":true},"confidence":{"abstract":{"dots":2,"why":["original, not yet tested on other teenagers"]},"verbal":{"dots":2,"why":["original, not yet tested on other teenagers"]},"spatial":{"dots":2,"why":["original, not yet tested on other teenagers"]},"numerical":{"dots":2,"why":["original, not yet tested on other teenagers"]},"ONET_R":{"dots":3,"why":[]},"ONET_I":{"dots":3,"why":[]},"ONET_A":{"dots":3,"why":[]},"ONET_S":{"dots":3,"why":[]},"ONET_E":{"dots":3,"why":[]},"ONET_C":{"dots":3,"why":[]},"IPIP_N1":{"dots":3,"why":[]},"IPIP_N2":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_N4":{"dots":3,"why":[]},"IPIP_N6":{"dots":3,"why":[]},"IPIP_E1":{"dots":3,"why":[]},"IPIP_E2":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_E3":{"dots":3,"why":[]},"IPIP_E4":{"dots":3,"why":[]},"IPIP_O1":{"dots":3,"why":[]},"IPIP_O2":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_O5":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_A3":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_A4":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_A6":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_C1":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_C2":{"dots":3,"why":[]},"IPIP_C3":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_C4":{"dots":3,"why":[]},"IPIP_C5":{"dots":3,"why":[]},"IPIP_C6":{"dots":3,"why":[]},"WS_STRUCT":{"dots":2,"why":["original, not yet tested on other teenagers"]},"WS_MENTOR":{"dots":1,"why":["few questions in this scale"]},"WS_DEBATE":{"dots":1,"why":["few questions in this scale"]},"WS_WORDS":{"dots":1,"why":["few questions in this scale"]},"WS_MAKE":{"dots":1,"why":["few questions in this scale"]},"WS_LEAD":{"dots":3,"why":[]},"WS_TEAM":{"dots":3,"why":[]},"MOT_SCH_INT":{"dots":1,"why":["few questions in this scale"]},"MOT_SCH_EXT":{"dots":1,"why":["few questions in this scale"]},"MOT_OWN_INT":{"dots":1,"why":["few questions in this scale"]},"MOT_OWN_EXT":{"dots":1,"why":["few questions in this scale"]},"CARE_SYMP":{"dots":2,"why":["original, not yet tested on other teenagers"]},"CARE_DIST":{"dots":2,"why":["original, not yet tested on other teenagers"]},"CARE_BOUND":{"dots":1,"why":["few questions in this scale"]},"CARE_PA":{"dots":1,"why":["few questions in this scale"]},"values":{"dots":1,"why":["few questions in this scale"]},"maths":{"dots":2,"why":["original, not yet tested on other teenagers"]},"art":{"dots":2,"why":["original, not yet tested on other teenagers"]}},"texts":{"numberLevel":"Level 6 is multi-step problems, such as working backwards from a discount.","timeCriticalNote":null,"support":"Thank you for telling us. It is okay to feel like that. Please talk to a parent, your school counsellor or another adult you trust today. In the real test, the support lines chosen by the practice are listed here.","artIntro":"Your answers point in different directions, so we cannot say. That is a fair answer for now."},"parent":{"wellbeingNote":true},"demo":true};
+const DEMO_PARENT_REPORT = {"version":"2.1","generatedAt":"2026-01-01T00:00:00Z","student":{"firstName":"Alex"},"person":{"firstName":"Alex","age":17,"year":"Year 12","curriculum":"IB","country":"New Zealand","nationality":"Irish","notes":["Where you can study or work depends on your nationality, the country you live in and each country's own rules, and rules change. This is general information, not advice. Check official government and university sources, and ask a professional adviser.","You entered a nationality (Irish) that may differ from where you live (New Zealand). Fees, visa routes, work rights and the recognition of qualifications can differ between the two, so check both.","Your curriculum is IB. Universities and employers in different countries set their own entry requirements for each curriculum, so check each course page."]},"extendedTime":null,"arrivedByFile":false,"interests":{"scales":{"R":{"desc":"Practical, hands-on work with tools, machines, plants or animals.","sum":21,"mean":2.1,"answered":10,"name":"Doing","band":"mixed","rel":0.1},"I":{"desc":"Working things out, researching, experimenting and solving problems.","sum":20,"mean":2,"answered":10,"name":"Thinking","band":"mixed","rel":0},"A":{"desc":"Making, designing, writing, performing and original ideas.","sum":18,"mean":1.8,"answered":10,"name":"Creating","band":"mixed","rel":-0.2},"S":{"desc":"Teaching, helping, caring and working with people.","sum":19,"mean":1.9,"answered":10,"name":"Helping","band":"mixed","rel":-0.1},"E":{"desc":"Leading, selling, persuading, starting things and taking risks.","sum":23,"mean":2.3,"answered":10,"name":"Persuading","band":"mixed","rel":0.3},"C":{"desc":"Organising information, keeping records and following clear procedures.","sum":19,"mean":1.9,"answered":10,"name":"Organising","band":"mixed","rel":-0.1}},"order":["E","R","I","S","C","A"],"top3":["E","R","I"],"topTied":false,"topWithTies":["E","R","I"],"avg":2},"abilities":{"abstract":{"x":9,"n":12,"answered":12,"chance":1.5,"se":1.5,"hardest":4,"hardestText":"puzzles with four changing rules"},"verbal":{"x":6,"n":10,"answered":10,"chance":2,"se":1.5,"hardest":4,"hardestText":"careful reasoning and spotting weak arguments"},"spatial":{"x":8,"n":12,"answered":12,"chance":2.4,"se":1.6,"hardest":8,"hardestText":"shapes made of 8 cubes"},"numerical":{"score":15,"n":24,"level":0,"patchyAt":null,"levels":[{"level":1,"correct":1,"attempted":4,"qualifies":false},{"level":2,"correct":4,"attempted":4,"qualifies":false},{"level":3,"correct":3,"attempted":4,"qualifies":false},{"level":4,"correct":2,"attempted":4,"qualifies":false},{"level":5,"correct":2,"attempted":4,"qualifies":false},{"level":6,"correct":3,"attempted":4,"qualifies":false}],"grid":[["wrong","correct","wrong","wrong"],["correct","correct","correct","correct"],["correct","wrong","correct","correct"],["correct","wrong","correct","wrong"],["wrong","correct","correct","wrong"],["correct","correct","correct","wrong"]],"calcOn":[11,19],"calcOff":[4,5],"twin":{"pairs":8,"ladderCorrect":5,"timedCorrect":4,"gap":1,"timedTotal":8,"timedAnswered":8}}},"values":{"list":[{"code":"VAL_VAR","name":"Variety","mean":5,"wins":0,"n":2,"rank":1},{"code":"VAL_SEC","name":"Security","mean":4,"wins":2,"n":2,"rank":2},{"code":"VAL_REC","name":"Recognition","mean":3,"wins":1,"n":2,"rank":3},{"code":"VAL_HLP","name":"Helping","mean":3,"wins":0,"n":2,"rank":4},{"code":"VAL_SUP","name":"Support","mean":2.5,"wins":1,"n":2,"rank":5},{"code":"VAL_CRE","name":"Creativity","mean":2.5,"wins":1,"n":2,"rank":5},{"code":"VAL_ACH","name":"Achievement","mean":2.5,"wins":0,"n":2,"rank":7},{"code":"VAL_REL","name":"Relationships","mean":2.5,"wins":0,"n":2,"rank":7},{"code":"VAL_INC","name":"Income","mean":2,"wins":1,"n":2,"rank":9},{"code":"VAL_IND","name":"Independence","mean":1.5,"wins":1,"n":2,"rank":10}],"top3":["VAL_VAR","VAL_SEC","VAL_REC"],"tiedTop":false},"personality":{"facets":{"N1":{"name":"Anxiety","mean":3,"n":4,"N":4,"halfA":4,"halfB":2,"band":"in the middle","rel":0.05},"N2":{"name":"Anger","mean":2.5,"n":4,"N":4,"halfA":3,"halfB":2,"band":"in the middle","rel":-0.45},"N4":{"name":"Self-consciousness","mean":3,"n":4,"N":4,"halfA":3,"halfB":3,"band":"in the middle","rel":0.05},"N6":{"name":"Vulnerability to stress","mean":2,"n":4,"N":4,"halfA":1.5,"halfB":2.5,"band":"less like me","rel":-0.95},"E1":{"name":"Friendliness","mean":2.75,"n":4,"N":4,"halfA":3,"halfB":2.5,"band":"in the middle","rel":-0.2},"E2":{"name":"Gregariousness","mean":2.5,"n":4,"N":4,"halfA":3,"halfB":2,"band":"in the middle","rel":-0.45},"E3":{"name":"Assertiveness","mean":4.25,"n":4,"N":4,"halfA":3.5,"halfB":5,"band":"more like me","rel":1.3},"E4":{"name":"Activity level","mean":2.25,"n":4,"N":4,"halfA":3,"halfB":1.5,"band":"less like me","rel":-0.7},"O1":{"name":"Imagination","mean":3.25,"n":4,"N":4,"halfA":4,"halfB":2.5,"band":"in the middle","rel":0.3},"O2":{"name":"Artistic interests","mean":3.5,"n":4,"N":4,"halfA":2.5,"halfB":4.5,"band":"in the middle","rel":0.55},"O5":{"name":"Intellect","mean":3.5,"n":4,"N":4,"halfA":3.5,"halfB":3.5,"band":"in the middle","rel":0.55},"A3":{"name":"Altruism","mean":3.5,"n":4,"N":4,"halfA":4,"halfB":3,"band":"in the middle","rel":0.55},"A4":{"name":"Cooperation","mean":3.5,"n":4,"N":4,"halfA":4,"halfB":3,"band":"in the middle","rel":0.55},"A6":{"name":"Sympathy","mean":3.5,"n":4,"N":4,"halfA":3.5,"halfB":3.5,"band":"in the middle","rel":0.55},"C1":{"name":"Self-efficacy","mean":2.5,"n":4,"N":4,"halfA":3,"halfB":2,"band":"in the middle","rel":-0.45},"C2":{"name":"Orderliness","mean":3.25,"n":4,"N":4,"halfA":4,"halfB":2.5,"band":"in the middle","rel":0.3},"C3":{"name":"Dutifulness","mean":2.5,"n":4,"N":4,"halfA":2,"halfB":3,"band":"in the middle","rel":-0.45},"C4":{"name":"Achievement-striving","mean":2.75,"n":4,"N":4,"halfA":4,"halfB":1.5,"band":"in the middle","rel":-0.2},"C5":{"name":"Self-discipline","mean":2,"n":4,"N":4,"halfA":1.5,"halfB":2.5,"band":"less like me","rel":-0.95},"C6":{"name":"Cautiousness","mean":3,"n":4,"N":4,"halfA":3,"halfB":3,"band":"in the middle","rel":0.05}},"headline":["E3","E2","E1","A6","A3","N1","N6","C2","C5","C4","O2","O5"],"avg":2.95},"workstyle":{"WS_STRUCT":{"mean":3.75,"n":4,"N":4},"WS_MENTOR":{"mean":3.33,"n":3,"N":3},"WS_DEBATE":{"mean":3.67,"n":3,"N":3},"WS_WORDS":{"mean":2,"n":2,"N":2},"WS_MAKE":{"mean":3,"n":2,"N":2},"WS_LEAD":{"mean":2.14,"n":7,"N":7},"WS_TEAM":{"mean":3.22,"n":9,"N":9}},"singles":{"WS_PAIR":{"v":1},"WS_121":{"v":3}},"motivation":{"MOT_SCH_INT":{"mean":3.67,"n":3,"N":3},"MOT_SCH_EXT":{"mean":3.67,"n":3,"N":3},"MOT_OWN_INT":{"mean":4,"n":3,"N":3},"MOT_OWN_EXT":{"mean":3.33,"n":3,"N":3}},"motDiff":{"sch":0,"own":0.67},"care":{"CARE_SYMP":{"mean":2,"n":4,"N":4},"CARE_DIST":{"mean":2.75,"n":4,"N":4},"CARE_BOUND":{"mean":1.67,"n":3,"N":3},"CARE_PA":{"mean":2.67,"n":3,"N":3}},"maths":{"tension":2.92,"evalMean":2.67,"learnMean":3.17,"avoid":3.25,"calm":3.67,"attribution":{"rush":5,"understand":1,"panic":5},"answered":12,"of":12,"skipped":[],"level":0},"box":{"numerical":"lower","tension":"boundary","key":null,"text":"Your tension answers sit between two boxes, so we will not put a label on it. There may be gaps to fill on the number puzzles.","timeCritical":false},"art":{"pull":2.5,"relief":3,"approval":3.5,"breadth":2.25,"D":-0.5,"Dband":"L","counts":{"A0N0":3,"A0N1":4,"A1N0":3,"A1N1":4},"answered":{"A0N0":4,"A0N1":4,"A1N0":4,"A1N1":4},"B":3,"K":3,"delta":0,"Tband":"hold","label":"Mixed or unclear","labelIndex":2,"modifiers":[],"complete":true},"families":[{"id":"1","name":"Allied health therapies","group":"1","I":49,"A":50,"V":50,"S":54,"tier":"possible","stability":"stable","mathsGate":"Usually GCSE or IGCSE Maths grade 4 or higher plus science A-levels for physiotherapy or occupational therapy degrees (typical; confirm for each course).","experiments":["Talk to a physiotherapist or occupational therapist about a normal day.","Volunteer for a few hours somewhere that supports people who are recovering.","Read about the training for two allied health jobs and compare them."]},{"id":"2","name":"Education","group":"2","I":47,"A":0,"V":33,"S":54,"tier":"weaker","stability":"stable","mathsGate":"Teaching training usually needs GCSE or IGCSE Maths at grade 4 or higher (typical; confirm for each country).","experiments":["Help a teacher or run a small club session for younger students.","Ask three teachers what they like and dislike about the job.","Explain a topic you know well to a friend and notice how it feels."]},{"id":"3","name":"Live experience and production","group":"3","I":52,"A":50,"V":33,"S":46,"tier":"weaker","stability":"stable","mathsGate":"No maths entry requirement; budgets and scheduling are used on the job.","experiments":["Join the crew for a school or community production in a new role.","Interview a stage manager or events producer.","Plan a small event from start to finish and note what you enjoyed."]},{"id":"4","name":"Nursing and welfare","group":"4","I":48,"A":50,"V":50,"S":48,"tier":"weaker","stability":"stable","mathsGate":"Nursing and midwifery degrees usually need GCSE or IGCSE Maths at grade 4 or higher, and a calculation test during training (typical; confirm).","experiments":["Spend a day shadowing a nurse or a social worker, if the school can arrange it.","Volunteer at a care home or a children's charity.","Talk with a nurse about the hard parts and the good parts."]},{"id":"5a","name":"Curation, exhibitions and stage design: Curation and exhibitions","group":"5","I":48,"A":100,"V":50,"S":60,"tier":"possible","stability":"sensitive to weighting","mathsGate":"No maths entry requirement for most routes; measuring and costing are used on the job.","experiments":["Visit a gallery or museum and ask a curator or designer how they started.","Design a small display or set model for a school event.","Write a short caption text for three objects and see if you enjoy it."]},{"id":"6","name":"Law and dispute resolution","group":"6","I":53,"A":0,"V":67,"S":56,"tier":"weaker","stability":"stable","mathsGate":"No maths entry requirement for law degrees; very good written reasoning is needed.","experiments":["Watch a mock trial or a school debate and note what interests you.","Join a debating or mooting club.","Talk with a lawyer about a typical week."]},{"id":"7","name":"Creative direction","group":"7","I":49,"A":100,"V":50,"S":67,"tier":"strong","stability":"sensitive to weighting","mathsGate":"No maths entry requirement; budgets and timing are used on the job.","experiments":["Put together a small portfolio of your own ideas and ask for feedback.","Direct a short piece or poster project with a few others.","Interview a creative director or art director."]},{"id":"8","name":"Psychology and therapy","group":"8","I":48,"A":0,"V":17,"S":56,"tier":"weaker","stability":"stable","mathsGate":"Psychology degrees usually need GCSE or IGCSE Maths at grade 4 or higher and include a statistics course (typical; confirm).","experiments":["Talk with a psychologist or a counsellor about what training is like.","Read a short, readable book about how people think or behave.","Look at a first-year psychology course outline, including the statistics."]},{"id":"9","name":"Media, communications and business","group":"9","I":52,"A":0,"V":67,"S":54,"tier":"weaker","stability":"stable","mathsGate":"Usually no maths entry requirement; some business degrees ask for GCSE or IGCSE Maths at grade 4 or higher.","experiments":["Help run the social media or newsletter for a club.","Interview someone who works in media or communications.","Write and edit a short piece, and ask someone to read it."]},{"id":"10","name":"Visual production","group":"10","I":48,"A":100,"V":50,"S":58,"tier":"possible","stability":"sensitive to weighting","mathsGate":"No maths entry requirement; timing and technical settings are used on the job.","experiments":["Make a short film, animation or photo series with a simple plan.","Shadow someone who edits or lights a production.","Learn one editing tool for a few weeks and see if you keep going."]},{"id":"11","name":"Public service and international","group":"11","I":51,"A":0,"V":50,"S":42,"tier":"weaker","stability":"stable","mathsGate":"Many routes ask for GCSE or IGCSE Maths at grade 4 or higher (typical; confirm).","experiments":["Join a model UN or a community project.","Talk with someone who works in public service or an international organisation.","Volunteer for a cause and notice which tasks you enjoy."]}],"wellbeing":{"triggered":true},"confidence":{"abstract":{"dots":2,"why":["original, not yet tested on other teenagers"]},"verbal":{"dots":2,"why":["original, not yet tested on other teenagers"]},"spatial":{"dots":2,"why":["original, not yet tested on other teenagers"]},"numerical":{"dots":2,"why":["original, not yet tested on other teenagers"]},"ONET_R":{"dots":3,"why":[]},"ONET_I":{"dots":3,"why":[]},"ONET_A":{"dots":3,"why":[]},"ONET_S":{"dots":3,"why":[]},"ONET_E":{"dots":3,"why":[]},"ONET_C":{"dots":3,"why":[]},"IPIP_N1":{"dots":3,"why":[]},"IPIP_N2":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_N4":{"dots":3,"why":[]},"IPIP_N6":{"dots":3,"why":[]},"IPIP_E1":{"dots":3,"why":[]},"IPIP_E2":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_E3":{"dots":3,"why":[]},"IPIP_E4":{"dots":3,"why":[]},"IPIP_O1":{"dots":3,"why":[]},"IPIP_O2":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_O5":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_A3":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_A4":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_A6":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_C1":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_C2":{"dots":3,"why":[]},"IPIP_C3":{"dots":2,"why":["close to a band edge, so could be either band"]},"IPIP_C4":{"dots":3,"why":[]},"IPIP_C5":{"dots":3,"why":[]},"IPIP_C6":{"dots":3,"why":[]},"WS_STRUCT":{"dots":2,"why":["original, not yet tested on other teenagers"]},"WS_MENTOR":{"dots":1,"why":["few questions in this scale"]},"WS_DEBATE":{"dots":1,"why":["few questions in this scale"]},"WS_WORDS":{"dots":1,"why":["few questions in this scale"]},"WS_MAKE":{"dots":1,"why":["few questions in this scale"]},"WS_LEAD":{"dots":3,"why":[]},"WS_TEAM":{"dots":3,"why":[]},"MOT_SCH_INT":{"dots":1,"why":["few questions in this scale"]},"MOT_SCH_EXT":{"dots":1,"why":["few questions in this scale"]},"MOT_OWN_INT":{"dots":1,"why":["few questions in this scale"]},"MOT_OWN_EXT":{"dots":1,"why":["few questions in this scale"]},"CARE_SYMP":{"dots":2,"why":["original, not yet tested on other teenagers"]},"CARE_DIST":{"dots":2,"why":["original, not yet tested on other teenagers"]},"CARE_BOUND":{"dots":1,"why":["few questions in this scale"]},"CARE_PA":{"dots":1,"why":["few questions in this scale"]},"values":{"dots":1,"why":["few questions in this scale"]},"maths":{"dots":2,"why":["original, not yet tested on other teenagers"]},"art":{"dots":2,"why":["original, not yet tested on other teenagers"]}},"texts":{"numberLevel":"Level 6 is multi-step problems, such as working backwards from a discount.","timeCriticalNote":null,"support":"Thank you for telling us. It is okay to feel like that. Please talk to a parent, your school counsellor or another adult you trust today. In the real test, the support lines chosen by the practice are listed here.","artIntro":"Your answers point in different directions, so we cannot say. That is a fair answer for now."},"parent":{"wellbeingReasons":["Reported feeling very low at the end of a sitting (W1S1)","Reported feeling very low at the end of a sitting (W1S2)"],"flags":[],"statements":[{"n":1,"statement":"Prefers explaining in words and arguing a case","result":"not supported","evidence":"Words 2, Making 3, Debate 3.67, word puzzles 6 of 10"},{"n":2,"statement":"Prefers one-to-one or pairs to big groups","result":"not supported","evidence":"Pairs/one-to-one minus teamwork -1.22, Gregariousness 2.5, Teamwork 3.22"},{"n":3,"statement":"Does well inside structure and routine","result":"partly","evidence":"Structure 3.75, Orderliness 3.25"},{"n":4,"statement":"Motivated by goals they own, not marks","result":"partly","evidence":"Own-goal interest minus school interest 0.33; school outside reasons minus own 0.34"},{"n":5,"statement":"A mentor they respect matters","result":"partly","evidence":"Mentor 3.33"},{"n":6,"statement":"Leads in debate-like or operational settings","result":"not supported","evidence":"Leadership 2.14, Debate 3.67, Assertiveness 4.25"}],"predictions":null,"schoolGrade":null,"openAnswers":{"RF01":"Demo text.","RF02":"","RF03":"","WB3":""},"paradata":{},"calcGap":{"on":[11,19],"off":[4,5]},"twin":{"pairs":8,"ladderCorrect":5,"timedCorrect":4,"gap":1,"timedTotal":8,"timedAnswered":8},"state":{"tension":5,"effort":8},"ticks":{},"registration":{"id":"RDEMO0001","fullName":"Alex Sample Example","firstName":"Alex","age":17,"year":"Year 12","curriculum":"IB","school":"Sample School","country":"New Zealand","nationality":"Irish","studentEmail":"","parentName":"Sample Parent","parentEmail":"parent@example.invalid","consent":"parent/guardian consent ticked (sample)","referredBy":"Sample counsellor","registered":"2026-01-01"},"rawScores":[["Shape puzzles","9 of 12","",2],["Word puzzles","6 of 10","",2],["Cube puzzles","8 of 12","",2],["Number ladder","level 0 of 6","",2],["Interest R Doing",21,"mixed",3],["Interest I Thinking",20,"mixed",3],["Interest A Creating",18,"mixed",3],["Interest S Helping",19,"mixed",3],["Interest E Persuading",23,"mixed",3],["Interest C Organising",19,"mixed",3],["Style N1",3,"in the middle",3],["Style N2",2.5,"in the middle",2],["Style N4",3,"in the middle",3],["Style N6",2,"less like me",3],["Style E1",2.75,"in the middle",3],["Style E2",2.5,"in the middle",2],["Style E3",4.25,"more like me",3],["Style E4",2.25,"less like me",3],["Style O1",3.25,"in the middle",3],["Style O2",3.5,"in the middle",2],["Style O5",3.5,"in the middle",2],["Style A3",3.5,"in the middle",2],["Style A4",3.5,"in the middle",2],["Style A6",3.5,"in the middle",2],["Style C1",2.5,"in the middle",2],["Style C2",3.25,"in the middle",3],["Style C3",2.5,"in the middle",2],["Style C4",2.75,"in the middle",3],["Style C5",2,"less like me",3],["Style C6",3,"in the middle",3],["Value Variety",5,"rank 1",1],["Value Security",4,"rank 2",1],["Value Recognition",3,"rank 3",1],["Value Helping",3,"rank 4",1],["Value Support",2.5,"rank 5",1],["Value Creativity",2.5,"rank 5",1],["Value Achievement",2.5,"rank 7",1],["Value Relationships",2.5,"rank 7",1],["Value Income",2,"rank 9",1],["Value Independence",1.5,"rank 10",1],["Maths feelings",2.92,"",2],["Art verdict","Mixed or unclear","",2]]},"demo":true};
+
+/* demo.js - DEMO MODE ONLY (?demo=1). A local pretend server that lives inside this page. It sends nothing anywhere.
+   It uses invented sample items with a MOCK KEY (the right answer is always "B", or the 2nd option) and a canned sample report.
+   No real test items, keys or personal data are in this file. */
+'use strict';
+const DEMO_CURRICULA = ['British (GCSE / A level)', 'IB', 'CBSE / Indian', 'American', 'Other'];
+const DEMO_BRAND = { name: 'MentoraVibes Career Assessment', logo: '', accent: '#1f5f8b', contact: '', privacy: 'Demo mode: nothing you type leaves this browser tab.', parentGetsResults: false };
+const DemoServer = (function () {
+  const key = 'ca_demo_server', MOCK = 'B';
+  const lik = ['Strongly disagree', 'Disagree', 'Neither agree nor disagree', 'Agree', 'Strongly agree'];
+  const mcOpts = ['A', 'B', 'C', 'D', 'E'].map(l => ({ letter: l, text: 'Demo option ' + l }));
+  const I = {
+    PM1: { id: 'PM1', type: 'matrix_svg', spec: DEMO_SPECS.matrix1, practice: true, feedback: true },
+    PN1: { id: 'PN1', type: 'mc', text: 'Demo practice: choose B. (A real question would be a number puzzle.)', options: mcOpts, practice: true, calculator: true },
+    PT1: { id: 'PT1', type: 'mc', text: 'Demo quick-question practice: choose B.', options: mcOpts, practice: true, calculator: true, practice_format: 'speeded' },
+    DM1: { id: 'DM1', type: 'matrix_svg', spec: DEMO_SPECS.matrix1 }, DM2: { id: 'DM2', type: 'matrix_svg', spec: DEMO_SPECS.matrix2 },
+    DL1: { id: 'DL1', type: 'mc', text: 'Demo ladder question 1 (level 1). Choose B.', options: mcOpts, calculator: true }, DL2: { id: 'DL2', type: 'mc', text: 'Demo ladder question 2 (level 1). Choose B.', options: mcOpts, calculator: false },
+    DL3: { id: 'DL3', type: 'mc', text: 'Demo ladder question 3 (level 2). Choose B.', options: mcOpts, calculator: true }, DL4: { id: 'DL4', type: 'mc', text: 'Demo ladder question 4 (level 2). Choose B.', options: mcOpts, calculator: true },
+    DS1: { id: 'DS1', type: 'mc', text: 'Demo quick question 1. Choose B.', options: mcOpts, calculator: true }, DS2: { id: 'DS2', type: 'mc', text: 'Demo quick question 2. Choose B.', options: mcOpts, calculator: false },
+    DR1: { id: 'DR1', type: 'likert5', text: 'Demo statement one. Pick any answer.', options: lik }, DR2: { id: 'DR2', type: 'likert5', text: 'Demo statement two.', options: lik }, DR3: { id: 'DR3', type: 'likert5', text: 'Demo statement three.', options: lik },
+    CI1: { id: 'CI1', type: 'slider0_10', text: 'How tense did the demo puzzles feel? (0 = not at all, 10 = extremely)' }, CI2: { id: 'CI2', type: 'slider0_10', text: 'How hard did you try? (0 to 10)' },
+    W1S1: { id: 'W1S1', type: 'faces5', text: 'How are you feeling right now?', options: ['Very low', 'Low', 'OK', 'Good', 'Very good'] }, W1S2: { id: 'W1S2', type: 'faces5', text: 'How are you feeling right now?', options: ['Very low', 'Low', 'OK', 'Good', 'Very good'] },
+    DC1: { id: 'DC1', type: 'cube_rotation_svg', spec: DEMO_SPECS.cube },
+    DO1: { id: 'DO1', type: 'onet5', text: 'Demo activity one (not a real O*NET item)', options: ['Strongly Dislike', 'Dislike', 'Unsure', 'Like', 'Strongly Like'].map((t, i) => ({ value: i + 1, text: t })) },
+    DO2: { id: 'DO2', type: 'onet5', text: 'Demo activity two (not a real O*NET item)', options: ['Strongly Dislike', 'Dislike', 'Unsure', 'Like', 'Strongly Like'].map((t, i) => ({ value: i + 1, text: t })) },
+    DV1: { id: 'DV1', type: 'forced_choice', stem: 'Demo choice', options: [{ letter: 'A', text: 'Demo job A' }, { letter: 'B', text: 'Demo job B' }] },
+    DT1: { id: 'DT1', type: 'forced_choice', stem: 'Demo choice', options: [{ letter: 'A', text: 'Demo activity A' }, { letter: 'B', text: 'Demo activity B' }] },
+    DT2: { id: 'DT2', type: 'forced_choice', stem: 'Demo choice', options: [{ letter: 'A', text: 'Demo activity C' }, { letter: 'B', text: 'Demo activity D' }] },
+    DE1: { id: 'DE1', type: 'tension5', text: 'Demo situation one', options: ['Not tense at all', 'A little tense', 'Somewhat tense', 'Quite tense', 'Very tense'] },
+    DE2: { id: 'DE2', type: 'tension5', text: 'Demo situation two', options: ['Not tense at all', 'A little tense', 'Somewhat tense', 'Quite tense', 'Very tense'] },
+    RF1: { id: 'RF1', type: 'open', text: 'Demo open question (optional).' },
+    WB1: { id: 'WB1', type: 'faces5', text: 'How are you feeling right now?', options: ['Very low', 'Low', 'OK', 'Good', 'Very good'] },
+    WB2: { id: 'WB2', type: 'choice', text: 'Was any part of the test uncomfortable for you?', options: ['No', 'A little', 'Yes, quite a lot'] },
+    WB3: { id: 'WB3', type: 'open', text: 'If yes, which part? (optional)' }
+  };
+  const info = (id, title, paras, extra) => Object.assign({ kind: 'info', id, title, paras }, extra || {});
+  const steps = {
+    1: [info('D1-01', 'DEMO: Welcome {NAME}', ['This is DEMO MODE. Nothing you do here is sent anywhere. The questions are invented and the right answer is always B. The real test has its own, longer sittings.', 'In the real test, the practice named at the top sees all your answers and results, including how maths makes you feel. Some questions are similar to other career questionnaires you may have taken.']),
+      { kind: 'assent', id: 'D1-02', title: 'Your agreement', ticks: ['I understand this is a demo.', 'I am happy to start.', 'I know I can pause, stop, or ask to talk first.'], startLabel: 'Start', talkLabel: "I'd like to talk about this first" },
+      { kind: 'practice', id: 'D1-03', title: 'Practice', instruction: 'Choose the best answer. Demo only.', itemIds: ['PM1', 'PN1', 'PT1'] },
+      { kind: 'intro', id: 'D1-04', section: 'D_MATRIX', title: 'Shape puzzles (demo)', text: 'Two demo shape puzzles. You have 90 seconds.' },
+      { kind: 'section', id: 'D_MATRIX' },
+      { kind: 'intro', id: 'D1-05', section: 'D_LADDER', title: 'Number ladder (demo)', text: 'Four demo questions in two levels. Try skipping one, and try getting both wrong at a level to see the gentle move-on offer.' },
+      { kind: 'section', id: 'D_LADDER' },
+      { kind: 'intro', id: 'D1-06', section: 'D_SPEED', title: 'Quick questions (demo)', text: 'Each question stays for 8 seconds in this demo (40 in the real test) and then moves on by itself.' },
+      { kind: 'section', id: 'D_SPEED' },
+      { kind: 'block', id: 'D1-07', instruction: 'Say how much you agree.', itemIds: ['DR1', 'DR2', 'DR3'], perScreen: 3 },
+      { kind: 'checkin', id: 'D1-08', title: 'Check-in', instruction: 'Two quick sliders.', itemIds: ['CI1', 'CI2'] },
+      { kind: 'wellbeing', id: 'D1-09', title: 'How are you?', itemIds: ['W1S1'] },
+      { kind: 'submit', id: 'D1-10', sitting: 1, title: 'Finished Sitting 1 (demo)', text: 'Press Submit. In the demo this only locks the demo sitting inside this page.' }],
+    2: [info('D2-01', 'DEMO: Welcome back', ['Demo sitting 2.']),
+      { kind: 'intro', id: 'D2-02', section: 'D_CUBE', title: 'Cube puzzle (demo)', text: 'One demo cube puzzle.' }, { kind: 'section', id: 'D_CUBE' },
+      { kind: 'onet_intro', id: 'D2-03', title: 'Interests', attribution: 'DEMO: in the real test, the O*NET® Interest Profiler Short Form attribution appears here. These two activities are invented.', ccLink: 'https://creativecommons.org/licenses/by-nd/4.0/', srcLink: 'https://www.onetcenter.org/IP.html', ours: 'Demo instructions.' },
+      { kind: 'block', id: 'D2-04', itemIds: ['DO1', 'DO2'], perScreen: 2, instruction: '', kindOverride: 'onet', attribution: 'demo', ccLink: 'https://creativecommons.org/licenses/by-nd/4.0/', srcLink: 'https://www.onetcenter.org/IP.html' },
+      { kind: 'block', id: 'D2-05', itemIds: ['DV1'], perScreen: 1, instruction: 'If you could only have ONE of these, which would you choose?' },
+      { kind: 'wellbeing', id: 'D2-06', title: 'How are you?', itemIds: ['W1S2'] },
+      { kind: 'submit', id: 'D2-07', sitting: 2, title: 'Finished Sitting 2 (demo)', text: 'Press Submit.' }],
+    3: [info('D3-01', 'DEMO: Last sitting', ['Demo sitting 3.'], { talkFirst: true }),
+      { kind: 'block', id: 'D3-02', itemIds: ['DT1', 'DT2'], perScreen: 1, instruction: 'Imagine a free day. Pick the one you would rather do.', kindOverride: 'choice' },
+      info('D3-03', 'Numbers and maths: please read', ['Demo: the practice will see your answers to these questions, and you can skip any.']),
+      { kind: 'block', id: 'D3-04', itemIds: ['DE1', 'DE2'], perScreen: 2, instruction: 'How tense would you feel?', skippable: true },
+      { kind: 'block', id: 'D3-05', itemIds: ['RF1'], perScreen: 1, instruction: 'Optional.', kindOverride: 'open' },
+      { kind: 'wellbeing', id: 'D3-06', title: 'How are you?', itemIds: ['WB1', 'WB2', 'WB3'], final: true },
+      { kind: 'submit', id: 'D3-07', sitting: 3, final: true, title: 'Finished all three (demo)', text: 'Press Submit. The demo will then show a SAMPLE report built from a made-up respondent.' }]
+  };
+  const sections = {
+    D_MATRIX: { sitting: 1, mode: 'timed', limitSec: 90, itemIds: ['DM1', 'DM2'] }, D_LADDER: { sitting: 1, mode: 'soft', limitSec: 600, extraSec: 300, groupSize: 2, itemIds: ['DL1', 'DL2', 'DL3', 'DL4'] },
+    D_SPEED: { sitting: 1, mode: 'speeded', limitSec: 60, perItemSec: 8, itemIds: ['DS1', 'DS2'] }, D_CUBE: { sitting: 2, mode: 'timed', limitSec: 120, itemIds: ['DC1'] }
+  };
+  const sectionOf = {}; Object.keys(sections).forEach(k => sections[k].itemIds.forEach(i => (sectionOf[i] = k)));
+  const sittingOf = {}; [1, 2, 3].forEach(n => steps[n].forEach(st => (st.itemIds || []).forEach(i => (sittingOf[i] = n)))); Object.keys(sections).forEach(k => sections[k].itemIds.forEach(i => (sittingOf[i] = sections[k].sitting)));
+  let db = JSON.parse(sessionStorage.getItem(key) || 'null') || { sit: { 1: blank(), 2: blank(), 3: blank() }, released: false, fails: 0 };
+  function blank() { return { status: 'open', answers: {}, sections: {}, lastStep: null, startedAt: null }; }
+  const persist = () => sessionStorage.setItem(key, JSON.stringify(db));
+  const clone = o => JSON.parse(JSON.stringify(o));
+  function access(n) { if (n > 1 && db.sit[n - 1].status !== 'locked') return { allowed: false, reason: 'previous' }; return { allowed: true }; }
+  function remaining(m, now) { if (m.closedAt) return 0; if (m.mode === 'soft') return Math.max(0, m.limitMs - m.vis); if (m.pauseStart) return Math.max(0, m.deadline - m.pauseStart); return Math.max(0, m.deadline - now); }
+  const handlers = {
+    open: () => ({ ok: true, name: (db.reg && db.reg.firstName) || 'Demo', rid: 'RDEMO0001', brand: DEMO_BRAND, reg: db.reg || null, state: st() }), state: () => ({ ok: true, state: st() }),
+    ping: () => ({ ok: true, configured: true, brand: DEMO_BRAND, requireInvite: true, curricula: DEMO_CURRICULA }),
+    register(b) {   // mock registration: same rules as the real server, nothing leaves the browser
+      if (String(b.invite || '').toUpperCase().replace(/[^A-Z0-9]/g, '') !== 'DEMOINVITE') return { ok: false, error: 'bad_invite', message: 'That invite code did not work. In demo mode the code is DEMO-INVITE.' };
+      const g = b.reg || {}, e = {}; const age = Number(g.age);
+      if (String(g.fullName || '').trim().length < 2) e.fullName = 'Please enter your full name.'; if (!String(g.firstName || '').trim()) e.firstName = 'Please enter the name you like to be called.';
+      if (!(age >= 14 && age <= 19 && age % 1 === 0)) e.age = 'Age must be a whole number from 14 to 19.'; if (!String(g.year || '').trim()) e.year = 'Please enter your school year or grade.';
+      if (DEMO_CURRICULA.indexOf(g.curriculum) < 0) e.curriculum = 'Please choose a curriculum.'; if (!String(g.country || '').trim()) e.country = 'Please enter the country you live in.';
+      const mail = x => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x || ''); if (g.studentEmail && !mail(g.studentEmail)) e.studentEmail = 'That email address does not look right.';
+      if (age < 18 && String(g.parentName || '').trim().length < 2) e.parentName = 'A parent or guardian name is needed for under-18s.';
+      if ((age < 18 || g.parentEmail) && !mail(g.parentEmail)) e.parentEmail = 'A valid parent or guardian email is needed' + (age < 18 ? ' for under-18s.' : '.');
+      if (age < 18 && g.consent !== true) e.consent = 'A parent or guardian must tick the consent box for under-18s.';
+      if (Object.keys(e).length) return { ok: false, error: 'invalid', fields: e, message: 'Please check the highlighted answers.' };
+      db.reg = { firstName: String(g.firstName).trim(), age, fullName: g.fullName, year: g.year, curriculum: g.curriculum, country: g.country }; persist();
+      return { ok: true, rid: 'RDEMO0001', code: 'demo', emailedTo: false, name: db.reg.firstName };
+    },
+    getSitting(b) {
+      const n = +b.n, ac = access(n); if (!ac.allowed) return { ok: true, blocked: ac }; if (db.sit[n].status === 'locked') return { ok: true, blocked: { reason: 'locked' } };
+      db.sit[n].startedAt = db.sit[n].startedAt || Date.now(); persist();
+      const nm = (db.reg && db.reg.firstName) || 'Demo'; const stp = clone(steps[n]).map(x => JSON.parse(JSON.stringify(x).replace(/\{NAME\}/g, nm.replace(/["\\]/g, ''))));
+      const inline = {}; stp.forEach(x => { if (x.kind !== 'section') (x.itemIds || []).forEach(i => (inline[i] = I[i])); });
+      const ans = {}; Object.entries(db.sit[n].answers).forEach(([k, v]) => (ans[k] = { v: v.v, skipped: !!v.skipped }));
+      return { ok: true, n, name: 'Demo', steps: stp, items: inline, answers: ans, lastStep: db.sit[n].lastStep, multiplier: 1, serverNow: Date.now(), texts: { support: 'Demo support message. In the real test this lists a school counsellor and verified support lines.' } };
+    },
+    startSection(b) {
+      const n = +b.n, def = sections[b.sectionId], S_ = db.sit[n], now = Date.now(); S_.sections = S_.sections || {};
+      let m = S_.sections[b.sectionId];
+      if (!m) m = S_.sections[b.sectionId] = { mode: def.mode, startedAt: now, limitMs: def.limitSec * 1000, extraMs: (def.extraSec || 0) * 1000, perItemMs: (def.perItemSec || 0) * 1000, deadline: now + def.limitSec * 1000, vis: 0, pauses: 0, voided: [] };
+      if (m.pauseStart) { m.deadline += Math.min(now - m.pauseStart, 180000); m.pauseStart = null; }
+      if (!m.closedAt && (m.mode === 'soft' ? m.vis >= m.limitMs + m.extraMs : now > m.deadline)) m.closedAt = now;
+      persist();
+      const ans = {}; def.itemIds.forEach(i => { if (S_.answers[i]) ans[i] = { v: S_.answers[i].v, skipped: !!S_.answers[i].skipped }; });
+      return { ok: true, sectionId: b.sectionId, mode: m.mode, closed: !!m.closedAt, items: m.closedAt ? [] : def.itemIds.map(i => I[i]), answers: ans, serverNow: now, remainingMs: m.mode === 'soft' ? Math.max(0, m.limitMs - m.vis) : remaining(m, now), extraMs: m.extraMs, visibleMs: m.vis, perItemMs: m.perItemMs, pauseUsed: m.pauses > 0, voided: m.voided, groupSize: def.groupSize || 0 };
+    },
+    save(b) {
+      const S_ = db.sit[+b.n]; if (S_.status === 'locked') return { ok: false, error: 'locked' };
+      Object.entries(b.answers || {}).forEach(([k, v]) => (S_.answers[k] = v)); if (b.step) S_.lastStep = b.step;
+      const sig = {}; const m = S_.sections && S_.sections[b.sectionId];
+      if (m && b.vis) { m.vis = Math.max(m.vis, b.vis); }
+      if (b.sectionClosed && S_.sections[b.sectionClosed]) S_.sections[b.sectionClosed].closedAt = S_.sections[b.sectionClosed].closedAt || Date.now();
+      if (S_.sections && S_.sections.D_LADDER && !S_.sections.D_LADDER.offered) {   // mock of the gentle discontinue rule: level 1 all wrong
+        const a = S_.answers; if (a.DL1 && a.DL2 && a.DL1.v !== MOCK && a.DL2.v !== MOCK) { S_.sections.D_LADDER.offered = true; sig.offerMoveOn = 1; }
+      }
+      persist(); return { ok: true, saved: Object.keys(b.answers || {}).length, signals: sig };
+    },
+    pause(b) { const m = db.sit[+b.n].sections[b.sectionId]; if (m.pauses || m.pauseStart) return { ok: false, error: 'pause_used', message: 'You already used your pause in this section.' }; m.pauseStart = Date.now(); m.pauses = 1; if (b.voidItem) m.voided.push(b.voidItem); persist(); return { ok: true }; },
+    resume(b) { const m = db.sit[+b.n].sections[b.sectionId], now = Date.now(); if (m.pauseStart) { m.deadline += Math.min(now - m.pauseStart, 180000); m.pauseStart = null; } persist(); return { ok: true, remainingMs: Math.max(0, m.deadline - now) }; },
+    moveOn(b) { const m = db.sit[+b.n].sections.D_LADDER; m.closedAt = Date.now(); m.moveOn = b.level; persist(); return { ok: true }; },
+    checkPractice(b) { return { ok: true, correct: String(b.v) === MOCK, line: 'Demo: the answer is always B.' }; },
+    talkFirst() { return { ok: true }; },
+    submit(b) { const n = +b.n, S_ = db.sit[n]; if (!S_) return { ok: false, error: 'bad_sitting' }; if (S_.status === 'locked') return { ok: true, already: true }; if (!access(n).allowed) return { ok: false, error: 'not_open', message: 'This sitting is not open yet.' }; Object.assign(S_.answers, b.answers || {}); S_.status = 'locked'; if (n === 3) db.released = true; persist(); return { ok: true, nextUnlockAt: n < 3 ? Date.now() + 5000 : null, released: n === 3 }; },
+    getReport() { if (!db.released) return { ok: false, error: 'not_released' }; return { ok: true, report: DEMO_REPORT }; }
+  };
+  function st() { return { sittings: [1, 2, 3].map(n => ({ n, status: db.sit[n].status, access: access(n), lastStep: db.sit[n].lastStep })), released: db.released, ticksOk: true, name: 'Demo' }; }
+  return {
+    call(b) {
+      if (b.action !== 'open' && b.action !== 'ping' && b.action !== 'register' && !b.pass) return Promise.resolve({ ok: false, error: 'bad_pass' });
+      if (b.pass !== undefined && String(b.pass).toLowerCase().replace(/[^a-z]+/g, '') !== 'demo' && b.action === 'open') return Promise.resolve({ ok: false, error: 'bad_pass', message: 'In demo mode the resume code is: demo' });
+      const h_ = handlers[b.action]; return Promise.resolve(h_ ? clone(h_(b)) : { ok: false, error: 'unknown_action' });
+    },
+    reset() { sessionStorage.removeItem(key); }
+  };
+})();
+
+/* runner.js - screens: access, home, the three sittings, ability sections, submit, fallback file, release. */
+'use strict';
+const S = A.S; S.answers = {}; S.n = null;
+const main = () => document.getElementById('main');
+function show(...nodes) {
+  const m = main(); m.replaceChildren(...nodes);
+  const hd = m.querySelector('h1'); if (hd) { hd.setAttribute('tabindex', '-1'); hd.focus({ preventScroll: false }); }
+  window.scrollTo(0, 0);
+}
+function btn(label, onclick, cls, attrs) { return h('button', Object.assign({ type: 'button', class: 'btn ' + (cls || ''), onclick }, attrs || {}), label); }
+function fmtTime(ms) { return new Date(ms).toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); }
+function setSittingMode(on) { document.getElementById('stopbtn').hidden = !on; }
+
+// ---------------------------------------------------------------------------------------------- branding
+/** Applies the owner's branding (name, logo, accent colour) that the server sends. The colour is checked, so nothing else can be injected. */
+function applyBrand(b) {
+  if (!b) return; Object.assign(A.brand, b);
+  document.title = A.brand.name; const nm = document.getElementById('brandname'); if (nm) nm.textContent = A.brand.name;
+  if (/^#[0-9a-fA-F]{6}$/.test(A.brand.accent || '')) { document.documentElement.style.setProperty('--blue', A.brand.accent); document.documentElement.style.setProperty('--blue-d', A.brand.accent); }
+  const lg = document.getElementById('brandlogo'); if (lg && /^https:\/\/[^\s"'<>]+$/.test(A.brand.logo || '')) { lg.src = A.brand.logo; lg.hidden = false; lg.alt = ''; }
+}
+const errText = r => r.error === 'network' ? 'We could not reach the server. Check your internet and try again.' : r.error === 'not_configured' ? 'The test has not been set up yet. Please contact the practice.' : (r.message || 'That did not work.');
+
+// ---------------------------------------------------------------------------------------------- start: register, or resume
+async function showAccess(msg) {
+  setSittingMode(false); S.n = null;
+  if (!A.demo && !A.cfg.serverUrl) {
+    show(h('h1', null, 'This test is not set up yet'), h('div', { class: 'card' }, para('The test has not been connected to its server yet. Please contact the practice that gave you this link.'), para('If you are the owner: the page needs the web-app address in config.js (setup guide).')));
+    return;
+  }
+  const inp = h('input', { type: 'text', id: 'pass', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', 'aria-describedby': 'passhelp' });
+  const err = h('p', { class: 'error', role: 'alert' }, msg || '');
+  const go = async () => {
+    const v = inp.value.trim(); if (!v) { err.textContent = 'Please type your resume code.'; return; }
+    err.textContent = ''; goBtn.disabled = true; goBtn.textContent = 'Checking...';
+    S.pass = v; const r = await A.api.call('open');
+    goBtn.disabled = false; goBtn.textContent = 'Continue';
+    if (!r.ok) { S.pass = null; err.textContent = errText(r); return; }
+    enter(v, r);
+  };
+  const goBtn = btn('Continue', go, 'primary');
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  const extra = A.demo ? h('div', { class: 'card' }, h('h2', null, 'Demo extras'), para('Demo invite code: **DEMO-INVITE**. Demo resume code: **demo**.'), btn('See a sample report now', () => showSample('student'), 'secondary')) : null;
+  show(h('h1', null, A.brand.name), h('p', { class: 'poc' }, 'Proof of concept. Not for clinical or commercial use. An unvalidated guidance tool: not a diagnosis and not an IQ test. Use it with a professional.'),
+    h('div', { class: 'grid2' },
+      h('div', { class: 'card' }, h('h2', null, 'New here?'), para('You will need an invite code from the practice. Registering takes about three minutes, then you do three sittings of about 40 minutes on different days.'), btn('Register to start', () => showRegister(), 'primary')),
+      h('div', { class: 'card' }, h('h2', null, 'Already registered?'), h('label', { for: 'pass', class: 'lbl' }, 'Your resume code'), inp, h('p', { id: 'passhelp', class: 'hint' }, 'Four words, like word-word-word-word. Capitals and dashes do not matter. It works on any device.'), err, goBtn)), extra);
+  inp.focus();
+}
+function enter(code, r) {
+  try { sessionStorage.setItem('ca_pass' + (A.demo ? '_d' : ''), code); } catch (e) { }
+  S.pass = code; S.rid = r.rid || null; S.name = r.name; S.state = r.state; S.reg = r.reg || S.reg || null; if (r.brand) applyBrand(r.brand); showHome();
+}
+
+// ---------------------------------------------------------------------------------------------- registration
+const REG_FIELDS = ['fullName', 'firstName', 'age', 'year', 'curriculum', 'school', 'country', 'nationality', 'studentEmail', 'parentName', 'parentEmail', 'referredBy'];
+function showRegister(prefill) {
+  const v = Object.assign({}, prefill || {});
+  const errs = {}, ids = {};
+  function field(key, label, o) {
+    o = o || {}; const id = 'f_' + key, eid = id + '_e', hid = id + '_h';
+    const control = o.options
+      ? h('select', { id, name: key, 'aria-describedby': eid + (o.hint ? ' ' + hid : '') }, h('option', { value: '' }, 'Choose...'), o.options.map(x => h('option', { value: x, selected: v[key] === x }, x)))
+      : h('input', Object.assign({ id, name: key, type: o.type || 'text', value: v[key] || '', autocomplete: o.ac || 'off', 'aria-describedby': eid + (o.hint ? ' ' + hid : '') }, o.attrs || {}));
+    if (o.required) control.setAttribute('aria-required', 'true');
+    ids[key] = control;
+    return h('div', { class: 'field' }, h('label', { for: id, class: 'lbl' }, label, o.required ? h('span', { class: 'req' }, ' (required)') : h('span', { class: 'optl' }, ' (optional)')), o.hint ? h('p', { id: hid, class: 'hint' }, o.hint) : null, control, h('p', { id: eid, class: 'error', role: 'alert' }, ''));
+  }
+  const consent = h('input', { type: 'checkbox', id: 'f_consent', 'aria-describedby': 'f_consent_e' });
+  const consentLbl = h('label', { class: 'tick', for: 'f_consent' }, consent, ' I am the parent or guardian of this student. I consent to them taking this assessment and to the practice storing their answers as described in the privacy notice.');
+  const consentErr = h('p', { id: 'f_consent_e', class: 'error', role: 'alert' }, '');
+  const consentBox = h('div', { class: 'field' }, consentLbl, consentErr, h('p', { class: 'hint', id: 'consenthint' }, ''));
+  const summary = h('div', { class: 'error-summary', role: 'alert', tabindex: '-1' }, '');
+  const form = h('form', { novalidate: 'novalidate', 'aria-label': 'Registration' },
+    summary,
+    h('fieldset', { class: 'card' }, h('legend', null, 'About the student'),
+      field('fullName', 'Full name', { required: true, ac: 'name' }), field('firstName', 'Name you like to be called', { required: true, ac: 'nickname' }),
+      field('age', 'Age', { required: true, type: 'number', attrs: { min: 14, max: 19, inputmode: 'numeric' }, hint: 'From 14 to 19.' }),
+      field('year', 'School year or grade', { required: true, hint: 'For example Year 10 or Grade 11.' }), field('curriculum', 'Curriculum', { required: true, options: A.curricula || ['British (GCSE / A level)', 'IB', 'CBSE / Indian', 'American', 'Other'] }),
+      field('school', 'School'), field('country', 'Country you live in', { required: true, ac: 'country-name' }),
+      field('nationality', 'Nationality', { hint: 'Only used for general notes about where you might study or work.' }), field('studentEmail', 'Your email', { type: 'email', ac: 'email', hint: 'If you give one, your resume code is emailed there.' })),
+    h('fieldset', { class: 'card' }, h('legend', null, 'Parent or guardian'), para('Needed if you are under 18. If you are 18 or over you can leave this blank.', 'hint'),
+      field('parentName', 'Parent or guardian name', { ac: 'off' }), field('parentEmail', 'Parent or guardian email', { type: 'email' }), consentBox),
+    h('fieldset', { class: 'card' }, h('legend', null, 'Access'),
+      A.requireInvite !== false ? field('invite', 'Invite code', { required: true, hint: 'Given to you by the practice.' }) : null, field('referredBy', 'Referred by (counsellor or school)')),
+    h('details', { class: 'card' }, h('summary', null, 'Privacy notice'), para(A.brand.privacy || 'Your answers are stored privately by the practice.'), para('This is a proof of concept. It is an unvalidated guidance tool, not a diagnosis, to be used with professional interpretation.')));
+  const submit = btn('Register and get my resume code', null, 'primary', { type: 'submit' });
+  const back = btn('Back', () => showAccess(), 'secondary');
+  form.append(h('div', { class: 'row' }, submit, back));
+  const val = () => { const o = {}; Object.keys(ids).forEach(k => (o[k] = ids[k].value.trim())); return o; };
+  const upd = () => { const a = Number(ids.age.value); const minor = a && a < 18; consentBox.hidden = !(minor); };
+  const validate = o => {
+    const e = {}; const age = Number(o.age); const mail = x => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x);
+    if (o.fullName.length < 2) e.fullName = 'Please enter your full name.'; if (!o.firstName) e.firstName = 'Please enter the name you like to be called.';
+    if (!(age >= 14 && age <= 19 && age % 1 === 0)) e.age = 'Age must be a whole number from 14 to 19.'; if (!o.year) e.year = 'Please enter your school year or grade.';
+    if (!o.curriculum) e.curriculum = 'Please choose a curriculum.'; if (!o.country) e.country = 'Please enter the country you live in.';
+    if (o.studentEmail && !mail(o.studentEmail)) e.studentEmail = 'That email address does not look right.';
+    if (age < 18 && o.parentName.length < 2) e.parentName = 'A parent or guardian name is needed for under-18s.';
+    if ((age < 18 || o.parentEmail) && !mail(o.parentEmail)) e.parentEmail = 'A valid parent or guardian email is needed' + (age < 18 ? ' for under-18s.' : '.');
+    if (age < 18 && !consent.checked) e.consent = 'A parent or guardian must tick the consent box for under-18s.';
+    if (ids.invite && !o.invite) e.invite = 'Please enter your invite code.';
+    return e;
+  };
+  const paint = e => {
+    Object.keys(ids).concat(['consent']).forEach(k => { const m = document.getElementById('f_' + k + '_e'); if (m) m.textContent = e[k] || ''; const c = k === 'consent' ? consent : ids[k]; if (c) c.setAttribute('aria-invalid', e[k] ? 'true' : 'false'); });
+    const keys = Object.keys(e); summary.textContent = keys.length ? 'Please fix ' + keys.length + (keys.length === 1 ? ' answer' : ' answers') + ' below.' : '';
+    if (keys.length) { const first = keys[0] === 'consent' ? consent : ids[keys[0]]; summary.focus(); setTimeout(() => first && first.focus(), 50); }
+  };
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault(); const o = val(), e = validate(o); paint(e); if (Object.keys(e).length) return;
+    submit.disabled = true; submit.textContent = 'Registering...';
+    const r = await A.api.call('register', { invite: o.invite || '', reg: { fullName: o.fullName, firstName: o.firstName, age: Number(o.age), year: o.year, curriculum: o.curriculum, school: o.school, country: o.country, nationality: o.nationality, studentEmail: o.studentEmail, parentName: o.parentName, parentEmail: o.parentEmail, consent: consent.checked, referredBy: o.referredBy } });
+    submit.disabled = false; submit.textContent = 'Register and get my resume code';
+    if (!r.ok) { if (r.error === 'invalid' && r.fields) { paint(r.fields); return; } if (r.error === 'bad_invite') { paint({ invite: r.message }); return; } summary.textContent = errText(r); summary.focus(); return; }
+    S.reg = { firstName: o.firstName, fullName: o.fullName, age: Number(o.age), year: o.year, curriculum: o.curriculum, country: o.country, nationality: o.nationality };
+    showCode(r);
+  });
+  ids.age.addEventListener('input', upd);
+  show(h('h1', null, 'Register'), para('Please fill this in yourself, or with a parent or guardian beside you.', 'hint'), form);
+  upd();
+}
+function showCode(r) {
+  const saved = h('input', { type: 'checkbox', id: 'savedcode' }), go = btn('Continue', async () => { const o = await A.api.call('open', { }); enter(S.pass, o.ok ? o : { name: r.name, state: null }); }, 'primary', { disabled: true });
+  saved.addEventListener('change', () => { go.disabled = !saved.checked; });
+  S.pass = r.code;
+  const copy = btn('Copy code', async () => { try { await navigator.clipboard.writeText(r.code); copy.textContent = 'Copied'; } catch (e) { copy.textContent = 'Select the code and copy it'; } }, 'secondary');
+  show(h('h1', null, 'Your resume code'), h('div', { class: 'card' }, para('Hello ' + r.name + '. This code lets you carry on between sittings, on any device. **Write it down or take a photo now.**'),
+    h('p', { class: 'code', id: 'resumecode' }, r.code), h('div', { class: 'row' }, copy), r.emailedTo ? para('We have also emailed it to the address you gave.', 'hint') : para('No email address was given, so the code is only shown here. Keep it safe: the practice can issue a new one if you lose it.', 'hint'),
+    h('label', { class: 'tick' }, saved, ' I have saved my code.')), go);
+}
+
+// ---------------------------------------------------------------------------------------------- sample report (demo only)
+function showSample(view) {
+  setSittingMode(false);
+  const box = h('div', { class: 'report' });
+  const tabs = h('div', { class: 'row noprint', role: 'group', 'aria-label': 'Choose which version to see' },
+    btn('Student view', () => showSample('student'), view === 'student' ? 'primary' : 'secondary', { 'aria-pressed': String(view === 'student') }),
+    btn('Counsellor view', () => showSample('counsellor'), view === 'counsellor' ? 'primary' : 'secondary', { 'aria-pressed': String(view === 'counsellor') }),
+    A.sample ? null : btn('Back', () => showAccess(), 'link'));
+  show(h('h1', { class: 'sr-only' }, 'Sample report'), h('p', { class: 'demo-note' }, 'SAMPLE: a made-up respondent, so you can see the report without taking the test.'), tabs, box);
+  renderReport(box, view === 'student' ? DEMO_REPORT : DEMO_PARENT_REPORT, { parent: view === 'counsellor' });
+}
+
+// ---------------------------------------------------------------------------------------------- home
+async function showHome(note) {
+  setSittingMode(false); S.n = null; A.save.reset();
+  const r = await A.api.call('state'); if (r.ok) S.state = r.state;
+  const st = S.state, cards = st.sittings.map(x => {
+    let line, action = null;
+    if (x.status === 'locked') line = 'Finished and locked.';
+    else if (x.access.allowed) { line = x.lastStep ? 'In progress. You can carry on.' : 'Ready.'; action = btn(x.lastStep ? 'Continue Sitting ' + x.n : 'Start Sitting ' + x.n, () => startSitting(x.n), 'primary'); }
+    else if (x.access.reason === 'wait') line = 'Opens ' + fmtTime(x.access.nextUnlockAt) + '.';
+    else if (x.access.reason === 'previous') line = 'Opens after the earlier sitting is finished.';
+    else if (x.access.reason === 'setup') line = 'Not ready yet. Please contact the practice.';
+    else line = 'The time window has passed. Ask the practice.';
+    return h('li', { class: 'card sit' }, h('h2', null, 'Sitting ' + x.n + [': Reasoning', ': Words, cubes, interests and values', ': People, numbers and art'][x.n - 1]), para(line), action);
+  });
+  const rel = st.released ? h('div', { class: 'card' }, h('h2', null, 'Your report is ready'), btn('Read my report', showReport, 'primary')) : null;
+  show(h('h1', null, 'Hello' + (S.name ? ' ' + S.name : '')), note ? h('p', { class: 'notice', role: 'status' }, note) : null, rel, h('ol', { class: 'sits' }, cards),
+    para('You will get your report after all three sittings. The practice gets theirs at the same moment.', 'hint'), btn('Sign out', () => { S.pass = null; try { sessionStorage.removeItem('ca_pass' + (A.demo ? '_d' : '')); } catch (e) { } showAccess(); }, 'link'));
+}
+
+// ---------------------------------------------------------------------------------------------- a sitting
+async function startSitting(n) {
+  const r = await A.api.call('getSitting', { n, dev: A.deviceId(), localTime: new Date().toString() });
+  if (!r.ok) return showHome(r.error === 'network' ? 'We could not reach the server. Try again in a moment.' : 'Something went wrong. Try again.');
+  if (r.blocked) return showHome(r.blocked.reason === 'wait' ? 'This sitting opens ' + fmtTime(r.blocked.nextUnlockAt) + '.' : 'This sitting is not open right now.');
+  S.n = n; S.steps = r.steps; S.items = r.items; S.texts = r.texts || {}; S.mult = r.multiplier; S.name = r.name || S.name;
+  S.answers = {}; Object.assign(S.answers, r.answers);
+  const local = LS.get('pending', {}); Object.keys(local).forEach(id => { S.answers[id] = local[id]; A.save.pending[id] = local[id]; });
+  setSittingMode(true);
+  let i = 0; if (r.lastStep) { const k = S.steps.findIndex(x => x.id === r.lastStep); if (k >= 0) i = k; }
+  gotoStep(i);
+}
+function gotoStep(i) {
+  S.i = i; const st = S.steps[i]; if (!st) return;
+  A.save.step = st.id; A.save.flush(S.n, true);
+  const R = { info: rInfo, assent: rAssent, practice: rPractice, ratingpractice: rRatingPractice, intro: rIntro, section: rSection, break: rBreak, block: rBlock, checkin: rBlock, wellbeing: rBlock, submit: rSubmit, onet_intro: rOnetIntro };
+  (R[st.kind] || rInfo)(st);
+}
+const next = () => gotoStep(S.i + 1);
+
+function rInfo(st) {
+  const talk = st.talkFirst ? btn("I'd like to talk first", () => talkFirst(), 'secondary') : null;
+  show(h('h1', null, st.title), h('div', { class: 'card' }, st.paras.map(p => para(p))), h('div', { class: 'row' }, btn('Continue', next, 'primary'), talk));
+}
+async function talkFirst() {
+  await A.api.call('talkFirst', { n: S.n });
+  show(h('h1', null, 'That is fine'), h('div', { class: 'card' }, para('Close this page. Your resume code still works whenever you are ready. The practice has been told you asked to talk first. Nothing else was recorded.')), btn('Back to start', () => showHome(), 'secondary'));
+}
+function rAssent(st) {
+  const ticks = st.ticks.map((t, k) => h('label', { class: 'tick' }, h('input', { type: 'checkbox', id: 'tk' + k }), ' ' + t));
+  const start = btn(st.startLabel, next, 'primary', { disabled: true });
+  const upd = () => { start.disabled = !ticks.every(l => l.querySelector('input').checked); };
+  ticks.forEach(l => l.querySelector('input').addEventListener('change', upd));
+  show(h('h1', null, st.title), h('div', { class: 'card' }, h('fieldset', null, h('legend', { class: 'sr-only' }, 'Please tick all three boxes'), ticks)), h('div', { class: 'row' }, start, btn(st.talkLabel, () => talkFirst(), 'secondary')));
+}
+function rIntro(st) { show(h('h1', null, st.title), h('div', { class: 'card' }, para(st.text)), btn('Start', next, 'primary')); }
+function rOnetIntro(st) {
+  show(h('h1', null, 'Interests'), h('div', { class: 'card attribution' }, para(st.attribution), h('p', null, h('a', { href: st.ccLink, target: '_blank', rel: 'noopener' }, 'CC BY-ND 4.0 license'), ' | ', h('a', { href: st.srcLink, target: '_blank', rel: 'noopener' }, 'O*NET® Interest Profiler: onetcenter.org/IP.html'))),
+    h('div', { class: 'card' }, h('h2', null, 'How to answer'), para(st.ours), h('p', { class: 'hint' }, 'The next ten screens are one block of 60 activities. Please answer them in one go.')), btn('Continue', next, 'primary'));
+}
+function rBreak(st) {
+  let left = st.minutes * 60; const out = h('p', { class: 'big', 'aria-live': 'off' }, mmss(left * 1000));
+  const iv = setInterval(() => { left--; out.textContent = mmss(left * 1000); if (left <= 0) { clearInterval(iv); announce('Break time is over. Press Continue when you are ready.'); } }, 1000);
+  show(h('h1', null, 'Break'), h('div', { class: 'card' }, para(st.text), out), btn('Continue', () => { clearInterval(iv); next(); }, 'primary'));
+}
+function rRatingPractice(st) {
+  const els = st.items.map(t => makeItem({ id: 'x', type: 'likert5', text: t, options: st.options }, {}));
+  show(h('h1', null, st.title), para(st.instruction), els.map(e => e.el), btn('Continue', next, 'primary'));
+}
+
+// ---------------------------------------------------------------------------------------------- practice with feedback
+function rPractice(st) {
+  let k = 0;
+  const step = () => {
+    const item = S.items[st.itemIds[k]], fb = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
+    const it = makeItem(item, { onChange: () => chk.disabled = false });
+    const chk = btn('Check my answer', async () => {
+      const v = it.get(); if (!v) return; chk.disabled = true;
+      const r = await A.api.call('checkPractice', { itemId: item.id, v });
+      fb.replaceChildren(h('strong', null, r.correct ? 'Yes, that is right. ' : 'Not quite. '), r.line || '');
+      fb.className = 'feedback ' + (r.correct ? 'ok' : 'no'); nxt.hidden = false; nxt.focus();
+    }, 'primary', { disabled: true });
+    const nxt = btn(k + 1 < st.itemIds.length ? 'Next practice' : 'Finish practice', () => { k++; if (k < st.itemIds.length) step(); else next(); }, 'primary', { hidden: true });
+    const calc = item.calculator ? calculator() : null;
+    const bar = item.practice_format === 'speeded' ? h('div', { class: 'timebar', role: 'img', 'aria-label': 'Practice only: in the real quick questions this bar shrinks over 40 seconds and then the question moves on by itself.' }, h('div', { class: 'timebar-fill demo' })) : null;
+    show(h('h1', null, st.title + ' (practice ' + (k + 1) + ' of ' + st.itemIds.length + ')'), para(st.instruction, 'hint'), h('div', { class: 'practice-banner' }, 'Practice. Not scored.'), bar, h('div', { class: 'qa' }, h('div', { class: 'qcol' }, it.el), calc), fb, h('div', { class: 'row' }, chk, nxt));
+  };
+  step();
+}
+
+// ---------------------------------------------------------------------------------------------- self-report blocks
+function rBlock(st) {
+  let ids = st.itemIds, per = st.perScreen || 5, screens = [];
+  for (let i = 0; i < ids.length; i += per) screens.push(ids.slice(i, i + per));
+  let k = 0;
+  const finishStep = async () => { await A.save.flush(S.n, true); next(); };
+  const draw = () => {
+    const t0 = performance.now(), group = screens[k], inst = st.instruction;
+    const els = group.map(id => {
+      const item = S.items[id], prev = S.answers[id];
+      const e = makeItem(item, { skip: st.kind === 'block', hideStem: inst === 'I ...' });
+      if (prev) { if (prev.skipped) { e.el.classList.add('skipped'); } else e.set(prev.v); }
+      return e;
+    });
+    const msg = h('p', { class: 'notice', role: 'alert' }, '');
+    const cont = btn(k + 1 < screens.length ? 'Continue' : 'Finish this part', () => {
+      const blank = els.filter(e => e.get() === null || e.isSkipped());
+      const unanswered = els.filter((e, j) => e.get() === null && !e.isSkipped() && S.items[group[j]].type !== 'open');
+      if (unanswered.length && !cont.dataset.warned && st.kind !== 'checkin') { cont.dataset.warned = '1'; msg.textContent = unanswered.length + ' question' + (unanswered.length > 1 ? 's are' : ' is') + ' blank. That is fine. Press Continue again to carry on, or answer them first.'; unanswered[0].focus(); return; }
+      const rt = Math.round(performance.now() - t0);
+      els.forEach((e, j) => { const id = group[j], v = e.get(); if (v === null) { if (st.kind === 'checkin' && !e.isSkipped()) { A.save.put(id, { v: null, skipped: true, rt, scr: group.length }); } else A.save.put(id, { v: null, skipped: true, rt, scr: group.length }); } else A.save.put(id, { v, rt, scr: group.length }); });
+      if (st.kind === 'wellbeing') { const low = group.some((id, j) => (id === 'WB2' && els[j].get() === 3) || (/^(W1S|WB1)/.test(id) && els[j].get() === 1)); if (low && !S.supportShown) { S.supportShown = true; showSupport(() => advance()); return; } }
+      advance();
+    }, 'primary');
+    const advance = () => { k++; if (k < screens.length) draw(); else finishStep(); };
+    const onet = st.attribution ? h('p', { class: 'hint attribution-foot' }, 'O*NET® Interest Profiler Short Form questions, USDOL/ETA. Used under the ', h('a', { href: st.ccLink, target: '_blank', rel: 'noopener' }, 'CC BY-ND 4.0 license'), '. ', h('a', { href: st.srcLink, target: '_blank', rel: 'noopener' }, 'Source')) : null;
+    const title = st.title || (st.kindOverride === 'choice' ? 'A free day' : st.kind === 'wellbeing' ? 'How are you?' : st.kind === 'checkin' ? 'Check-in' : 'Questions');
+    show(h('h1', { class: 'sub' }, title), inst ? para(inst, 'inst') : null, st.kind === 'checkin' ? para(st.instruction, 'hint') : null, screens.length > 1 ? h('p', { class: 'progress' }, 'Screen ' + (k + 1) + ' of ' + screens.length) : null,
+      h('div', { class: 'items' }, els.map(e => e.el)), msg, onet, h('div', { class: 'row' }, cont));
+  };
+  draw();
+}
+function showSupport(done) {
+  show(h('h1', null, 'Thank you for telling us'), h('div', { class: 'card support' }, para(S.texts.support || 'Please talk to a parent, your school counsellor or another adult you trust today.'), para('Because you told us, the adults who run this test with you may get a short note (no scores) so that someone can check in with you.')), btn('Continue', done, 'primary'));
+}
+
+// ---------------------------------------------------------------------------------------------- ability sections (clock lives on the server)
+async function rSection(st) {
+  const r = await A.api.call('startSection', { n: S.n, sectionId: st.id });
+  if (!r.ok) { show(h('h1', null, 'Sorry'), para(r.error === 'network' ? 'We could not reach the server. This part has a clock, so please check your internet and press the button.' : 'Something went wrong.'), btn('Try again', () => rSection(st), 'primary')); return; }
+  if (r.closed || !r.items.length) { show(h('h1', null, 'This part is finished'), para('The time for this part has ended. Your answers so far are saved.'), btn('Continue', () => endSection(st), 'primary')); return; }
+  const mode = r.mode, answered = Object.assign({}, r.answers), voided = new Set(r.voided || []);
+  let items = r.items.filter(i => !answered[i.id] && !voided.has(i.id));
+  const total = r.items.length;
+  let remaining = r.remainingMs, endAt = Date.now() + remaining, vis = r.visibleMs || 0, softShown = vis >= (remaining + vis), paused = false, cur = null, over = false;
+  A.save.sectionId = st.id; A.save.vis = vis;
+  // ------- chrome
+  const timer = h('div', { class: 'timer', role: 'timer', 'aria-live': 'off' }), counter = h('div', { class: 'counter' });
+  const area = h('div', { class: 'area' });
+  const pauseBtn = mode === 'soft' ? null : btn('Pause', () => doPause(), 'secondary small');
+  show(h('div', { class: 'secbar' }, h('div', null, counter), timer, pauseBtn), area);
+  const ticker = setInterval(() => {
+    if (paused || over) return;
+    if (mode === 'soft') { if (document.visibilityState === 'visible') { vis += 250; A.save.vis = vis; } const left = r.remainingMs + (r.visibleMs || 0) - vis; timer.textContent = left > 0 ? 'About ' + Math.ceil(left / 60000) + ' min left' : 'Extra time'; if (left <= 0 && !softShown) { softShown = true; softPrompt(); } if (vis >= r.remainingMs + (r.visibleMs || 0) + r.extraMs) timeUp(); }
+    else { const left = endAt - Date.now(); timer.textContent = mmss(left); if (left <= 0) timeUp(); }
+  }, 250);
+  function cleanup() { clearInterval(ticker); clearInterval(perTimer); cancelAnimationFrame(raf); }
+  let perTimer = null, raf = 0;
+  const finish = async (why) => { over = true; cleanup(); A.save.closedSection = st.id; await A.save.flush(S.n, true); A.save.sectionId = null; return why; };
+  async function timeUp() {
+    if (over) return; if (cur && cur.get() && mode !== 'speeded') record(cur.item, cur.get(), true);
+    await finish();
+    show(h('h1', null, 'Time is up for this part'), para('Well done. Your answers are saved.'), btn('Continue', () => endSection(st), 'primary'));
+  }
+  async function softPrompt() { paused = true; area.replaceChildren(h('h1', { tabindex: '-1' }, 'You have used 20 minutes'), h('div', { class: 'card' }, para('You can stop here, or finish the remaining questions. You have up to 10 more minutes.')), h('div', { class: 'row' }, btn('Finish the remaining questions', () => { paused = false; draw(); }, 'primary'), btn('Stop here', async () => { await finish(); endSection(st); }, 'secondary'))); }
+  function record(item, v, force) { const rt = Math.round(performance.now() - cur.t0); A.save.put(item.id, v === null ? { v: null, skipped: true, rt, scr: 1 } : { v, rt, scr: 1 }); answered[item.id] = 1; }
+  async function doPause() {
+    if (paused || over) return; const item = cur && cur.item; const pr = await A.api.call('pause', { n: S.n, sectionId: st.id, voidItem: item && item.id });
+    if (!pr.ok) { announce(pr.message || 'Pause is not available.'); return; }
+    paused = true; if (item) { voided.add(item.id); queue = queue.filter(i => i.id !== item.id); } cancelAnimationFrame(raf);
+    let pleft = 180000; const t0 = Date.now(), out = h('p', { class: 'big' }, mmss(pleft));
+    const iv = setInterval(() => { pleft = 180000 - (Date.now() - t0); out.textContent = mmss(pleft); if (pleft <= 0) resume(); }, 500);
+    const resume = async () => { clearInterval(iv); const rr = await A.api.call('resume', { n: S.n, sectionId: st.id }); if (rr.ok) endAt = Date.now() + rr.remainingMs; paused = false; draw(); };
+    area.replaceChildren(h('h1', { tabindex: '-1' }, 'Paused'), h('div', { class: 'card' }, para('The clock is stopped. You have up to 3 minutes. The question you were on is skipped and counts as not answered.'), out), btn('Resume', resume, 'primary')); area.querySelector('h1').focus();
+  }
+  // ------- one item at a time
+  let queue = items.slice(), skippedOnce = new Set(), groupSize = r.groupSize || 0;
+  function draw() {
+    if (over) return;
+    if (!queue.length) { finishSection(); return; }
+    const item = queue[0], idx = total - queue.length + 1;
+    counter.textContent = 'Question ' + Math.min(idx, total) + ' of ' + total;
+    const it = makeItem(item, { onChange: () => ok.disabled = false });
+    cur = { item, get: it.get, t0: performance.now() };
+    const ok = btn(queue.length === 1 ? 'Finish' : 'Next', () => { const v = it.get(); if (v === null) return; record(item, v); queue.shift(); afterAnswer(item); }, 'primary', { disabled: true });
+    const buttons = [ok];
+    if (mode === 'soft') buttons.push(btn(skippedOnce.has(item.id) ? 'Leave blank' : 'Skip for now', () => { if (skippedOnce.has(item.id)) { record(item, null); queue.shift(); afterAnswer(item); } else { skippedOnce.add(item.id); queue.shift(); const lvlEnd = groupEnd(item); queue.splice(lvlEnd, 0, item); draw(); } }, 'secondary'));
+    const calc = item.calculator ? calculator() : null;
+    area.replaceChildren(h('div', { class: 'qa' }, h('div', { class: 'qcol' }, it.el), calc), h('div', { class: 'row' }, buttons));
+    if (mode === 'speeded') speededBar(item, ok);
+    it.focus(); announce('Question ' + idx + ' of ' + total);
+  }
+  function groupEnd(item) { if (!groupSize) return queue.length; const g = Math.floor(r.items.findIndex(x => x.id === item.id) / groupSize); let n = 0; for (const q of queue) { if (Math.floor(r.items.findIndex(x => x.id === q.id) / groupSize) === g) n++; else break; } return n; }
+  async function afterAnswer(item) {
+    if (mode === 'soft' && groupSize) {
+      const gi = Math.floor(r.items.findIndex(x => x.id === item.id) / groupSize), left = queue.filter(q => Math.floor(r.items.findIndex(x => x.id === q.id) / groupSize) === gi);
+      if (!left.length) {   // end of a level: save now so the server can tell us about the gentle move-on offer
+        S.signals = {}; A.onSignals = sg => { S.signals = sg; }; await A.save.flush(S.n, true);
+        if (S.signals.offerMoveOn === gi + 1 && queue.length) { paused = true; area.replaceChildren(h('div', { class: 'card' }, h('h2', null, 'These get harder from here'), para('You can try the next ones or move on.'), h('div', { class: 'row' }, btn('Try the next ones', () => { paused = false; draw(); }, 'primary'), btn('Move on to the next part', async () => { await A.api.call('moveOn', { n: S.n, level: gi + 1 }); await finish(); endSection(st); }, 'secondary')))); return; }
+      }
+    }
+    draw();
+  }
+  async function finishSection() { await finish(); area.replaceChildren(h('div', { class: 'card' }, h('h2', null, 'That part is finished'), para('Your answers are saved.')), btn('Continue', () => endSection(st), 'primary')); }
+  function speededBar(item, okBtn) {
+    const dur = r.perItemMs, fill = h('div', { class: 'timebar-fill' }), bar = h('div', { class: 'timebar', role: 'img', 'aria-label': 'Time left for this question' }, fill);
+    area.prepend(bar); const t0 = performance.now();
+    const tick = () => { if (over || paused) return; const f = 1 - (performance.now() - t0) / dur; fill.style.width = Math.max(0, f * 100) + '%'; if (f <= 0) { const v = cur.get(); record(item, v); queue.shift(); afterAnswer(item); return; } raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+  }
+  draw();
+}
+function endSection(st) { A.save.sectionId = null; next(); }
+
+// ---------------------------------------------------------------------------------------------- submit, fallback file, release
+function rSubmit(st) {
+  const msg = h('p', { class: 'notice', role: 'status' }, '');
+  const go = async () => {
+    sub.disabled = true; msg.textContent = 'Sending...';
+    await A.save.flush(S.n, true);
+    let r = await A.api.call('submit', { n: S.n, answers: Object.assign({}, A.save.pending) });
+    if (!r.ok && r.error === 'network') { fallbackPanel(st, msg, sub); return; }
+    if (!r.ok) { msg.textContent = r.message || 'That did not work. Please tell your parent.'; sub.disabled = false; return; }
+    done(st, r);
+  };
+  const sub = btn('Submit', go, 'primary');
+  show(h('h1', null, st.title), h('div', { class: 'card' }, para(st.text)), msg, h('div', { class: 'row' }, sub));
+}
+function done(st, r) {
+  LS.del('pending'); A.save.reset(); if (st.final) LS.del('answers');
+  if (!st.final) {
+    show(h('h1', null, 'Sitting ' + st.sitting + ' is finished'), h('div', { class: 'card' }, para('Thank you. Your answers are locked. The practice has been told you finished. Your report comes after Sitting 3.'), r.nextUnlockAt ? para('The next sitting opens ' + fmtTime(r.nextUnlockAt) + '. We suggest a different day.') : null), btn('Back to start', () => showHome(), 'primary'));
+  } else {
+    S.state && (S.state.released = true);
+    show(h('h1', null, 'All done. Thank you.'), h('div', { class: 'card' }, para('Your report is ready. The practice is getting theirs at the same moment. It is best to read yours when you have time and someone you trust is around later that day.')), h('div', { class: 'row' }, btn('Read my report now', showReport, 'primary'), btn('Read it later', () => showHome('You can read your report any time with your resume code.'), 'secondary')));
+  }
+}
+function fallbackPanel(st, msg, sub) {
+  msg.replaceChildren(h('strong', null, 'We could not reach the server. '), 'Your answers are safe on this device. Try again, or save an encrypted result file and give it to your parent. It opens in the counsellor page (scorer.html) with your resume code.');
+  sub.disabled = false; sub.textContent = 'Try again';
+  const save = btn('Save my result file', async () => {
+    save.disabled = true; save.textContent = 'Making the file...';
+    const payload = { v: 2, createdAt: new Date().toISOString(), sitting: S.n, reg: S.reg || null, answers: Object.assign({}, LS.get('answers', {}), S.answers), para: A.para.snapshot() };
+    const file = await FB.encrypt(S.pass, payload, A.fbIter);
+    const blob = new Blob([JSON.stringify(file)], { type: 'application/json' }), a = h('a', { href: URL.createObjectURL(blob), download: 'result-file-sitting-' + S.n + '.json' });
+    document.body.append(a); a.click(); a.remove(); save.textContent = 'File saved'; save.disabled = false; msg.append(' The file has been downloaded.');
+  }, 'secondary');
+  main().append(h('div', { class: 'row' }, save));
+}
+async function showReport() {
+  const r = await A.api.call('getReport');
+  if (!r.ok) return showHome(r.error === 'not_released' ? 'Your report is not ready yet.' : 'We could not get the report. Try again.');
+  setSittingMode(false);
+  const box = h('div', { class: 'report' }); show(box); renderReport(box, r.report, { parent: false });
+  box.prepend(h('div', { class: 'row noprint' }, btn('Back', () => showHome(), 'secondary'), btn('Print or save as PDF', () => window.print(), 'secondary')));
+  window.scrollTo(0, 0);
+}
+
+// ---------------------------------------------------------------------------------------------- boot
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.activeElement && document.activeElement.closest && document.activeElement.closest('.calc')) document.activeElement.blur(); });
+async function boot() {
+  A.para.init();
+  if (LS.get('easy', false)) document.body.classList.add('easy-font');
+  document.getElementById('fontbtn').addEventListener('click', () => { const on = document.body.classList.toggle('easy-font'); LS.set('easy', on); document.getElementById('fontbtn').setAttribute('aria-pressed', on); });
+  document.getElementById('stopbtn').addEventListener('click', async () => { await A.save.flush(S.n, true); showHome('Saved. You can close this page and carry on later with your resume code. Timed puzzles keep their clock running on the server.'); });
+  document.getElementById('demobanner').hidden = !A.demo;
+  document.getElementById('offline').hidden = true;
+  if (!A.demo && A.cfg.serverUrl) { const p = await A.api.call('ping', null, { tries: 2 }); if (p.ok) { applyBrand(p.brand); A.curricula = p.curricula; A.requireInvite = p.requireInvite; } if (!p.ok && p.error === 'network') return show(h('h1', null, 'We cannot reach the test server'), para('Please check your internet connection and try again in a moment. Nothing has started.'), btn('Try again', () => location.reload(), 'primary')); if (p.ok && !p.configured) return show(h('h1', null, 'This test is not set up yet'), para('The server is there but setup has not been run. Please contact the practice.')); }
+  if (A.demo) { applyBrand(DEMO_BRAND); A.curricula = DEMO_CURRICULA; A.requireInvite = true; if (A.sample) return showSample('student'); }
+  let p = null; try { p = sessionStorage.getItem('ca_pass' + (A.demo ? '_d' : '')); } catch (e) { }
+  if (p) { S.pass = p; const r = await A.api.call('open'); if (r.ok) { if (r.brand) applyBrand(r.brand); S.rid = r.rid || null; S.name = r.name; S.state = r.state; S.reg = r.reg || null; return showHome(); } S.pass = null; }
+  showAccess();
+}
+
+boot();
+
+</script>
+</body>
+</html>
