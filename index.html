@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Career guidance test</title>
+<title>MentoraVibes assessments</title>
 <style>
 :root{--ink:#1b1b1b;--bg:#fbfaf7;--card:#fff;--line:#c9c6bd;--blue:#1f5fa8;--blue-d:#143f73;--orange:#b85400;--grey:#5b5b5b;--ok:#0b6b2f;--no:#9b1c1c}
 *{box-sizing:border-box}
@@ -115,22 +115,70 @@ fieldset.card{margin:1rem 0}fieldset.card legend{font-weight:700;padding:0 .4rem
 .brand{display:inline-flex;align-items:center;gap:.5rem}
 @media print{.foot{display:block}}
 .field .hint{margin:.1rem 0 .3rem}
+/* ---------------------------------------------------------------- junior (ages 10 to 13): friendlier, larger, rounder */
+.foot-jr{display:none}
+body.junior .foot-senior{display:none}body.junior .foot-jr{display:block}
+body.junior{--bg:#fffaf0;--blue:#2a6fb0;--blue-d:#1a4a7e;--line:#e0d4bd;--card:#fff;font-size:1.2rem;line-height:1.65}
+body.junior h1{font-size:1.9rem;color:var(--blue-d)}
+body.junior .card{border-radius:18px;border:2px solid var(--line);box-shadow:0 2px 0 var(--line)}
+body.junior .btn{border-radius:14px;min-height:54px;font-size:1.1rem}
+body.junior .btn.primary{background:var(--blue);box-shadow:0 3px 0 var(--blue-d)}
+body.junior .opt{border-radius:14px;min-height:56px;border-width:3px}
+body.junior header.top{border-bottom:4px solid #ffd27a}
+.jr-choice{border-color:#ffd27a !important}
+.card.choice h2{margin-top:0}
+.stem{margin:.25rem 0 1rem}.stemtxt{font-size:1.2rem}
+.figbox{margin:.75rem 0}.fig{max-width:100%;height:auto;max-height:16rem}
+.opts.mc5{flex-direction:column}.opts.mc5 .opt{flex:none}
+.opts.matrix6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;max-width:30rem}
+.opts.jr5{flex-direction:column}
+.face{font-size:1.6rem;margin-right:.25rem}
+.numbox{max-width:14rem;font-size:1.6rem;text-align:center;letter-spacing:.08em}
+.numwarn{color:var(--no);min-height:1.4em;font-weight:600}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:.25rem 0 1rem}
+.chip{font:inherit;min-height:48px;padding:.4rem .9rem;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.chip.on,.chip[aria-pressed=true]{background:#e6effa;border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue);font-weight:700}
+textarea.working{width:100%;font:inherit;padding:.6rem;border:2px solid var(--grey);border-radius:10px}
+.confrow{margin:1rem 0}.conf{display:flex;gap:.5rem;flex-wrap:wrap}
+.conf-btn{font:inherit;min-height:52px;padding:.4rem 1rem;border-radius:14px;border:3px solid var(--line);background:#fff;cursor:pointer}
+.conf-btn.on,.conf-btn[aria-checked=true]{border-color:var(--blue);background:#e6effa;font-weight:700}
+.hintcard{background:#fff7e0;border-color:#ffd27a}
+.solcard{background:#eef8ee;border-color:#9fd29f}
+.softnote{border-color:var(--blue) !important}
+.row.tight{margin:0}
+.jrprog{height:12px;background:#eee3cc;border-radius:999px;overflow:hidden;margin:.4rem 0 1rem}
+.jrprog-fill{height:100%;width:0;background:#f5a623;border-radius:999px;transition:width .3s}
+.grid-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));gap:.6rem;margin:1rem 0}
+.tile{font:inherit;min-height:84px;border-radius:14px;border:3px solid var(--line);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem}
+.tile .tn{font-size:1.5rem;font-weight:700}.tile .ts{font-size:.9rem}
+.tile.answered{border-color:#7fbf7f;background:#f2fbf2}.tile.skipped{border-color:#e0a23a;background:#fff6e2}.tile.flagged{outline:3px dashed var(--blue);outline-offset:2px}
+.tile .tf{font-size:.8rem;color:var(--blue-d);font-weight:700}
+.dots{display:inline-flex;gap:3px;vertical-align:middle;margin-left:.4rem}.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--blue);background:#fff}.dot.on{background:var(--blue)}
+.pcards,.tiles2{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem}
+.pcard,.tile2{border:2px solid var(--line);border-radius:14px;padding:.6rem 1rem}
+.bookp h3{margin-top:0}.bookopts{margin:.25rem 0 1rem 1.5rem}
+.label.inline,.lbl.inline{display:inline-block;margin:0 .4rem}
+.parentframe{width:100%;min-height:70vh;border:2px solid var(--line);border-radius:12px;background:#fff}
+.practice-banner{display:inline-block;background:#ffe08a;padding:.2rem .8rem;border-radius:999px;font-weight:700;margin:.5rem 0}
+@media (max-width:700px){.opts.matrix6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body.junior .notice:empty{display:none}
 
 </style>
 </head>
 <body>
 <script src="config.js"></script>
 <a class="skip-link" href="#main">Skip to the content</a>
-<div id="demobanner" role="status" hidden>DEMO MODE: nothing is sent anywhere. The questions are invented and the key is a mock. Invite code: DEMO-INVITE. Resume code: demo. For a finished sample report add &amp;sample=1 to the address.</div>
+<div id="demobanner" role="status" hidden>DEMO MODE: nothing is sent anywhere. The questions are invented and the key is a mock. Invite code: DEMO-INVITE (junior: DEMO-JUNIOR). Resume code: demo. For a finished sample report add &amp;sample=1 to the address.</div>
 <div id="offline" role="alert" hidden>We cannot reach the server. Your answers are kept on this device and will be sent when the connection is back.</div>
 <header class="top"><span class="brand"><img id="brandlogo" alt="" hidden height="28"> <span id="brandname">MentoraVibes Career Assessment</span></span><span class="tools"><span id="saving" role="status" aria-live="polite"></span><button type="button" class="btn small" id="fontbtn" aria-pressed="false">Easy-read font</button><button type="button" class="btn small" id="stopbtn" hidden>Stop for now</button></span></header>
 <main id="main" tabindex="-1"><noscript>This test needs JavaScript. Please turn it on in your browser.</noscript></main>
-<footer class="foot"><p><strong>Proof of concept. Not for clinical or commercial use.</strong> An unvalidated guidance tool: not a diagnosis, not an IQ test. Parent or guardian consent is required for under-18s.</p><p>Interests: O*NET&reg; Interest Profiler Short Form, U.S. Department of Labor, Employment and Training Administration, used under <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener">CC BY-ND 4.0</a>. Personality items: IPIP (public domain).</p></footer>
+<footer class="foot foot-senior"><p><strong>Proof of concept. Not for clinical or commercial use.</strong> An unvalidated guidance tool: not a diagnosis, not an IQ test. Parent or guardian consent is required for under-18s.</p><p>Interests: O*NET&reg; Interest Profiler Short Form, U.S. Department of Labor, Employment and Training Administration, used under <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener">CC BY-ND 4.0</a>. Personality items: IPIP (public domain).</p></footer>
+<footer class="foot foot-jr"><p><strong>A guidance tool for finding strengths and next steps.</strong> Not a school test, not a diagnosis and not an intelligence test. Not affiliated with or endorsed by UKMT.</p><p>Maths-feelings questions: the nine mAMAS items from Carey, Hill, Devine and Sz&#369;cs (2017), <a href="https://doi.org/10.3389/fpsyg.2017.00011" target="_blank" rel="noopener">The Modified Abbreviated Math Anxiety Scale</a>, Frontiers in Psychology 8:11, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changes made: each item is asked after the line &ldquo;How nervous would you feel?&rdquo; (the paper says &ldquo;anxious&rdquo;) and faces are shown beside the 1 to 5 scale. The authors have not endorsed this use. Habit and personality questions: adapted from public-domain IPIP statements; not tested with children; no norms. All puzzles and maths problems are original and are not UKMT questions.</p></footer>
 <div id="live" class="sr-only" aria-live="polite"></div>
 <script>
 /* core.js - utilities, server API, autosave queue, device and paradata. No instrument content lives in this file. */
 'use strict';
-const A = { cfg: window.CAREER_CONFIG || {}, demo: /[?&]demo=1\b/.test(location.search), sample: /[?&]sample=1\b/.test(location.search), S: {}, brand: { name: 'MentoraVibes Career Assessment', logo: '', accent: '', contact: '', privacy: '' } };
+const A = { cfg: window.CAREER_CONFIG || {}, demo: /[?&]demo=1\b/.test(location.search), sample: /[?&]sample=1\b/.test(location.search), test: (location.search.match(/[?&]test=(junior|senior)\b/) || [])[1] || null, S: {}, brand: { name: 'MentoraVibes Career Assessment', logo: '', accent: '', contact: '', privacy: '' } };
 
 // ---------------------------------------------------------------------------------------------- DOM helpers
 function h(tag, attrs, ...kids) {
@@ -171,7 +219,7 @@ A.api = {
   async call(action, data, opts) {
     opts = opts || {};
     const body = JSON.stringify(Object.assign({ action, pass: A.S.pass }, data || {}));
-    if (A.demo) return DemoServer.call(JSON.parse(body));
+    if (A.demo) return (A.test === 'junior' ? DemoServerJr : DemoServer).call(JSON.parse(body));
     if (!A.cfg.serverUrl) return { ok: false, error: 'not_configured' };
     const tries = opts.tries || 3;
     for (let i = 0; i < tries; i++) {
@@ -199,7 +247,7 @@ const LS = {
   del(k) { try { localStorage.removeItem(this.key(k)); } catch (e) { } }
 };
 A.save = {
-  pending: {}, step: null, timer: null, busy: false, sectionId: null, vis: 0, closedSection: null,
+  pending: {}, extra: {}, step: null, timer: null, busy: false, sectionId: null, vis: 0, closedSection: null,
   /** Queue answers; they are written to the cache at once and to the server within about a second. */
   put(id, rec, n) {
     this.pending[id] = rec;
@@ -213,15 +261,15 @@ A.save = {
     const ids = Object.keys(this.pending);
     if (!ids.length && !force && !this.step && !this.sectionId) return { ok: true };
     this.busy = true; setSaving(true);
-    const batch = {}; ids.forEach(i => (batch[i] = this.pending[i]));
-    const r = await A.api.call('save', { n, answers: batch, step: this.step, para: A.para.snapshot(), sectionId: this.sectionId, vis: this.vis, sectionClosed: this.closedSection, localTime: new Date().toString() });
+    const batch = {}; ids.forEach(i => (batch[i] = this.pending[i])); const ex = this.extra; this.extra = {};
+    const r = await A.api.call('save', Object.assign({}, ex, { n, answers: batch, step: this.step, para: A.para.snapshot(), sectionId: this.sectionId, vis: this.vis, sectionClosed: this.closedSection, localTime: new Date().toString() }));
     this.busy = false; setSaving(false);
     if (r.ok) { ids.forEach(i => { if (this.pending[i] === batch[i]) delete this.pending[i]; }); LS.set('pending', this.pending); this.closedSection = null; if (r.signals) A.onSignals && A.onSignals(r.signals); if (Object.keys(this.pending).length) this.timer = setTimeout(() => this.flush(n), 300); }
-    else { if (r.error === 'locked') return r; this.retry(n); }
+    else { Object.keys(ex).forEach(k => { if (this.extra[k] === undefined) this.extra[k] = ex[k]; }); if (r.error === 'locked') return r; this.retry(n); }
     return r;
   },
   retry(n) { clearTimeout(this.timer); this.fails = (this.fails || 0) + 1; this.timer = setTimeout(() => { this.flush(n, true); }, Math.min(30000, 2000 * this.fails)); },
-  reset() { this.pending = {}; this.step = null; this.sectionId = null; this.vis = 0; }
+  reset() { this.pending = {}; this.extra = {}; this.step = null; this.sectionId = null; this.vis = 0; }
 };
 function setSaving(on) { const e = document.getElementById('saving'); if (e) { e.textContent = on ? 'Saving...' : 'Saved'; } }
 window.addEventListener('online', () => { A.save.flush(A.S.n, true); });
@@ -403,6 +451,154 @@ function makeItem(item, opt) {
     fs.append(b);
   }
   return { el: fs, get: getter, set: setter, isSkipped: () => skipped, focus: () => (focusEl || fs.querySelector('input') || fs).focus() };
+}
+
+/* jr_render.js - JUNIOR item rendering: multiple choice A to E with optional figures, numeric entry, final answer plus method,
+   rating faces, short open text. Figures arrive as SVG text from the server and are cleaned here (tag and attribute whitelist)
+   before they are shown. Nothing in this file holds a key, a hint or a solution. */
+'use strict';
+
+// ---------------------------------------------------------------------------------------------- SVG cleaning
+const SVG_TAGS = { svg: 1, g: 1, path: 1, rect: 1, circle: 1, ellipse: 1, line: 1, polyline: 1, polygon: 1, text: 1, tspan: 1, defs: 1, pattern: 1, title: 1, desc: 1 };
+const SVG_ATTRS = { viewBox: 1, width: 1, height: 1, x: 1, y: 1, cx: 1, cy: 1, r: 1, rx: 1, ry: 1, x1: 1, y1: 1, x2: 1, y2: 1, d: 1, points: 1, fill: 1, stroke: 1, 'stroke-width': 1, 'stroke-dasharray': 1, 'stroke-linecap': 1, 'stroke-linejoin': 1,
+  transform: 1, 'font-size': 1, 'font-family': 1, 'font-weight': 1, 'text-anchor': 1, 'dominant-baseline': 1, opacity: 1, 'fill-opacity': 1, 'stroke-opacity': 1, id: 1, patternUnits: 1, patternTransform: 1, role: 1, 'aria-label': 1, preserveAspectRatio: 1 };
+/** Returns a clean SVG element built from SVG text, or null. Scripts, event handlers, links, styles and anything not on the lists are dropped. */
+function cleanSvg(text, label) {
+  let doc; try { doc = new DOMParser().parseFromString(String(text), 'image/svg+xml'); } catch (e) { return null; }
+  const root = doc.documentElement; if (!root || root.nodeName.toLowerCase() !== 'svg' || doc.querySelector('parsererror')) return null;
+  const build = (src, parent) => {
+    const tag = src.nodeName.toLowerCase(); if (!SVG_TAGS[tag]) return null;
+    const el = document.createElementNS(svgNS, src.nodeName === 'svg' ? 'svg' : src.localName);
+    for (const a of Array.from(src.attributes)) {
+      if (!SVG_ATTRS[a.name]) continue; const val = a.value;
+      if (/url\s*\(\s*(?!#)/i.test(val) || /javascript:|data:|<|expression/i.test(val)) continue;   // only local url(#id) references are allowed
+      el.setAttribute(a.name, val);
+    }
+    for (const k of Array.from(src.childNodes)) {
+      if (k.nodeType === 3) el.append(document.createTextNode(k.nodeValue));
+      else if (k.nodeType === 1) { const c = build(k); if (c) el.append(c); }
+    }
+    return el;
+  };
+  const out = build(root); if (!out) return null;
+  out.removeAttribute('width'); out.removeAttribute('height'); out.setAttribute('class', 'fig'); out.setAttribute('role', 'img'); out.setAttribute('aria-label', label || 'A diagram for this problem');
+  return out;
+}
+/** A stem is either plain text or a list of parts: {t:'text', v} and {t:'figure', v: svg text}. */
+function stemNodes(stem) {
+  if (typeof stem === 'string') return [para(stem, 'stemtxt')];
+  const out = [];
+  (stem || []).forEach((p, i) => {
+    if (p.t === 'figure') { const f = cleanSvg(p.v, 'Diagram ' + (i + 1) + ' for this problem'); if (f) out.push(h('div', { class: 'figbox' }, f)); }
+    else out.push(para(p.v, 'stemtxt'));
+  });
+  return out;
+}
+/** Plain text of a stem and its options, for the read-aloud button. */
+function stemSpeech(item) {
+  const parts = typeof item.stem === 'string' ? [item.stem] : (item.stem || []).filter(p => p.t !== 'figure').map(p => p.v);
+  if (item.text && typeof item.stem !== 'object') parts.push(item.text);
+  (item.options || []).forEach(o => parts.push(typeof o === 'string' ? o : (o.letter ? o.letter + '. ' : '') + (o.text || '')));
+  return parts.join('. ').replace(/\*\*/g, '');
+}
+
+// ---------------------------------------------------------------------------------------------- item factory
+const NUM_OK = /^[0-9.,\/\s\-+−]*$/;
+const FACE = ['\u{1F61F}', '\u{1F615}', '\u{1F610}', '\u{1F642}', '\u{1F604}'];
+let jrRadioN = 0;
+/** Returns {el, get(), set(v), isSkipped(), focus(), extras()}. Types used by the junior bank only; unknown types fall back to makeItem (shared with the senior test). */
+function makeItemJr(item, opt) {
+  opt = opt || {}; const t = item.type, name = 'jr' + (++jrRadioN), onChange = opt.onChange || (() => { });
+  const fs = h('fieldset', { class: 'item item-' + t, dataset: { id: item.id } });
+  let getter = () => null, setter = () => { }, focusEl = null, skipped = false;
+  const radiosFor = (opts, valueOf, labelOf, cls, sizeCls) => {
+    const wrap = h('div', { class: 'opts ' + (cls || ''), role: 'radiogroup' });
+    opts.forEach((o, i) => {
+      const id = name + '_' + i, inp = h('input', { type: 'radio', name, id, value: String(valueOf(o, i)) });
+      inp.addEventListener('change', () => { skipped = false; fs.classList.remove('skipped'); onChange(getter()); });
+      wrap.append(h('label', { for: id, class: 'opt' + (sizeCls ? ' ' + sizeCls : '') }, inp, h('span', { class: 'opt-text' }, labelOf(o, i))));
+    });
+    return wrap;
+  };
+  const getRadio = conv => () => { const c = fs.querySelector('input[type=radio]:checked'); return c ? conv(c.value) : null; };
+  const setRadio = v => { fs.querySelectorAll('input[type=radio]').forEach(r => { r.checked = String(r.value) === String(v); }); };
+  const letterOpts = (cls) => radiosFor(item.options, o => o.letter, o => h('span', null, h('span', { class: 'letter' }, o.letter), ' ', o.text), cls || 'mc5');
+  let extraGet = () => ({});
+
+  if (t === 'mc5_rich' || t === 'mc') {
+    fs.append(h('legend', { class: 'q sr-only' }, 'Problem'), h('div', { class: 'stem' }, stemNodes(item.stem !== undefined ? item.stem : item.text)), letterOpts('mc5'));
+    getter = getRadio(String); setter = setRadio;
+  } else if (t === 'matrix_svg') {
+    fs.append(h('legend', { class: 'q' }, 'Which piece completes the pattern?'), matrixSvg(item.spec));
+    const wrap = h('div', { class: 'opts matrix-opts matrix6', role: 'radiogroup' });
+    item.spec.options.forEach(o => {
+      const id = name + o.letter, inp = h('input', { type: 'radio', name, id, value: o.letter });
+      inp.addEventListener('change', () => onChange(getter()));
+      wrap.append(h('label', { for: id, class: 'opt cell-opt', 'aria-label': 'Choice ' + o.letter }, inp, optionCellSvg(o.cell), h('span', { class: 'letter' }, o.letter)));
+    });
+    fs.append(wrap); getter = getRadio(String); setter = setRadio;
+  } else if (t === 'cube_rotation_svg') {
+    fs.append(h('legend', { class: 'q' }, 'Which picture shows the same shape, turned around?'), h('div', { class: 'cube-target' }, h('div', { class: 'cap' }, 'Target'), cubesSvg(item.spec.target, 'Target shape made of ' + item.spec.target.length + ' cubes')));
+    const wrap = h('div', { class: 'opts cube-opts', role: 'radiogroup' });
+    item.spec.options.forEach(o => {
+      const id = name + o.letter, inp = h('input', { type: 'radio', name, id, value: o.letter });
+      inp.addEventListener('change', () => onChange(getter()));
+      wrap.append(h('label', { for: id, class: 'opt cell-opt', 'aria-label': 'Choice ' + o.letter }, inp, cubesSvg(o.cubes, 'Choice ' + o.letter), h('span', { class: 'letter' }, o.letter)));
+    });
+    fs.append(wrap); getter = getRadio(String); setter = setRadio;
+  } else if (t === 'num_entry' || t === 'final_answer_method') {
+    const isFam = t === 'final_answer_method' || (t === 'num_entry' && !!opt.chips);
+    fs.append(h('legend', { class: 'q sr-only' }, 'Problem'), h('div', { class: 'stem' }, stemNodes(item.stem !== undefined ? item.stem : item.text)));
+    const id = name + '_num', warn = h('p', { class: 'numwarn', role: 'status' }, '');
+    const inp = h('input', { type: 'text', id, class: 'numbox', inputmode: 'decimal', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', maxlength: item.max_len || 8, 'aria-describedby': id + '_h' });
+    inp.addEventListener('input', () => {
+      if (!NUM_OK.test(inp.value)) { inp.value = inp.value.replace(/[^0-9.,\/\s\-+−]/g, ''); warn.textContent = 'Please type a number. You can use digits, a point or a slash.'; } else warn.textContent = '';
+      skipped = false; fs.classList.remove('skipped'); onChange(getter());
+    });
+    fs.append(h('label', { for: id, class: 'lbl' }, isFam ? 'Your final answer' : 'Your answer'), inp, h('p', { id: id + '_h', class: 'hint' }, 'Please type a number.' + (item.unit ? ' The unit is ' + item.unit + '.' : '')), warn);
+    getter = () => { const v = inp.value.trim(); return v ? v : null; }; setter = v => { inp.value = v === null || v === undefined ? '' : String(v); }; focusEl = inp;
+    if (isFam) {
+      const chipsWrap = h('div', { class: 'chips', role: 'group', 'aria-label': 'How did you work it out? Choose any that fit.' }), chosen = new Set();
+      (item.method_chips || []).forEach(c => {
+        const b = h('button', { type: 'button', class: 'chip', 'aria-pressed': 'false', onclick: () => { if (chosen.has(c)) chosen.delete(c); else chosen.add(c); b.setAttribute('aria-pressed', String(chosen.has(c))); b.classList.toggle('on', chosen.has(c)); onChange(getter()); } }, c);
+        chipsWrap.append(b);
+      });
+      const showWk = opt.working !== undefined ? !!opt.working : t === 'final_answer_method', max = opt.workingMax || item.working_max_chars || 1500, ta = h('textarea', { rows: 4, maxlength: max, id: id + '_w', 'aria-describedby': id + '_wh', class: 'working' }), cnt = h('span', { class: 'hint' }, '0 / ' + max);
+      ta.addEventListener('input', () => { cnt.textContent = ta.value.length + ' / ' + max; onChange(getter()); });
+      const paper = h('input', { type: 'checkbox', id: id + '_p' }); paper.addEventListener('change', () => onChange(getter()));
+      fs.append(...[h('p', { class: 'lbl' }, 'How did you work it out?'), chipsWrap,
+        !showWk ? null : h('div', { class: 'wk' }, h('label', { for: id + '_w', class: 'lbl' }, 'Your main steps (you can leave this blank)'), h('p', { id: id + '_wh', class: 'hint' }, 'Write in your own words. Spelling does not matter.'), ta, cnt),
+        !(opt.paperTick !== undefined ? opt.paperTick : t === 'final_answer_method') ? null : h('label', { class: 'tick' }, paper, ' I used rough paper for this one.')].filter(x => x != null));   // DOM append turns null into the text "null"
+      extraGet = () => ({ chips: Array.from(chosen), working: ta.value.trim().slice(0, max), usedPaper: paper.checked });
+      const baseSet = setter; setter = v => baseSet(v);
+      fs._setExtra = e => { if (!e) return; (e.chips || []).forEach(c => { chosen.add(c); }); chipsWrap.querySelectorAll('.chip').forEach(b => { const on = chosen.has(b.textContent); b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); }); if (e.working) { ta.value = e.working; cnt.textContent = ta.value.length + ' / ' + max; } if (e.usedPaper) paper.checked = true; };
+    }
+  } else if (t === 'likert5_text' || t === 'likert5' || t === 'state_check' || t === 'faces5') {
+    const txt = (t === 'likert5_text' && item.stem ? item.stem + ' ' : (item.stem && t !== 'state_check' ? item.stem + ' ' : '')) + (item.text || '');
+    fs.append(h('legend', { class: 'q' }, txt));
+    const faces = t === 'state_check' || t === 'faces5';
+    fs.append(radiosFor(item.options, (o, i) => i + 1, (o, i) => h('span', null, faces ? h('span', { class: 'face', 'aria-hidden': 'true' }, FACE[i] || '') : h('span', { class: 'num', 'aria-hidden': 'true' }, i + 1), ' ', o), 'scale5 jr5'));
+    getter = getRadio(Number); setter = setRadio;
+  } else if (t === 'text_open_short') {
+    const max = item.max_chars || 300, ta = h('textarea', { rows: 3, maxlength: max, 'aria-label': item.prompt }), cnt = h('span', { class: 'hint' }, '0 / ' + max);
+    fs.append(...[h('legend', { class: 'q' }, item.prompt), item.warn_personal ? h('p', { class: 'notice' }, 'Your parent can read this. Please do not write your full name, your school or anything private. You can leave it blank.') : null, ta, cnt].filter(x => x != null));
+    ta.addEventListener('input', () => { cnt.textContent = ta.value.length + ' / ' + max; onChange(ta.value); });
+    getter = () => ta.value.trim() || null; setter = v => { ta.value = v || ''; cnt.textContent = ta.value.length + ' / ' + max; }; focusEl = ta;
+  } else {
+    return makeItem(item, opt);   // shared types (matrix_svg and cubes handled above)
+  }
+  if (opt.skip) fs.append(h('button', { type: 'button', class: 'skip', onclick: () => { skipped = true; setter(null); fs.classList.add('skipped'); fs.querySelectorAll('input[type=radio]').forEach(r => (r.checked = false)); onChange('__skip'); } }, 'Skip this question'));
+  return { el: fs, get: getter, set: v => { setter(v); }, setExtra: e => fs._setExtra && fs._setExtra(e), extras: () => extraGet(), isSkipped: () => skipped, focus: () => (focusEl || fs.querySelector('input,button') || fs).focus() };
+}
+
+/** Three-face confidence question for the maths sections. Returns {el, get(), set()}. */
+function confidenceRow(onChange) {
+  let val = null; const wrap = h('div', { class: 'conf', role: 'radiogroup', 'aria-label': 'How sure are you about this answer?' }), btns = [];
+  [['Not sure', '\u{1F615}'], ['Think so', '\u{1F642}'], ['Sure', '\u{1F604}']].forEach(([lab, f], i) => {
+    const b = h('button', { type: 'button', class: 'conf-btn', role: 'radio', 'aria-checked': 'false', onclick: () => set(i + 1, true) }, h('span', { class: 'face', 'aria-hidden': 'true' }, f), ' ', lab); btns.push(b); wrap.append(b);
+  });
+  function set(v, fire) { val = v; btns.forEach((b, i) => { b.setAttribute('aria-checked', String(i + 1 === v)); b.classList.toggle('on', i + 1 === v); }); if (fire && onChange) onChange(v); }
+  return { el: h('div', { class: 'confrow' }, h('p', { class: 'lbl' }, 'How sure are you?'), wrap), get: () => val, set: v => set(v, false) };
 }
 
 /* crypto.js - encrypted fallback file. AES-GCM, key from the resume code via PBKDF2-SHA-256 (600,000 iterations).
@@ -781,6 +977,144 @@ const DemoServer = (function () {
   };
 })();
 
+/* demo_jr_assets.js - GENERATED by tests/gen_demo_jr.js. Sample data only: made-up answers, invented problems. */
+const DEMO_CHILD_REPORT = {"kind":"junior-child","nickname":"Sam","sections":[{"id":"did","title":"What you did","paras":["You finished 6 sittings, Sam. That took focus and stamina.","This is a picture of what you did on these days. It is not a school mark. It can change as you learn and grow."]},{"id":"puzzle","title":"Your puzzle brain","cards":[{"name":"Shape puzzles","line":"You got 7 of 10 right.","note":"","x":7,"n":10},{"name":"Word puzzles","line":"You got 5 of 10 right.","note":"","x":5,"n":10},{"name":"Number puzzles","line":"You got 5 of 10 right.","note":"","x":5,"n":10},{"name":"Cube puzzles","line":"You got 3 of 8 right.","note":"","x":3,"n":8}],"paras":["Your puzzles went in a similar way across the four kinds."]},{"id":"maths","title":"Your maths","tiles":[{"title":"You did especially well at","text":"lots of kinds of problem."},{"title":"Next to explore","text":"a problem from your solutions book. Try it a different way."}],"paras":["You solved 1 of the 8 stretch problems.","When you got a problem right, you were mostly quick."]},{"id":"tackle","title":"How you tackle problems","bullets":["You stayed with a hard problem for a long time and solved it. That is real persistence."]},{"id":"enjoy","title":"What you enjoy","paras":["The kinds of activity you liked best were Organising and Making and doing.","Worlds you might enjoy exploring: careful making: precise building, repairs, tools, systems that work.","Your likes will change as you grow. Try things and see."],"bullets":["Make a plan or timetable for a project","Collect and sort things","Play chess or other strategy games","Keep scores in a spreadsheet","Build a model and test how strong it is","Try a robotics or coding club","Take apart an old gadget with a grown-up","Grow plants or vegetables"]},{"id":"learn","title":"How you like to learn","paras":["These things seem to be more like you:"],"bullets":["You like problems that make you think."]},{"id":"next","title":"Try next","paras":["Here are five new problems, one for each kind. Type an answer to check it. You can also ask for a hint or see the solution.","More free practice: past papers on the UKMT website, and the NRICH site."],"problems":[{"id":"DJN1","strand":"Number","stem":[{"t":"text","v":"Demo: Mia has 5 bags with 6 stickers in each. She gives away 7 stickers. How many does she have left?"}],"hasHints":true,"demoKey":"23"},{"id":"DJN2","strand":"Shape and space","stem":[{"t":"text","v":"Demo: a square has sides of 4 cm. What is the distance all the way round it, in cm?"}],"hasHints":true,"demoKey":"16"}]}],"solutions":{"count":3},"credit":"These problems, hints and solutions were written by an AI. A computer program and a second AI checked them. No maths teacher has checked them yet, so a mistake is possible. Tell your parent if one looks wrong."};
+const DEMO_BOOK = [{"id":"DJB1","band":"A","n":1,"type":"mc5_rich","stem":[{"t":"text","v":"Demo: a box holds 4 eggs. How many eggs are in 3 boxes?"}],"options":[{"letter":"A","text":"10"},{"letter":"B","text":"12"},{"letter":"C","text":"7"},{"letter":"D","text":"14"},{"letter":"E","text":"16"}],"figure":false,"answer":"B","correct":true,"skipped":false,"hints":0,"hasHints":true,"demoKey":"B"},{"id":"DJB2","band":"A","n":2,"type":"mc5_rich","stem":[{"t":"text","v":"Demo: what is 9 + 8?"}],"options":[{"letter":"A","text":"16"},{"letter":"B","text":"17"},{"letter":"C","text":"18"},{"letter":"D","text":"15"},{"letter":"E","text":"19"}],"figure":false,"answer":"C","correct":false,"skipped":false,"hints":1,"hasHints":true,"demoKey":"B"},{"id":"DJB3","band":"C","n":3,"type":"num_entry","stem":[{"t":"text","v":"Demo: what number is half of 36?"}],"answer":"16","correct":false,"skipped":false,"hints":0,"hasHints":true,"demoKey":"18"}];
+const DEMO_PARENT_HTML = "<div style=\"font-family:Arial,sans-serif;max-width:800px\"><p style=\"background:#fff3cd;padding:6px\"><b>Proof of concept, not for clinical or commercial use.</b> New, unvalidated items. Guidance only.</p><h1>Sam: parent report</h1><p style=\"font-family:Arial,sans-serif;font-size:13px\">Your child sees a short version only when it is released: the owner of the Respondents sheet ticks release_child_report for this child. If that is not you, tell the practice when you are ready.</p><h2 style=\"border-bottom:2px solid #1f5f8b;font-family:Arial,sans-serif\">1. How to read this</h2><p style=\"font-family:Arial,sans-serif;font-size:13px\">This is not an intelligence test and not a diagnosis. There are no norms: no group of other children was used for comparison. The problems are new, and the difficulty of each was estimated by its author. The personality and learning-habit statements are adapted from public-domain IPIP statements and have not been tested with children. The nine maths-feelings items are the published mAMAS (credit and changes at the end of this report). Results show how Sam did on these days, in these conditions. Where this and real life disagree, trust real life.</p><p style=\"font-family:Arial,sans-serif;font-size:13px\">Sam was told: your parent will see all your answers and results; the person who runs this website can see them too; your parent will read anything you type; you will not see scores on screen; you can skip any question and stop at any time. The maths problems, hints and solutions were written by an AI model. Every answer was checked by a computer program and solved again independently by a second AI model. No maths teacher or other person with UKMT experience has checked them, so a mistake is possible. Tell the practice if a problem looks wrong.</p><h2 style=\"border-bottom:2px solid #1f5f8b;font-family:Arial,sans-serif\">2. At a glance</h2><table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;width:100%\"><tr><th style=\"background:#eee;text-align:left\">Area</th><th style=\"background:#eee;text-align:left\">Result</th><th style=\"background:#eee;text-align:left\">Confidence (0 to 3 dots)</th></tr><tr><td>Reasoning: shapes</td><td>7 of 10</td><td>●●○</td></tr><tr><td>Reasoning: words</td><td>5 of 10</td><td>●●○</td></tr><tr><td>Reasoning: numbers</td><td>5 of 10</td><td>●●○</td></tr><tr><td>Reasoning: cubes</td><td>3 of 8</td><td>●●○</td></tr><tr><td>Maths, JMC-style (bands A and B)</td><td>On these 25 new problems, Sam scored 75 of 135</td><td>●●○</td></tr><tr><td>Maths, stretch and Olympiad (bands C and D)</td><td>1 of 8 solved; depth credit 3 of 24</td><td>●●○</td></tr><tr><td>Interests</td><td>Stronger: Organising, Making and doing</td><td>●○○</td></tr><tr><td>Temperament</td><td>5 of 5 scales shown</td><td>●●○</td></tr><tr><td>Learning habits</td><td>7 of 7 scales shown</td><td>●●○</td></tr><tr><td>Maths feelings</td><td>Total 30 of 45 (higher than typical)</td><td>●●●</td></tr></table><p style=\"font-family:Arial,sans-serif;font-size:13px\">Dots are built from how complete the answers were, very quick answers, the conditions at home and (for the \"about you\" scales) the yes-saying check. They are capped at 2 for items that are new to this project.</p><h2 style=\"border-bottom:2px solid #1f5f8b;font-family:Arial,sans-serif\">3. Reasoning</h2><p style=\"font-family:Arial,sans-serif;font-size:13px\"><b>Shape puzzles:</b> 7 of 10<table style=\"width:260px;border-collapse:collapse\"><tr><td style=\"background:#1f5f8b;width:70%;height:12px;font-size:1px\">&nbsp;</td><td style=\"background:#e4e1d8;height:12px;font-size:1px\">&nbsp;</td></tr></table><span style=\"font-size:10px;color:#555\">Chance level about 1.7</span></p><p style=\"font-family:Arial,sans-serif;font-size:13px\"><b>Word puzzles:</b> 5 of 10<table style=\"width:260px;border-collapse:collapse\"><tr><td style=\"background:#1f5f8b;width:50%;height:12px;font-size:1px\">&nbsp;</td><td style=\"background:#e4e1d8;height:12px;font-size:1px\">&nbsp;</td></tr></table><span style=\"font-size:10px;color:#555\">Chance level about 2</span></p><p style=\"font-family:Arial,sans-serif;font-size:13px\"><b>Number puzzles:</b> 5 of 10<table style=\"width:260px;border-collapse:collapse\"><tr><td style=\"background:#1f5f8b;width:50%;height:12px;font-size:1px\">&nbsp;</td><td style=\"background:#e4e1d8;height:12px;font-size:1px\">&nbsp;</td></tr></table><span style=\"font-size:10px;color:#555\">Chance level about 0.6</span></p><p style=\"font-family:Arial,sans-serif;font-size:13px\"><b>Cube puzzles:</b> 3 of 8<table style=\"width:260px;border-collapse:collapse\"><tr><td style=\"background:#1f5f8b;width:38%;height:12px;font-size:1px\">&nbsp;</td><td style=\"background:#e4e1d8;height:12px;font-size:1px\">&nbsp;</td></tr></table><span style=\"font-size:10px;color:#555\">Chance level about 1.6</span></p><p style=\"font-family:Arial,sans-serif;font-size:13px\">An even profile on these puzzles.</p><p style=\"font-family:Arial,sans-serif;font-size:13px\">Scores are \"x of y\" next to the level you would reach by guessing. Scores are not ranked against other children and no ability ages are given.</p><h2 style=\"border-bottom:2px solid #1f5f8b;font-family:Arial,sans-serif\">4. Maths problem-solving</h2><table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;width:100%\"><tr><th style=\"background:#eee;text-align:left\">Band</th><th style=\"background:#eee;text-align:left\">Correct</th><th style=\"background:#eee;text-align:left\">Marks</th><th style=\"background:#eee;text-align:left\">Time (min)</th></tr><tr><td>A, 15 problems</td><td>9 of 15</td><td>45 of 75</td><td></td></tr><tr><td>B, 10 problems</td><td>5 of 10</td><td>30 of 60</td><td></td></tr><tr><td>C, 5 stretch problems</td><td>1 of 5</td><td>depth 3 of 15</td><td></td></tr><tr><td>D, Olympiad-style</td><td>0 of 3</td><td>depth 0 of 9</td><td></td></tr></table><p style=\"font-family:Arial,sans-serif;font-size:13px\">On these 25 new problems, Sam scored 75 of 135.</p><div style=\"border:1px solid #999;padding:6px;font-family:Arial,sans-serif;font-size:12px;background:#f7f7f7\"><b>Context, with care.</b> The real Junior Mathematical Challenge has 25 multiple-choice questions in 60 minutes. Published ranges of UKMT award marks over 2021 to 2026 were Gold 73 to 91, and invitation to the Junior Olympiad 98 to 125 (UKMT figures, which change every year). These problems are new and untested, were done in separate sittings with soft time guides, and are not scored the same way, so this score cannot be placed in any award group. It is a rough ruler only. This page is not connected to UKMT and UKMT has not endorsed it.</div><p style=\"font-family:Arial,sans-serif;font-size:13px\">Depth credit (bands C and D): 3 points if correct with no hint, 2 with one hint, 1 with two. 1 solved: 1 on their own, 0 with a nudge, 0 with a bigger clue. Total 3 of 24. Hint use is reported, not hidden.</p><p style=\"font-family:Arial,sans-serif;font-size:13px\">Pace on correct answers: quick (median 0.48 times the expected time, over 15 problems). Always read with accuracy.</p><h3>Topics (rough: 6 or 7 problems each)</h3><table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;width:100%\"><tr><th style=\"background:#eee;text-align:left\">Strand</th><th style=\"background:#eee;text-align:left\">Correct</th><th style=\"background:#eee;text-align:left\">Note</th></tr><tr><td>Number</td><td>2 of 7</td><td>similar</td></tr><tr><td>Shape and space</td><td>4 of 7</td><td>similar</td></tr><tr><td>Algebra and patterns</td><td>3 of 6</td><td>similar</td></tr><tr><td>Counting</td><td>3 of 7</td><td>similar</td></tr><tr><td>Logic</td><td>3 of 6</td><td>similar</td></tr></table><p style=\"font-family:Arial,sans-serif;font-size:13px\">Repeated slips: sample note 124 (2 times).</p><h3>How Sam worked (this time, on these problems)</h3><table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;width:100%\"><tr><th style=\"background:#eee;text-align:left\">Indicator</th><th style=\"background:#eee;text-align:left\">Evidence</th></tr><tr><td>Checks work</td><td>Review screen opened in 0 of 0 sections; 0 problems revisited; 0 answers changed</td></tr><tr><td>Self-corrects</td><td>not shown (fewer than 4 changes)</td></tr><tr><td>Stays with hard problems</td><td>Correct after more than 1.5 times the expected time: 1 of 18</td></tr><tr><td>Gave up early</td><td>Left blank in under 20 percent of the expected time (bands B to D): 0</td></tr><tr><td>Quick guesses</td><td>Wrong in under 20 percent of the expected time: 4 of 43</td></tr><tr><td>Confidence</td><td>Of the answers marked sure, 3 of 10 were right; think so: 3 of 4; not sure: 0 of 4</td></tr><tr><td>Hints</td><td>0 problems used a hint; solved on their own 1, with a nudge 0, with a bigger clue 0</td></tr></table><h3>Every problem</h3><table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;width:100%\"><tr><th style=\"background:#eee;text-align:left\">Problem</th><th style=\"background:#eee;text-align:left\">Strand</th><th style=\"background:#eee;text-align:left\">Answer</th><th style=\"background:#eee;text-align:left\">Right?</th><th style=\"background:#eee;text-align:left\">Time</th><th style=\"background:#eee;text-align:left\">Hints</th><th style=\"background:#eee;text-align:left\">Confidence</th><th style=\"background:#eee;text-align:left\">Slip noted</th></tr><tr><td>A1</td><td>N</td><td>A</td><td>no</td><td>87 s</td><td>0</td><td>think so</td><td>sample note 9</td></tr><tr><td>A2</td><td>G</td><td>E</td><td>yes</td><td>100 s</td><td>0</td><td>sure</td><td></td></tr><tr><td>A3</td><td>A</td><td>C</td><td>no</td><td>46 s</td><td>0</td><td>think so</td><td>sample note 18</td></tr><tr><td>A4</td><td>C</td><td>D</td><td>yes</td><td>36 s</td><td>0</td><td>not sure</td><td></td></tr><tr><td>A5</td><td>L</td><td>C</td><td>yes</td><td>38 s</td><td>0</td><td>think so</td><td></td></tr><tr><td>A6</td><td>N</td><td>A</td><td>no</td><td>69 s</td><td>0</td><td>think so</td><td>sample note 27</td></tr><tr><td>A7</td><td>G</td><td>A</td><td>no</td><td>68 s</td><td>0</td><td>sure</td><td>sample note 31</td></tr><tr><td>A8</td><td>A</td><td>C</td><td>no</td><td>66 s</td><td>0</td><td>not sure</td><td>sample note 36</td></tr><tr><td>A9</td><td>C</td><td>C</td><td>yes</td><td>74 s</td><td>0</td><td>think so</td><td></td></tr><tr><td>A10</td><td>L</td><td>D</td><td>yes</td><td>59 s</td><td>0</td><td>think so</td><td></td></tr><tr><td>A11</td><td>N</td><td>A</td><td>yes</td><td>67 s</td><td>0</td><td>think so</td><td></td></tr><tr><td>A12</td><td>A</td><td>E</td><td>yes</td><td>54 s</td><td>0</td><td>think so</td><td></td></tr><tr><td>A13</td><td>G</td><td>C</td><td>yes</td><td>87 s</td><td>0</td><td>sure</td><td></td></tr><tr><td>A14</td><td>C</td><td>A</td><td>no</td><td>99 s</td><td>0</td><td>sure</td><td>sample note 58</td></tr><tr><td>A15</td><td>L</td><td>B</td><td>yes</td><td>38 s</td><td>0</td><td>sure</td><td></td></tr><tr><td>B1</td><td>N</td><td>A</td><td>yes</td><td>71 s</td><td>0</td><td>sure</td><td></td></tr><tr><td>B2</td><td>A</td><td>E</td><td>yes</td><td>64 s</td><td>0</td><td>think so</td><td></td></tr><tr><td>B3</td><td>G</td><td>A</td><td>no</td><td>78 s</td><td>0</td><td>sure</td><td>sample note 78</td></tr><tr><td>B4</td><td>C</td><td>D</td><td>yes</td><td>72 s</td><td>0</td><td>sure</td><td></td></tr><tr><td>B5</td><td>L</td><td>A</td><td>no</td><td>51 s</td><td>0</td><td>sure</td><td>sample note 86</td></tr><tr><td>B6</td><td>N</td><td>A</td><td>no</td><td>108 s</td><td>0</td><td>sure</td><td>sample note 89</td></tr><tr><td>B7</td><td>A</td><td>A</td><td>yes</td><td>103 s</td><td>0</td><td>think so</td><td></td></tr><tr><td>B8</td><td>G</td><td>D</td><td>yes</td><td>78 s</td><td>0</td><td>sure</td><td></td></tr><tr><td>B9</td><td>C</td><td>A</td><td>no</td><td>72 s</td><td>0</td><td>not sure</td><td>sample note 101</td></tr><tr><td>B10</td><td>L</td><td>A</td><td>no</td><td>41 s</td><td>0</td><td>sure</td><td>sample note 105</td></tr><tr><td>C1</td><td>N</td><td>1</td><td>no</td><td>117 s</td><td>0</td><td>not sure</td><td></td></tr><tr><td>C2</td><td>A</td><td>1</td><td>no</td><td>47 s</td><td>0</td><td>sure</td><td></td></tr><tr><td>C3</td><td>G</td><td>75</td><td>yes</td><td>30 s</td><td>0</td><td>think so</td><td></td></tr><tr><td>C4</td><td>C</td><td>1</td><td>no</td><td>38 s</td><td>0</td><td>sure</td><td></td></tr><tr><td>C5</td><td>L</td><td>1</td><td>no</td><td>66 s</td><td>0</td><td>sure</td><td></td></tr><tr><td>D1</td><td>N</td><td>1</td><td>no</td><td>101 s</td><td>0</td><td>not sure</td><td>sample note 124</td></tr><tr><td>D2</td><td>C</td><td>1</td><td>no</td><td>110 s</td><td>0</td><td>think so</td><td></td></tr><tr><td>D3</td><td>G</td><td>1</td><td>no</td><td>72 s</td><td>0</td><td>not sure</td><td></td></tr><tr><td>R1</td><td>N</td><td>A</td><td>yes</td><td>76 s</td><td>0</td><td>not sure</td><td></td></tr><tr><td>R2</td><td>G</td><td>A</td><td>no</td><td>50 s</td><td>0</td><td>think so</td><td>sample note 112</td></tr><tr><td>R3</td><td>A</td><td>A</td><td>no</td><td>70 s</td><td>0</td><td>sure</td><td>sample note 116</td></tr><tr><td>R4</td><td>C</td><td>A</td><td>no</td><td>56 s</td><td>0</td><td>not sure</td><td>sample note 120</td></tr><tr><td>R5</td><td>L</td><td>A</td><td>no</td><td>49 s</td><td>0</td><td>sure</td><td>sample note 124</td></tr><tr><td>R6</td><td>N</td><td>A</td><td>yes</td><td>116 s</td><td>0</td><td>sure</td><td></td></tr><tr><td>R7</td><td>A</td><td>A</td><td>no</td><td>55 s</td><td>0</td><td>sure</td><td>sample note 132</td></tr><tr><td>R8</td><td>G</td><td>A</td><td>no</td><td>32 s</td><td>0</td><td>think so</td><td>sample note 80</td></tr><tr><td>R9</td><td>C</td><td>A</td><td>no</td><td>77 s</td><td>0</td><td>think so</td><td>sample note 138</td></tr><tr><td>R10</td><td>L</td><td>A</td><td>no</td><td>81 s</td><td>0</td><td>not sure</td><td>sample note 142</td></tr></table><h3>Olympiad-style problems: typed working</h3><p style=\"font-family:Arial,sans-serif;font-size:13px\">Typing is a poor stand-in for written work, and nobody (and no program) has marked it automatically. You are not expected to mark it. If you want to, use the guide below. Marks out of 10 go in the parent_marks_json column of the Respondents sheet, for example {\"JR_D01\":7}, and the owner of the sheet then runs regenerateJuniorReports once, which sends updated reports. If you do not own the sheet, send your marks to the practice.</p><div style=\"border:1px solid #ccc;padding:6px;margin:6px 0;font-family:Arial,sans-serif;font-size:12px\"><b>JR_D01</b> Sample problem wording. Sample problem wording.<br>Answer: 1 (not correct). Method ticked: none. Used paper: not ticked.<br>Typed working: (none)<br>Marking guide (out of 10): sample note 175 | sample note 176 | sample note 177</div><div style=\"border:1px solid #ccc;padding:6px;margin:6px 0;font-family:Arial,sans-serif;font-size:12px\"><b>JR_D02</b> Sample problem wording. Sample problem wording.<br>Answer: 1 (not correct). Method ticked: none. Used paper: not ticked.<br>Typed working: (none)<br>Marking guide (out of 10): sample note 178 | sample note 179 | sample note 180</div><div style=\"border:1px solid #ccc;padding:6px;margin:6px 0;font-family:Arial,sans-serif;font-size:12px\"><b>JR_D03</b> Sample problem wording. [figure] Sample problem wording.<br>Answer: 1 (not correct). Method ticked: none. Used paper: not ticked.<br>Typed working: (none)<br>Marking guide (out of 10): sample note 181 | sample note 182 | sample note 183</div><h3>Race mode (optional)</h3><p style=\"font-family:Arial,sans-serif;font-size:13px\">Fewer correct at race pace; different problems, so compare loosely. (2 of 10. Not added to the total above.)</p><h2 style=\"border-bottom:2px solid #1f5f8b;font-family:Arial,sans-serif\">5. Interests</h2><table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;width:100%\"><tr><th style=\"background:#eee;text-align:left\">Area</th><th style=\"background:#eee;text-align:left\">Average (1 to 5)</th><th style=\"background:#eee;text-align:left\">Compared with own average</th><th style=\"background:#eee;text-align:left\">Band</th></tr><tr><td>Organising</td><td>3.38</td><td>+0.5</td><td>stronger</td></tr><tr><td>Making and doing</td><td>3.13</td><td>+0.25</td><td>stronger (close to the next one)</td></tr><tr><td>Leading</td><td>3</td><td>+0.13</td><td>some (close to the next one)</td></tr><tr><td>Creating</td><td>2.88</td><td>+0</td><td>some (close to the next one)</td></tr><tr><td>Finding out</td><td>2.75</td><td>-0.12</td><td>less (close to the next one)</td></tr><tr><td>Helping</td><td>2.13</td><td>-0.75</td><td>less</td></tr></table><p style=\"font-family:Arial,sans-serif;font-size:13px\">Worlds you might enjoy exploring: careful making: precise building, repairs, tools, systems that work. These are things to try, not a plan.</p><p style=\"font-family:Arial,sans-serif;font-size:13px\">Interests change a lot between 10 and 13. Treat this as a snapshot.</p><h2 style=\"border-bottom:2px solid #1f5f8b;font-family:Arial,sans-serif\">6. Temperament and learning habits</h2><table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;width:100%\"><tr><th style=\"background:#eee;text-align:left\">Temperament scale</th><th style=\"background:#eee;text-align:left\">Average (1 to 5)</th><th style=\"background:#eee;text-align:left\">How Sam described it</th></tr><tr><td>Being outgoing</td><td>3.17</td><td>in the middle</td></tr><tr><td>Being kind and getting on</td><td>2.67</td><td>in the middle</td></tr><tr><td>Being careful and organised</td><td>2.5</td><td>in the middle</td></tr><tr><td>Staying calm</td><td>4</td><td>more like me</td></tr><tr><td>Being curious about new things</td><td>3.83</td><td>more like me</td></tr></table><p style=\"font-family:Arial,sans-serif;font-size:13px\">Yes-saying check: no sign of agreeing with everything.</p><table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;width:100%\"><tr><th style=\"background:#eee;text-align:left\">Learning habit</th><th style=\"background:#eee;text-align:left\">Average (1 to 5)</th><th style=\"background:#eee;text-align:left\">How Sam described it</th></tr><tr><td>Keeping going</td><td>2.33</td><td>less like me</td></tr><tr><td>Liking a challenge</td><td>3.83</td><td>more like me</td></tr><tr><td>Managing yourself</td><td>3.5</td><td>in the middle</td></tr><tr><td>Curiosity</td><td>2.17</td><td>less like me</td></tr><tr><td>Believing you can improve</td><td>3</td><td>in the middle</td></tr><tr><td>Beating your own best</td><td>2.5</td><td>in the middle</td></tr><tr><td>Beating other people</td><td>3</td><td>in the middle</td></tr></table><p style=\"font-family:Arial,sans-serif;font-size:13px\">Bands describe the child's own answers: below 2.5 \"less like me\", 2.5 to 3.5 \"in the middle\", above 3.5 \"more like me\". They do not compare with other children. \"Believing you can improve\" is a conversation point only.</p><p style=\"font-family:Arial,sans-serif;font-size:13px\">Conversation ideas: Which problem did you enjoy most? What do you do when you are stuck? What helped you most today?</p><h2 style=\"border-bottom:2px solid #1f5f8b;font-family:Arial,sans-serif\">7. Maths feelings and tests</h2><p style=\"font-family:Arial,sans-serif;font-size:13px\">Maths feelings (nine items, total 9 to 45): 30 (higher than typical; compared with the published UK sample, mean 19.7; the authors give no cut-offs and these bands are our own description). Learning part: 20 (5 items). Test part: 10 (4 items). A feeling, not a diagnosis.</p><p style=\"font-family:Arial,sans-serif;font-size:13px\">How Sam sees themselves at maths: 2.75 of 5 (in the middle). This is kept apart from the measured scores.</p><p style=\"font-family:Arial,sans-serif;font-size:13px\">Timers: prefers calm (likes-a-timer 2, prefers-no-timer 5); nervous before tests: 5 of 5. Used only to read pace and race mode.</p><table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;width:100%\"><tr><th style=\"background:#eee;text-align:left\">Sitting</th><th style=\"background:#eee;text-align:left\">Question</th><th style=\"background:#eee;text-align:left\">Answer</th></tr><tr><td>1</td><td>Sample wording.</td><td>Sample</td></tr><tr><td>1</td><td>Sample wording.</td><td>Sample</td></tr><tr><td>1</td><td>Sample wording.</td><td>Sample</td></tr><tr><td>2</td><td>Sample wording.</td><td>Sample</td></tr><tr><td>2</td><td>Sample wording.</td><td>Sample</td></tr><tr><td>3</td><td>Sample wording.</td><td>Sample</td></tr><tr><td>3</td><td>Sample wording.</td><td>Sample</td></tr><tr><td>3</td><td>Sample wording.</td><td>Sample</td></tr><tr><td>4</td><td>Sample wording.</td><td>Sample</td></tr><tr><td>4</td><td>Sample wording.</td><td>Sample</td></tr><tr><td>5</td><td>Sample wording.</td><td>Sample</td></tr><tr><td>5</td><td>Sample wording.</td><td>Sample</td></tr><tr><td>5</td><td>Sample wording.</td><td>Sample</td></tr><tr><td>6</td><td>Sample wording.</td><td>Sample</td></tr><tr><td>6</td><td>Sample wording.</td><td>Sample</td></tr><tr><td>6</td><td>Sample wording.</td><td>Sample</td></tr><tr><td>7</td><td>Sample wording.</td><td></td></tr><tr><td>7</td><td>Sample wording.</td><td>Sample</td></tr></table><div style=\"border:1px solid #999;padding:6px;font-family:Arial,sans-serif;font-size:12px\"><b>This does not mean</b> that feelings about maths explain the scores, or the other way round. Which comes first is not known. These feelings are something worth talking about.</div><h2 style=\"border-bottom:2px solid #1f5f8b;font-family:Arial,sans-serif\">8. The next three to five years (options, not instructions)</h2><ul style=\"font-family:Arial,sans-serif;font-size:13px\"><li>Clubs, projects and reading that match the interests above (the child's page lists some).</li><li>UKMT: the Junior Mathematical Challenge is open to Year 8 and below, in any country. The Junior Olympiad is by invitation from the Challenge, and some overseas entries are accepted. Junior Kangaroo is for UK schools. Check the UKMT website for current dates and rules, including the next-day rule for time zones far ahead of the UK.</li><li>Free practice: UKMT past papers and the NRICH site. The UKMT mentoring scheme exists; check its entry rules.</li><li>The online solutions book, once you release the child's report.</li></ul><h2 style=\"border-bottom:2px solid #1f5f8b;font-family:Arial,sans-serif\">9. Data quality and conditions</h2><table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;width:100%\"><tr><th style=\"background:#eee;text-align:left\">Sitting</th><th style=\"background:#eee;text-align:left\">Date</th><th style=\"background:#eee;text-align:left\">Minutes</th><th style=\"background:#eee;text-align:left\">Times away</th><th style=\"background:#eee;text-align:left\">Seconds away</th><th style=\"background:#eee;text-align:left\">Adult helped</th><th style=\"background:#eee;text-align:left\">Device change</th></tr><tr><td>1</td><td></td><td>30</td><td>0</td><td>0</td><td>no</td><td>no</td></tr></table><p style=\"font-family:Arial,sans-serif;font-size:13px\">Extended time: no. Read-aloud uses: 0. Bonus choice: not offered.</p><table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;width:100%\"><tr><th style=\"background:#eee;text-align:left\">Check</th><th style=\"background:#eee;text-align:left\">Level</th><th style=\"background:#eee;text-align:left\">Detail</th></tr><tr><td>Instructed items</td><td>soft</td><td>2 of 2 \"pick Like it\" checks were missed.</td></tr></table><p style=\"font-family:Arial,sans-serif;font-size:13px\">Flags are prompts for a conversation, not verdicts. A calculator or outside help cannot be ruled out.</p><h3>What Sam typed</h3><table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;width:100%\"><tr><th style=\"background:#eee;text-align:left\">Question</th><th style=\"background:#eee;text-align:left\">Answer</th></tr><tr><td>Sample prompt.</td><td>2</td></tr><tr><td>Sample prompt.</td><td>2</td></tr></table><h2 style=\"border-bottom:2px solid #1f5f8b;font-family:Arial,sans-serif\">10. Limits</h2><ol style=\"font-family:Arial,sans-serif;font-size:13px\"><li>No norms and no pilot. Every ability and maths item is new.</li><li>The JMC-style score is not a Junior Mathematical Challenge result.</li><li>Short scales are noisy: 8 to 10 items per puzzle test, 6 or 7 per topic.</li><li>Children's self-report is fragile: reading, mood and wanting to please all matter.</li><li>Interests are unstable at this age.</li><li>Depth is thinly sampled: three Olympiad-style problems cannot give a reliable judgement.</li><li>A very strong child may reach the top of a test, and the test cannot show how far beyond.</li><li>Home conditions are not supervised.</li><li>Nothing here supports a school or clinical decision. Concerns about how your child learns need a qualified professional.</li><li>This is a proof of concept.</li></ol><p style=\"font-size:11px;font-family:Arial\">Attribution. Maths-feelings questions: the nine mAMAS items from Carey, Hill, Devine and Szucs (2017), \"The Modified Abbreviated Math Anxiety Scale\", Frontiers in Psychology 8:11 (https://doi.org/10.3389/fpsyg.2017.00011), used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes made: each item is asked after the line \"How nervous would you feel?\" (the paper says \"anxious\") and faces are shown beside the 1 to 5 scale. The authors have not endorsed this use. Temperament and habit statements: adapted from public-domain IPIP statements (ipip.ori.org); not tested with children; no norms. All puzzles and maths problems are original to this project and are not UKMT questions.</p></div>";
+
+/* demo_jr.js - DEMO MODE ONLY (?demo=1&test=junior). A pretend junior server that lives inside this page. It sends nothing anywhere.
+   Every item below is INVENTED for the demo (simple sums and shapes). The mock key is the second option, or the numbers listed in KEY.
+   No real junior item, key, hint or solution is in this file. The sample reports come from generated sample data (demo_jr_assets.js). */
+'use strict';
+const DemoServerJr = (function () {
+  const key = 'ca_demo_jr_server', KEY = { DJ_P1: 'B', DJ_P2: 'B', DJ_P3: '12', DJ_PD: '12', DJ_A1: 'B', DJ_A2: 'B', DJ_A3: 'B', DJ_A4: 'B', DJ_C1: '42', DJ_C2: '7', DJ_D1: '12', DJ_R1: 'B', DJ_R2: 'B', DJ_R3: 'B' };
+  const HINTS = { DJ_C1: ['Demo hint 1: try small numbers first.', 'Demo hint 2: look for a pattern in your small cases.'], DJ_C2: ['Demo hint 1: draw it.', 'Demo hint 2: count carefully.'], DJ_D1: ['Demo hint 1: what does the problem ask for?', 'Demo hint 2: write down what you know.'] };
+  const opts = (a) => ['A', 'B', 'C', 'D', 'E'].map((l, i) => ({ letter: l, text: a ? a[i] : 'Demo option ' + l }));
+  const likert = ['Not for me', 'Not really', 'OK', 'Like it', 'Love it'], faces = ['1 (not nervous)', '2', '3', '4', '5 (very nervous)'];
+  const fig = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" width="120" height="60" role="img"><rect x="5" y="5" width="50" height="50" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="90" cy="30" r="22" fill="#9bd" stroke="#000" stroke-width="3"/><text x="30" y="36" text-anchor="middle" font-size="16">4</text></svg>';
+  const m6 = JSON.parse(JSON.stringify(DEMO_SPECS.matrix1)); m6.options = m6.options.slice(0, 6);
+  const chips = ['I tried small cases', 'I drew a picture', 'I wrote an equation', 'I looked for a pattern', 'I\'m not sure how I did it'];
+  const I = {
+    DJ_TIRED: { id: 'DJ_TIRED', type: 'state_check', text: 'How tired are you right now?', options: ['Not tired', 'A bit tired', 'Very tired'] },
+    DJ_P1: { id: 'DJ_P1', type: 'matrix_svg', spec: m6, practice: true }, DJ_P2: { id: 'DJ_P2', type: 'mc5_rich', stem: [{ t: 'text', v: 'Demo practice: the picture shows a square and a circle. Choose B.' }, { t: 'figure', v: fig }], options: opts(), practice: true },
+    DJ_P3: { id: 'DJ_P3', type: 'num_entry', stem: [{ t: 'text', v: 'Demo practice: type the number twelve (12).' }], answer_type: 'integer', max_len: 6, practice: true },
+    DJ_A1: { id: 'DJ_A1', type: 'mc5_rich', band: 'A', stem: [{ t: 'text', v: 'Demo problem 1. A shelf holds 3 boxes with 4 apples in each. Choose B.' }, { t: 'figure', v: fig }], options: opts() },
+    DJ_A2: { id: 'DJ_A2', type: 'mc5_rich', band: 'A', stem: [{ t: 'text', v: 'Demo problem 2. Choose B.' }], options: opts() },
+    DJ_A3: { id: 'DJ_A3', type: 'matrix_svg', spec: m6 }, DJ_A4: { id: 'DJ_A4', type: 'cube_rotation_svg', spec: DEMO_SPECS.cube },
+    DJ_C1: { id: 'DJ_C1', type: 'num_entry', band: 'C', stem: [{ t: 'text', v: 'Demo stretch problem. Type 42.' }], answer_type: 'integer', max_len: 8, conf: true, method_chips: chips, hintAfterS: 3, promptAfterS: 6, hintLevels: 2 },
+    DJ_C2: { id: 'DJ_C2', type: 'num_entry', band: 'C', stem: [{ t: 'text', v: 'Demo stretch problem two. Type 7.' }], answer_type: 'integer', max_len: 8, conf: true, method_chips: chips, hintAfterS: 3, promptAfterS: 6, hintLevels: 2 },
+    DJ_D1: { id: 'DJ_D1', type: 'final_answer_method', band: 'D', stem: [{ t: 'text', v: 'Demo olympiad problem. Type 12 as your final answer, then say how you worked it out.' }], answer_type: 'integer', max_len: 8, conf: true, method_chips: chips, working_max_chars: 1500, hintAfterS: 3, promptAfterS: 6, hintLevels: 2 },
+    DJ_PD: { id: 'DJ_PD', type: 'final_answer_method', stem: [{ t: 'text', v: 'Demo practice: type 12 and tick how you did it.' }], answer_type: 'integer', max_len: 8, method_chips: chips, practice: true },
+    DJ_CK1: { id: 'DJ_CK1', type: 'state_check', text: 'How did the demo puzzles feel?', options: ['Really fun', 'Fun', 'OK', 'Not much fun', 'Really not nice'] },
+    DJ_CK2: { id: 'DJ_CK2', type: 'state_check', text: 'How did the demo maths feel?', options: ['Really fun', 'Fun', 'OK', 'Not much fun', 'Really not nice'] },
+    DJ_L1: { id: 'DJ_L1', type: 'likert5_text', stem: 'Would you like to ...', text: 'build a demo model?', options: likert }, DJ_L2: { id: 'DJ_L2', type: 'likert5_text', stem: 'Would you like to ...', text: 'draw a demo picture?', options: likert },
+    DJ_L3: { id: 'DJ_L3', type: 'likert5', stem: '', text: 'I like demo puzzles.', options: ['Not like me at all', 'Not much like me', 'A bit like me', 'Quite like me', 'Very like me'] },
+    DJ_F1: { id: 'DJ_F1', type: 'faces5', stem: 'How nervous would you feel?', text: 'Doing a demo worksheet by yourself', options: faces, skippable: true },
+    DJ_REF: { id: 'DJ_REF', type: 'text_open_short', prompt: 'Which demo problem did you enjoy most, and why?', max_chars: 300, warn_personal: true, optional: true },
+    DJ_R1: { id: 'DJ_R1', type: 'mc5_rich', band: 'R', stem: [{ t: 'text', v: 'Demo race problem 1. Choose B.' }], options: opts() }, DJ_R2: { id: 'DJ_R2', type: 'mc5_rich', band: 'R', stem: [{ t: 'text', v: 'Demo race problem 2. Choose B.' }], options: opts() }, DJ_R3: { id: 'DJ_R3', type: 'mc5_rich', band: 'R', stem: [{ t: 'text', v: 'Demo race problem 3. Choose B.' }], options: opts() }
+  };
+  const SOFT = 'That is the guide time. There is no rush. You can keep going and finish every question, or stop here. We are only noting how long it takes.';
+  const sections = {
+    DJ_A: { sitting: 1, mode: 'soft', limitSec: 8, extraSec: 8, softText: SOFT, itemIds: ['DJ_A1', 'DJ_A2', 'DJ_A3', 'DJ_A4'], review: true, conf: true, noAutoClose: true, checkin: 'DJ_CK1' },
+    DJ_C: { sitting: 2, mode: 'soft', limitSec: 600, extraSec: 1800, softText: SOFT, itemIds: ['DJ_C1', 'DJ_C2'], review: false, conf: true, hints: true, chips: true, routing: 'bonus_if_A_lt_6', prompt_text: 'Stuck? Keep going, take a hint, or skip.', noAutoClose: true },
+    DJ_D: { sitting: 2, mode: 'soft', limitSec: 600, extraSec: 1800, softText: SOFT, itemIds: ['DJ_D1'], hints: true, conf: true, working: true, working_max_chars: 1500, used_paper_tick: true, chips: true, routing: 'bonus_if_A_lt_6', prompt_text: 'Stuck? Keep going, take a hint, or skip.', noAutoClose: true, practice: ['DJ_PD'], checkin: 'DJ_CK2' },
+    DJ_RACE: { sitting: 3, mode: 'timed', limitSec: 60, extraSec: 0, itemIds: ['DJ_R1', 'DJ_R2', 'DJ_R3'], hard: true, countdown_visible: true, countdown_hideable: true }
+  };
+  const secOf = {}; Object.keys(sections).forEach(k => sections[k].itemIds.forEach(i => (secOf[i] = k)));
+  const steps = {
+    1: [{ kind: 'info', id: 'D1-01', title: 'What this is', paras: ['Hello {NICKNAME}! This is a DEMO. Nothing you do here is sent anywhere. The questions are invented.', 'Some of the real problems are very hard on purpose. Trying counts.'] },
+      { kind: 'assent', id: 'D1-02', title: 'Your choices', paras: ['You can skip any question. You can take a break or stop at any time. You can ask a grown-up first.'], buttons: { agree: 'I\'m happy to start', decline: 'Not right now', decline_note: 'Nothing from you is saved.', ask: 'I want to ask a grown-up first', ask_text: 'That is fine. Close this page and ask. Your resume code works whenever you are ready.' } },
+      { kind: 'adult_confirm', id: 'D1-AD' }, { kind: 'tired', id: 'D1-03', itemIds: ['DJ_TIRED'], title: 'One quick question' },
+      { kind: 'practice', id: 'D1-04', title: 'Practice', instruction: 'Choose the best answer. Practice answers get feedback and are not scored.', itemIds: ['DJ_P1', 'DJ_P2', 'DJ_P3'] },
+      { kind: 'intro', id: 'D1-05', section: 'DJ_A', title: 'Demo problems', text: 'Four demo problems. The guide time is only 8 seconds here, so you can see what happens when it is over. Nothing will stop you.' },
+      { kind: 'section', id: 'DJ_A' }, { kind: 'review', id: 'D1-06', section: 'DJ_A', title: 'Check your answers', text: 'Here are your problems. Press one to go back to it. Press "I\'m done" when you are ready.' },
+      { kind: 'checkin', id: 'D1-07', itemIds: ['DJ_CK1'], title: 'How did that feel?' }, { kind: 'stretch', id: 'D1-08', text: 'Stand up and wiggle for 30 seconds. Then press Continue.' },
+      { kind: 'block', id: 'D1-09', instruction: 'Pick what is true for you.', scaleNote: 'Not for me, Not really, OK, Like it, Love it', itemIds: ['DJ_L1', 'DJ_L2', 'DJ_L3', 'DJ_F1'], perScreen: 4, skippable: true },
+      { kind: 'submit', id: 'D1-99', sitting: 1, title: 'Finished Sitting 1', text: 'Great work, {NICKNAME}. Press Submit to save it.' }],
+    2: [{ kind: 'info', id: 'D2-01', title: 'Welcome back', paras: ['Welcome back, {NICKNAME}. Demo sitting 2.'] }, { kind: 'adult_confirm', id: 'D2-AD' },
+      { kind: 'bonus_choice', id: 'D2-02', routing: 'bonus_if_A_lt_6', title: 'Bonus challenge: your choice', body: 'The next problems are very hard. They are for fun and for stretching. You do not have to do them.', buttons: ['Have a go', 'Finish here'], finish_note: 'If you press Finish here, this sitting ends normally.' },
+      { kind: 'content', id: 'D2-03', routing: 'bonus_if_A_lt_6', title: 'Stretch problems', body: 'Some of these are meant to be very hard. Trying counts. You can ask for a hint after a little while. A hint is fine.', button: 'Start', min_ms: 1000 },
+      { kind: 'section', id: 'DJ_C' }, { kind: 'break', id: 'D2-04', text: 'Well done. Many people find it best to stop here and come back another day.', optional: true },
+      { kind: 'practice', id: 'D2-05', routing: 'bonus_if_A_lt_6', title: 'Olympiad practice', instruction: 'Type your answer and tick how you did it.', itemIds: ['DJ_PD'] },
+      { kind: 'content', id: 'D2-06', routing: 'bonus_if_A_lt_6', title: 'Olympiad problem', body: 'Use rough paper. Type your answer. Then write your main steps in your own words.', button: 'Start', min_ms: 1000 },
+      { kind: 'section', id: 'DJ_D' }, { kind: 'checkin', id: 'D2-07', itemIds: ['DJ_CK2'], title: 'How did that feel?' },
+      { kind: 'block', id: 'D2-08', instruction: 'Optional. Please do not write your full name or school.', itemIds: ['DJ_REF'], perScreen: 1 },
+      { kind: 'submit', id: 'D2-99', sitting: 2, final: true, title: 'Finished all the sittings', text: 'Finished, well done, {NICKNAME}! Press Submit to save everything. You will not see any scores here.' }],
+    3: [{ kind: 'info', id: 'D3-01', title: 'Race mode', paras: ['Welcome back, {NICKNAME}. This is Race mode. It is optional and a bit different.'] },
+      { kind: 'content', id: 'D3-02', title: 'How Race mode works', body: 'Three demo problems. You can see a clock. You can hide it with one tap. If time runs out, that is fine. You can pause once.', button: 'Start the race', min_ms: 1000 },
+      { kind: 'section', id: 'DJ_RACE' }, { kind: 'submit', id: 'D3-99', sitting: 3, final: true, title: 'Race finished', text: 'Race finished, {NICKNAME}. Press Submit to save it.' }]
+  };
+  const texts = { soft_text: SOFT, break: 'Well done. Many people find it best to stop here and come back another day.', stretch: 'Stand up and wiggle for 30 seconds. Then press Continue.', race_offer: 'There is one more part, if you want it: Race mode. It is optional and your parent will see how it went.', support: 'If anything is worrying you, talk to a grown-up you trust.',
+    adult_confirm: { title: 'For the adult (about one minute)', text: 'Please confirm the conditions for this sitting.', ticks: [['quiet', 'We are in a quiet room.'], ['rough_paper', 'There is rough paper and a pencil.'], ['no_calculator', 'No calculator is in reach.'], ['adult_nearby', 'An adult is nearby but will not help with answers.'], ['adult_helped', 'Tick only if an adult did help with answers today.']], note: 'If the last box is ticked, the sitting is noted.' } };
+  const CONSENT = { intro: 'This is for the parent or guardian. Each tick is saved with the time. Your child gets a separate assent screen.', ticks: ['I am the parent or guardian and I agree to my child taking part.', 'I have read what is stored, where, who can see it, and how long it is kept.', 'I understand the results are guidance, not a diagnosis, and not an intelligence test.', 'I will not help with answers, and no calculator will be used.', 'I will receive both reports by email and I will decide when my child sees theirs.', 'I know I can ask for my child\'s data to be deleted at any time.'], notCollected: 'Full name, school name, address, photo, nationality, health or family details are not asked for and not stored.' };
+  const BRAND = { name: 'MentoraVibes Junior Strengths and Maths (demo)', logo: '', accent: '#1f5f8b', contact: '', privacy: 'Demo mode: nothing you type leaves this browser tab.', parentGetsResults: false };
+  const titles = { 1: 'Puzzles and about you', 2: 'Maths challenge', 3: 'Race mode (optional)' };
+  let db = JSON.parse(sessionStorage.getItem(key) || 'null') || { sit: { 1: blank(), 2: blank(), 3: blank() }, hints: {}, bonus: null, reg: null, released: false };
+  function blank() { return { status: 'open', answers: {}, sections: {}, lastStep: null, assentAt: null, adult: null }; }
+  const persist = () => sessionStorage.setItem(key, JSON.stringify(db)), clone = o => JSON.parse(JSON.stringify(o));
+  const coreDone = () => db.sit[1].status === 'locked' && db.sit[2].status === 'locked';
+  function access(n) { if (n === 2 && db.sit[1].status !== 'locked') return { allowed: false, reason: 'previous' }; if (n === 3 && !coreDone()) return { allowed: false, reason: 'previous' }; return { allowed: true }; }
+  function lowA() { const a = db.sit[1].answers; let right = 0; ['DJ_A1', 'DJ_A2', 'DJ_A3', 'DJ_A4'].forEach(i => { if (a[i] && a[i].v === KEY[i]) right++; }); return right < 2; }
+  function routing(n) { return { bonus: n === 2 && db.sit[1].status === 'locked' && lowA(), choice: db.bonus, declined: n === 2 && db.bonus === 'finish' }; }
+  function stateObj() { return { test: 'junior', sittings: [1, 2, 3].map(n => ({ n, status: db.sit[n].status, access: access(n), lastStep: db.sit[n].lastStep, title: titles[n], optional: n === 3 })), released: coreDone(), allDone: coreDone(), ticksOk: true, multiplier: db.reg ? db.reg.mult : 1, name: db.reg ? db.reg.firstName : 'Sam' }; }
+  const nick = () => (db.reg && db.reg.firstName) || 'Sam';
+  const handlers = {
+    ping: () => ({ ok: true, configured: true, brand: BRAND, brandJunior: BRAND, consentJr: CONSENT, requireInvite: true, curricula: [], tests: { senior: true, junior: true } }),
+    open: () => ({ ok: true, test: 'junior', name: nick(), rid: 'RDEMOJR01', brand: BRAND, state: stateObj() }), state: () => ({ ok: true, state: stateObj() }),
+    register(b) {
+      if (String(b.invite || '').toUpperCase().replace(/[^A-Z0-9]/g, '') !== 'DEMOJUNIOR') return { ok: false, error: 'bad_invite', message: 'That invite code did not work. In demo mode the code is DEMO-JUNIOR.' };
+      const g = b.reg || {}, e = {}, age = Number(g.age), mail = x => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x || '');
+      if (!String(g.firstName || '').trim()) e.firstName = 'Please give a nickname for your child.'; if (!(age >= 10 && age <= 13 && age % 1 === 0)) e.age = 'Age must be a whole number from 10 to 13.';
+      if (!mail(g.parentEmail)) e.parentEmail = 'Please give a valid email address for the parent or guardian.'; if (g.studentEmail && !mail(g.studentEmail)) e.studentEmail = 'That email address does not look right.';
+      if (!(g.consentTicks && g.consentTicks.length === CONSENT.ticks.length && g.consentTicks.every(t => t === true))) e.consent = 'Please tick every box. All ' + CONSENT.ticks.length + ' are needed.';
+      if (Object.keys(e).length) return { ok: false, error: 'invalid', fields: e, message: 'Please check the highlighted answers.' };
+      db.reg = { firstName: String(g.firstName).trim().slice(0, 30), age, mult: Number(g.timeMultiplier) || 1, readAloud: g.readAloud === 'Yes' }; persist();
+      return { ok: true, test: 'junior', rid: 'RDEMOJR01', code: 'demo', emailedTo: false, name: db.reg.firstName };
+    },
+    getSitting(b) {
+      const n = +b.n, ac = access(n); if (!ac.allowed) return { ok: true, blocked: ac }; if (db.sit[n].status === 'locked') return { ok: true, blocked: { reason: 'locked' } };
+      const nm = nick(), stp = clone(steps[n]), inline = {}; stp.forEach(x => { (x.itemIds || []).forEach(i => (inline[i] = I[i])); });
+      Object.keys(sections).forEach(k => { if (sections[k].sitting === n) (sections[k].practice || []).forEach(i => (inline[i] = I[i])); });
+      stp.filter(x => x.kind === 'practice').forEach(x => x.itemIds.forEach(i => (inline[i] = I[i])));
+      const ans = {}; Object.entries(db.sit[n].answers).forEach(([k, v]) => (ans[k] = v)); const secs = {}; Object.keys(sections).forEach(k => { if (sections[k].sitting === n) secs[k] = sections[k]; });
+      return { ok: true, test: 'junior', n, name: nm, steps: stp, items: clone(inline), answers: ans, lastStep: db.sit[n].lastStep, multiplier: db.reg ? db.reg.mult : 1, serverNow: Date.now(), routing: routing(n), hints: db.hints, texts, sections: secs, readAloud: !!(db.reg && db.reg.readAloud), raceOffered: true, adultDone: false, assentDone: !!db.sit[1].assentAt };
+    },
+    startSection(b) {
+      const n = +b.n, def = sections[b.sectionId], S_ = db.sit[n], now = Date.now(); if (!def) return { ok: false, error: 'bad_section' };
+      let m = S_.sections[b.sectionId]; if (!m) m = S_.sections[b.sectionId] = { startedAt: now, vis: 0, deadline: now + def.limitSec * 1000, pause: 0, voided: [] };
+      if (m.pauseStart) { m.deadline += Math.min(now - m.pauseStart, 180000); m.pauseStart = null; }
+      if (def.mode === 'timed' && now > m.deadline) m.closedAt = m.closedAt || now;
+      persist(); const ans = {}; def.itemIds.forEach(i => { if (S_.answers[i]) ans[i] = S_.answers[i]; });
+      return { ok: true, sectionId: b.sectionId, mode: def.mode, closed: !!m.closedAt, items: m.closedAt ? [] : clone(def.itemIds.map(i => I[i])), answers: ans, serverNow: now, remainingMs: def.mode === 'soft' ? Math.max(0, def.limitSec * 1000 - m.vis) : Math.max(0, m.deadline - now), extraMs: (def.extraSec || 0) * 1000, visibleMs: m.vis, voided: m.voided, noAutoClose: !!def.noAutoClose, section: clone(def), hints: db.hints, groupSize: 0, pauseUsed: !!m.pause };
+    },
+    save(b) {
+      const S_ = db.sit[+b.n]; if (S_.status === 'locked') return { ok: false, error: 'locked' };
+      Object.entries(b.answers || {}).forEach(([k, v]) => (S_.answers[k] = v)); if (b.step) S_.lastStep = b.step; if (b.assent && !S_.assentAt) S_.assentAt = Date.now(); if (b.adult) S_.adult = b.adult;
+      const m = S_.sections[b.sectionId]; if (m && b.vis) m.vis = Math.max(m.vis, b.vis); if (b.sectionClosed && S_.sections[b.sectionClosed]) S_.sections[b.sectionClosed].closedAt = Date.now();
+      persist(); return { ok: true, saved: Object.keys(b.answers || {}).length, signals: { closed: !!(m && m.closedAt) } };
+    },
+    hint(b) { const hs = HINTS[b.itemId]; if (!hs) return { ok: false, error: 'no_hint', message: 'No hint is available for this one.' }; const used = db.hints[b.itemId] || 0, lvl = +b.level; if (lvl > used + 1) return { ok: false, error: 'hint_order', message: 'Please look at the first hint first.' }; db.hints[b.itemId] = Math.max(used, lvl); persist(); return { ok: true, level: lvl, text: hs[lvl - 1], used: db.hints[b.itemId], max: hs.length }; },
+    bonusChoice(b) { db.bonus = b.choice === 'finish' ? 'finish' : 'go'; persist(); return { ok: true, routing: routing(+b.n) }; },
+    pause(b) { const m = db.sit[+b.n].sections[b.sectionId]; if (m.pause || m.pauseStart) return { ok: false, error: 'pause_used', message: 'You already used your pause in this section.' }; m.pauseStart = Date.now(); m.pause = 1; if (b.voidItem) m.voided.push(b.voidItem); persist(); return { ok: true }; },
+    resume(b) { const m = db.sit[+b.n].sections[b.sectionId], now = Date.now(); if (m.pauseStart) { m.deadline += Math.min(now - m.pauseStart, 180000); m.pauseStart = null; } persist(); return { ok: true, remainingMs: Math.max(0, m.deadline - now) }; },
+    checkPractice(b) { const k = KEY[b.itemId]; return k === undefined ? { ok: false, error: 'not_practice' } : { ok: true, correct: String(b.v).trim() === k, line: 'Demo: the answer is ' + k + '.' }; },
+    talkFirst() { return { ok: true }; },
+    submit(b) { const n = +b.n, S_ = db.sit[n]; if (!S_) return { ok: false, error: 'bad_sitting' }; if (S_.status === 'locked') return { ok: true, already: true }; S_.status = 'locked'; persist(); return { ok: true, nextUnlockAt: null }; },
+    getReport() { return { ok: true, report: DEMO_CHILD_REPORT }; },
+    getBook() { return { ok: true, nickname: nick(), problems: DEMO_BOOK, next: DEMO_CHILD_REPORT.sections.find(s => s.id === 'next').problems, note: 'Why, not just what: say why each step works.' }; },
+    reveal(b) { const p = DEMO_BOOK.concat(DEMO_CHILD_REPORT.sections.find(s => s.id === 'next').problems).find(x => x.id === b.itemId); if (!p) return { ok: false, error: 'no_item' }; const w = String(b.what); return { ok: true, itemId: p.id, what: w, reveal: w === 'solution' ? { steps: ['Demo step one: read the problem slowly.', 'Demo step two: do the sum.', 'Check: put your answer back in.'], trap: 'Demo trap: stopping one step early.', altMethod: null } : { text: 'Demo ' + w.replace('hint', 'hint ') + ': ' + (w === 'hint1' ? 'what is the problem asking for?' : 'try a small example.') } }; },
+    tryAgain(b) { const p = DEMO_BOOK.concat(DEMO_CHILD_REPORT.sections.find(s => s.id === 'next').problems).find(x => x.id === b.itemId); if (!p) return { ok: false, error: 'no_item' }; return { ok: true, correct: String(b.v).trim() === (p.demoKey || 'B') }; }
+  };
+  return {
+    call(b) {
+      if (b.action !== 'open' && b.action !== 'ping' && b.action !== 'register' && !b.pass) return Promise.resolve({ ok: false, error: 'bad_pass' });
+      if (b.action === 'open' && String(b.pass || '').toLowerCase().replace(/[^a-z]+/g, '') !== 'demo') return Promise.resolve({ ok: false, error: 'bad_pass', message: 'In demo mode the resume code is: demo' });
+      const f = handlers[b.action]; return Promise.resolve(f ? clone(f(b)) : { ok: false, error: 'unknown_action' });
+    },
+    reset() { sessionStorage.removeItem(key); }
+  };
+})();
+
 /* runner.js - screens: access, home, the three sittings, ability sections, submit, fallback file, release. */
 'use strict';
 const S = A.S; S.answers = {}; S.n = null;
@@ -823,17 +1157,21 @@ async function showAccess(msg) {
   };
   const goBtn = btn('Continue', go, 'primary');
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
-  const extra = A.demo ? h('div', { class: 'card' }, h('h2', null, 'Demo extras'), para('Demo invite code: **DEMO-INVITE**. Demo resume code: **demo**.'), btn('See a sample report now', () => showSample('student'), 'secondary')) : null;
-  show(h('h1', null, A.brand.name), h('p', { class: 'poc' }, 'Proof of concept. Not for clinical or commercial use. An unvalidated guidance tool: not a diagnosis and not an IQ test. Use it with a professional.'),
-    h('div', { class: 'grid2' },
-      h('div', { class: 'card' }, h('h2', null, 'New here?'), para('You will need an invite code from the practice. Registering takes about three minutes, then you do three sittings of about 40 minutes on different days.'), btn('Register to start', () => showRegister(), 'primary')),
-      h('div', { class: 'card' }, h('h2', null, 'Already registered?'), h('label', { for: 'pass', class: 'lbl' }, 'Your resume code'), inp, h('p', { id: 'passhelp', class: 'hint' }, 'Four words, like word-word-word-word. Capitals and dashes do not matter. It works on any device.'), err, goBtn)), extra);
+  const extra = A.demo ? h('div', { class: 'card' }, h('h2', null, 'Demo extras'), para('Demo invite code: **DEMO-INVITE** (junior: **DEMO-JUNIOR**). Demo resume code: **demo**.'), A.test === 'junior' ? h('div', { class: 'row' }, btn('See a sample child report', () => showChildReport(true), 'secondary'), btn('See a sample parent report', () => showSampleParent(), 'secondary')) : btn('See a sample report now', () => showSample('student'), 'secondary')) : null;
+  const seniorCard = h('div', { class: 'card choice' }, h('h2', null, A.test ? 'New here?' : 'Career assessment, ages 14 to 18'), para('You will need an invite code from the practice. Registering takes about three minutes, then you do three sittings of about 40 minutes on different days.'), btn('Register to start', () => { A.test = 'senior'; setTheme(); showRegister(); }, 'primary'));
+  const juniorCard = h('div', { class: 'card choice jr-choice' }, h('h2', null, A.test ? 'New here?' : 'Junior strengths and maths assessment, ages 10 to 13'), para('A parent or guardian registers the child, with an invite code from the practice. Then the child does six short sittings of puzzles, maths problems and questions about what they enjoy.'), btn('Register a child', () => { A.test = 'junior'; setTheme(); showRegisterJr(); }, 'primary'));
+  const cards = A.test === 'junior' ? [juniorCard] : A.test === 'senior' ? [seniorCard] : [seniorCard, juniorCard];
+  const resume = h('div', { class: 'card' }, h('h2', null, 'Already registered?'), h('label', { for: 'pass', class: 'lbl' }, 'Your resume code'), inp, h('p', { id: 'passhelp', class: 'hint' }, 'Four words, like word-word-word-word. Capitals and dashes do not matter. It works on any device.'), err, goBtn);
+  show(h('h1', null, A.test === 'junior' ? (A.brand.name || 'Junior assessment') : A.brand.name), A.test === 'junior' ? h('p', { class: 'poc' }, 'A guidance tool for finding strengths and next steps. Not a school test, not a diagnosis and not an intelligence test.') : h('p', { class: 'poc' }, 'Proof of concept. Not for clinical or commercial use. An unvalidated guidance tool: not a diagnosis and not an IQ test. Use it with a professional.'),
+    A.test ? null : h('p', { class: 'hint' }, 'Please choose the test that fits.'), h('div', { class: 'grid2' }, cards, resume), extra);
   inp.focus();
 }
 function enter(code, r) {
   try { sessionStorage.setItem('ca_pass' + (A.demo ? '_d' : ''), code); } catch (e) { }
-  S.pass = code; S.rid = r.rid || null; S.name = r.name; S.state = r.state; S.reg = r.reg || S.reg || null; if (r.brand) applyBrand(r.brand); showHome();
+  S.pass = code; S.rid = r.rid || null; S.name = r.name; S.state = r.state; S.reg = r.reg || S.reg || null; A.test = r.test === 'junior' ? 'junior' : 'senior'; setTheme(); if (r.brand) applyBrand(r.brand); home();
 }
+function home(note) { return A.test === 'junior' ? showHomeJr(note) : showHome(note); }
+function setTheme() { document.body.classList.toggle('junior', A.test === 'junior'); const lg = document.getElementById('brandname'); if (lg && A.brandJr && A.test === 'junior') lg.textContent = A.brandJr.name; else if (lg && A.brandSenior) lg.textContent = A.brandSenior.name; }
 
 // ---------------------------------------------------------------------------------------------- registration
 const REG_FIELDS = ['fullName', 'firstName', 'age', 'year', 'curriculum', 'school', 'country', 'nationality', 'studentEmail', 'parentName', 'parentEmail', 'referredBy'];
@@ -1178,14 +1516,448 @@ async function boot() {
   A.para.init();
   if (LS.get('easy', false)) document.body.classList.add('easy-font');
   document.getElementById('fontbtn').addEventListener('click', () => { const on = document.body.classList.toggle('easy-font'); LS.set('easy', on); document.getElementById('fontbtn').setAttribute('aria-pressed', on); });
-  document.getElementById('stopbtn').addEventListener('click', async () => { await A.save.flush(S.n, true); showHome('Saved. You can close this page and carry on later with your resume code. Timed puzzles keep their clock running on the server.'); });
+  document.getElementById('stopbtn').addEventListener('click', async () => { await A.save.flush(S.n, true); home(A.test === 'junior' ? 'Saved. You can close this page and carry on later with your resume code.' : 'Saved. You can close this page and carry on later with your resume code. Timed puzzles keep their clock running on the server.'); });
   document.getElementById('demobanner').hidden = !A.demo;
   document.getElementById('offline').hidden = true;
-  if (!A.demo && A.cfg.serverUrl) { const p = await A.api.call('ping', null, { tries: 2 }); if (p.ok) { applyBrand(p.brand); A.curricula = p.curricula; A.requireInvite = p.requireInvite; } if (!p.ok && p.error === 'network') return show(h('h1', null, 'We cannot reach the test server'), para('Please check your internet connection and try again in a moment. Nothing has started.'), btn('Try again', () => location.reload(), 'primary')); if (p.ok && !p.configured) return show(h('h1', null, 'This test is not set up yet'), para('The server is there but setup has not been run. Please contact the practice.')); }
-  if (A.demo) { applyBrand(DEMO_BRAND); A.curricula = DEMO_CURRICULA; A.requireInvite = true; if (A.sample) return showSample('student'); }
+  if (!A.demo && A.cfg.serverUrl) { const p = await A.api.call('ping', null, { tries: 2 }); if (p.ok) { A.brandSenior = p.brand; A.brandJr = p.brandJunior || null; A.consentJr = p.consentJr || null; A.curricula = p.curricula; A.requireInvite = p.requireInvite; applyBrand(A.test === 'junior' && p.brandJunior ? p.brandJunior : p.brand); } if (!p.ok && p.error === 'network') return show(h('h1', null, 'We cannot reach the test server'), para('Please check your internet connection and try again in a moment. Nothing has started.'), btn('Try again', () => location.reload(), 'primary')); if (p.ok && !p.configured) return show(h('h1', null, 'This test is not set up yet'), para('The server is there but setup has not been run. Please contact the practice.')); }
+  if (A.demo) { const pj = A.test === 'junior' ? await A.api.call('ping') : null; A.brandSenior = DEMO_BRAND; if (pj) { A.brandJr = pj.brandJunior; A.consentJr = pj.consentJr; } applyBrand(pj ? pj.brandJunior : DEMO_BRAND); A.curricula = DEMO_CURRICULA; A.requireInvite = true; if (A.sample) { setTheme(); return A.test === 'junior' ? showChildReport(true) : showSample('student'); } }
+  setTheme();
   let p = null; try { p = sessionStorage.getItem('ca_pass' + (A.demo ? '_d' : '')); } catch (e) { }
-  if (p) { S.pass = p; const r = await A.api.call('open'); if (r.ok) { if (r.brand) applyBrand(r.brand); S.rid = r.rid || null; S.name = r.name; S.state = r.state; S.reg = r.reg || null; return showHome(); } S.pass = null; }
+  if (p) { S.pass = p; const r = await A.api.call('open'); if (r.ok) { A.test = r.test === 'junior' ? 'junior' : 'senior'; setTheme(); if (r.brand) applyBrand(r.brand); S.rid = r.rid || null; S.name = r.name; S.state = r.state; S.reg = r.reg || null; return home(); } S.pass = null; }
   showAccess();
+}
+
+/* jr_runner.js - JUNIOR screens: registration by the parent, home, sittings (every step kind), the section runner with hints,
+   skip-and-return and a review grid, soft time guides that never close a section (noAutoClose), race mode, submit.
+   The server holds every key, hint and solution. This file only shows what the server sends. */
+'use strict';
+const TJ = x => String(x == null ? '' : x).replace(/\{NICKNAME\}/g, S.name || 'friend');
+const jrParas = a => (a || []).map(p => para(TJ(p)));
+const isMathsItem = it => !!it && /^(mc5_rich|num_entry|final_answer_method)$/.test(it.type);
+function listenBtn(getText) {
+  if (!S.readAloud || !('speechSynthesis' in window)) return null;
+  return btn('Listen', () => { try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(TJ(getText())); u.lang = 'en-GB'; u.rate = 0.9; window.speechSynthesis.speak(u); A.save.extra.ra = (A.save.extra.ra || 0) + 1; } catch (e) { } }, 'secondary small', { 'aria-label': 'Read this aloud' });
+}
+
+// ---------------------------------------------------------------------------------------------- registration (the parent registers the child)
+function showRegisterJr(prefill) {
+  const v = Object.assign({}, prefill || {}), ids = {}, cj = A.consentJr || { intro: '', ticks: [] };
+  function field(key, label, o) {
+    o = o || {}; const id = 'f_' + key, eid = id + '_e', hid = id + '_h';
+    const control = o.options
+      ? h('select', { id, name: key, 'aria-describedby': eid + (o.hint ? ' ' + hid : '') }, o.noBlank ? null : h('option', { value: '' }, 'Choose...'), o.options.map(x => h('option', { value: Array.isArray(x) ? x[0] : x, selected: v[key] === (Array.isArray(x) ? x[0] : x) }, Array.isArray(x) ? x[1] : x)))
+      : h('input', Object.assign({ id, name: key, type: o.type || 'text', value: v[key] || '', autocomplete: o.ac || 'off', 'aria-describedby': eid + (o.hint ? ' ' + hid : '') }, o.attrs || {}));
+    if (o.required) control.setAttribute('aria-required', 'true');
+    ids[key] = control;
+    return h('div', { class: 'field' }, h('label', { for: id, class: 'lbl' }, label, o.required ? h('span', { class: 'req' }, ' (required)') : h('span', { class: 'optl' }, ' (optional)')), o.hint ? h('p', { id: hid, class: 'hint' }, o.hint) : null, control, h('p', { id: eid, class: 'error', role: 'alert' }, ''));
+  }
+  const ticks = (cj.ticks || []).map((t, k) => h('label', { class: 'tick' }, h('input', { type: 'checkbox', id: 'ct' + k, class: 'consent-tick' }), ' ' + t));
+  const summary = h('div', { class: 'error-summary', role: 'alert', tabindex: '-1' }, ''), consentErr = h('p', { id: 'f_consent_e', class: 'error', role: 'alert' }, '');
+  const form = h('form', { novalidate: 'novalidate', 'aria-label': 'Register your child' }, summary,
+    h('fieldset', { class: 'card' }, h('legend', null, 'About your child'),
+      field('firstName', 'Nickname (what we call them on screen)', { required: true, ac: 'off', hint: 'A first name or a made-up name is fine. We do not ask for a full name or a school name.' }),
+      field('age', 'Age', { required: true, options: [10, 11, 12, 13].map(String), hint: 'From 10 to 13.' }),
+      field('year', 'School year', { hint: 'For example Year 6 or Year 8.' }),
+      field('schoolInUk', 'Is the school in the UK?', { options: ['Yes', 'No', 'Not sure'] }),
+      field('studentEmail', 'Your child\'s email', { type: 'email', ac: 'off', hint: 'If you add one, the resume code is sent there as well as to you.' })),
+    h('fieldset', { class: 'card' }, h('legend', null, 'You, the parent or guardian'),
+      field('parentName', 'Your name', { ac: 'name' }),
+      field('parentEmail', 'Your email', { required: true, type: 'email', ac: 'email', hint: 'The resume code, a short note after each sitting, and both reports are sent here.' })),
+    h('fieldset', { class: 'card' }, h('legend', null, 'Options'),
+      field('timeMultiplier', 'Extended time', { options: [['1', 'Standard'], ['1.25', 'Extra 25%'], ['1.5', 'Extra 50%']], noBlank: true, hint: 'All the time guides are made longer. Nothing stops the child from taking longer anyway.' }),
+      field('readAloud', 'Read aloud', { options: ['No', 'Yes'], noBlank: true, hint: 'A Listen button on the instructions and the "about you" questions (not on the maths).' })),
+    h('fieldset', { class: 'card' }, h('legend', null, 'Access'), field('invite', 'Invite code', { required: true, hint: 'Given to you by the practice.' })),
+    h('fieldset', { class: 'card', 'aria-describedby': 'consent-intro' }, h('legend', null, 'Your consent'), h('p', { id: 'consent-intro' }, cj.intro || ''), ticks, consentErr, cj.notCollected ? h('p', { class: 'hint' }, cj.notCollected) : null),
+    h('details', { class: 'card' }, h('summary', null, 'Privacy notice'), para(A.brand.privacy || 'Your child\'s answers are stored privately by the practice.'), para('This is a guidance tool for finding strengths and next steps. It is not a diagnosis and not an intelligence test.')));
+  const submit = btn('Register and get the resume code', null, 'primary', { type: 'submit' }), back = btn('Back', () => showAccess(), 'secondary');
+  form.append(h('div', { class: 'row' }, submit, back));
+  const val = () => { const o = {}; Object.keys(ids).forEach(k => (o[k] = ids[k].value.trim())); return o; };
+  const validate = o => {
+    const e = {}, mail = x => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x), age = Number(o.age);
+    if (!o.firstName) e.firstName = 'Please give a nickname for your child.';
+    if (!(age >= 10 && age <= 13 && age % 1 === 0)) e.age = 'Age must be from 10 to 13.';
+    if (!mail(o.parentEmail)) e.parentEmail = 'Please give a valid email address for yourself. It is needed.';
+    if (o.studentEmail && !mail(o.studentEmail)) e.studentEmail = 'That email address does not look right.';
+    if (!o.invite) e.invite = 'Please enter your invite code.';
+    if (!ticks.every(l => l.querySelector('input').checked)) e.consent = 'Please tick every box. All ' + ticks.length + ' are needed before your child can start.';
+    return e;
+  };
+  const paint = e => {
+    Object.keys(ids).concat(['consent']).forEach(k => { const m = document.getElementById('f_' + k + '_e'); if (m) m.textContent = e[k] || ''; if (ids[k]) ids[k].setAttribute('aria-invalid', e[k] ? 'true' : 'false'); });
+    const keys = Object.keys(e); summary.textContent = keys.length ? 'Please fix ' + keys.length + (keys.length === 1 ? ' answer' : ' answers') + ' below.' : '';
+    if (keys.length) { summary.focus(); setTimeout(() => { const f = ids[keys[0]] || ticks[0].querySelector('input'); f && f.focus(); }, 50); }
+  };
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault(); const o = val(), e = validate(o); paint(e); if (Object.keys(e).length) return;
+    submit.disabled = true; submit.textContent = 'Registering...';
+    const r = await A.api.call('register', { invite: o.invite, test: 'junior', reg: { firstName: o.firstName, age: Number(o.age), year: o.year, schoolInUk: o.schoolInUk, studentEmail: o.studentEmail, parentName: o.parentName, parentEmail: o.parentEmail, timeMultiplier: o.timeMultiplier, readAloud: o.readAloud, consentTicks: ticks.map(l => l.querySelector('input').checked) } });
+    submit.disabled = false; submit.textContent = 'Register and get the resume code';
+    if (!r.ok) { if (r.error === 'invalid' && r.fields) { paint(r.fields); return; } if (r.error === 'bad_invite') { paint({ invite: r.message }); return; } summary.textContent = errText(r); summary.focus(); return; }
+    A.test = 'junior'; S.name = r.name; showCodeJr(r);
+  });
+  show(h('h1', null, 'Register your child'), para('This page is for the parent or guardian. Registering takes about three minutes. Your child does six short sittings on days that suit you. Each one is about 30 to 45 minutes.', 'hint'), form);
+}
+function showCodeJr(r) {
+  const saved = h('input', { type: 'checkbox', id: 'savedcode' }), go = btn('Continue', async () => { const o = await A.api.call('open', {}); if (o.ok) enter(S.pass, o); else showAccess(); }, 'primary', { disabled: true });
+  saved.addEventListener('change', () => { go.disabled = !saved.checked; }); S.pass = r.code;
+  const copy = btn('Copy code', async () => { try { await navigator.clipboard.writeText(r.code); copy.textContent = 'Copied'; } catch (e) { copy.textContent = 'Select the code and copy it'; } }, 'secondary');
+  show(h('h1', null, 'The resume code'), h('div', { class: 'card' }, para('Thank you. This code lets ' + r.name + ' carry on between sittings, on any device. **Please write it down or take a photo now.**'),
+    h('p', { class: 'code', id: 'resumecode' }, r.code), h('div', { class: 'row' }, copy), r.emailedTo ? para('We have also emailed it to you.', 'hint') : para('Keep it safe. The practice can issue a new one if it is lost.', 'hint'),
+    para('A grown-up should sit nearby for each sitting, without helping with the answers. Rough paper and a pencil are needed on the maths days. No calculator.', 'hint'),
+    h('label', { class: 'tick' }, saved, ' I have saved the code.')), go);
+}
+
+// ---------------------------------------------------------------------------------------------- home
+async function showHomeJr(note) {
+  setSittingMode(false); S.n = null; A.save.reset();
+  const r = await A.api.call('state'); if (r.ok) S.state = r.state;
+  const st = S.state; S.mult = st.multiplier || 1; S.name = st.name || S.name;
+  const sits = st.sittings.filter(x => !x.optional || x.access.allowed || x.status === 'locked');
+  const cards = sits.map(x => {
+    let line, action = null;
+    if (x.status === 'locked') line = 'Finished.';
+    else if (x.access.allowed) { line = x.lastStep ? 'In progress. Carry on when you are ready.' : (x.optional ? 'Optional. Ready when you are.' : 'Ready.'); action = btn(x.lastStep ? 'Carry on with ' + x.title : 'Start ' + x.title, () => startSittingJr(x.n), 'primary'); }
+    else if (x.access.reason === 'previous') line = 'Opens after the one before it is finished.';
+    else line = 'Not open right now. Ask your parent.';
+    return h('li', { class: 'card sit' + (x.status === 'locked' ? ' done' : '') }, h('h2', null, (x.optional ? 'Extra: ' : 'Sitting ' + x.n + ': ') + x.title), para(line), action);
+  });
+  const rel = st.released ? h('div', { class: 'card' }, h('h2', null, 'Your report is ready'), para('Your parent has shared it with you.'), btn('Read my report', showChildReport, 'primary')) : null;
+  const wait = st.allDone && !st.released ? h('div', { class: 'card' }, h('h2', null, 'All done'), para('You finished all the sittings. Your parent has your reports and will choose when to share yours with you.')) : null;
+  show(h('h1', null, 'Hello' + (S.name ? ' ' + S.name : '') + '!'), note ? h('p', { class: 'notice', role: 'status' }, note) : null, rel, wait,
+    h('ol', { class: 'sits' }, cards), para('Sittings can be on different days or on the same day. There is no waiting time. Take breaks when you want them.', 'hint'),
+    btn('Sign out', () => { S.pass = null; try { sessionStorage.removeItem('ca_pass' + (A.demo ? '_d' : '')); } catch (e) { } showAccess(); }, 'link'));
+}
+
+// ---------------------------------------------------------------------------------------------- one sitting
+async function startSittingJr(n) {
+  const r = await A.api.call('getSitting', { n, dev: A.deviceId(), localTime: new Date().toString() });
+  if (!r.ok) return showHomeJr(r.error === 'network' ? 'We could not reach the server. Try again in a moment.' : 'Something went wrong. Try again.');
+  if (r.blocked) return showHomeJr('This sitting is not open right now.');
+  S.n = n; S.steps = r.steps; S.items = r.items; S.texts = r.texts || {}; S.sections = r.sections || {}; S.mult = r.multiplier || 1; S.name = r.name || S.name; S.readAloud = !!r.readAloud;
+  S.routing = r.routing || { bonus: false, declined: false }; S.adultDone = !!r.adultDone; S.assentDone = !!r.assentDone; S.hintsUsed = Object.assign({}, r.hints || {}); S.reviewState = {}; S.flagged = {}; S.itemMs = {}; S.hintTexts = {};
+  S.answers = {}; Object.assign(S.answers, r.answers);
+  const local = LS.get('pending', {}); Object.keys(local).forEach(id => { S.answers[id] = local[id]; A.save.pending[id] = local[id]; });
+  setSittingMode(true);
+  let i = 0; if (r.lastStep) { const k = S.steps.findIndex(x => x.id === r.lastStep); if (k >= 0) i = k; }
+  gotoStepJr(i);
+}
+const BONUS = 'bonus_if_A_lt_6';
+function secOf(st) { return st.kind === 'section' ? S.sections[st.id] : (st.section ? S.sections[st.section] : null); }
+/** Steps that belong to the bonus problems are passed over once the child has chosen to finish, or when it was not offered and the step is only the choice itself. */
+function skipJr(st) {
+  if (st.kind === 'bonus_choice') return !S.routing.bonus;
+  if (st.kind === 'assent' && S.assentDone) return true;
+  if (st.kind === 'adult_confirm' && S.adultDone) return true;
+  if (!S.routing.declined) return false;
+  const sec = secOf(st);
+  if (st.routing === BONUS || (sec && sec.routing === BONUS)) return true;
+  if (st.itemIds && st.itemIds.length === 1) { const own = Object.keys(S.sections).find(k => S.sections[k].checkin === st.itemIds[0]); if (own && S.sections[own].routing === BONUS) return true; }
+  if (st.kind === 'practice' && st.itemIds && st.itemIds.some(id => Object.keys(S.sections).some(k => S.sections[k].routing === BONUS && (S.sections[k].practice || []).indexOf(id) >= 0))) return true;
+  return false;
+}
+function gotoStepJr(i) {
+  while (S.steps[i] && skipJr(S.steps[i])) i++;
+  S.i = i; const st = S.steps[i]; if (!st) return showHomeJr();
+  A.save.step = st.id; A.save.flush(S.n, true);
+  const R = { info: jInfo, assent: jAssent, adult_confirm: jAdult, tired: jBlock, practice: jPractice, intro: jIntro, section: st2 => rSectionJr(st2), review: st2 => rSectionJr(st2, { reviewOnly: true }), checkin: jBlock, block: jBlock, stretch: jStretch, content: jContent, bonus_choice: jBonus, break: jBreak, submit: jSubmit };
+  (R[st.kind] || jInfo)(st);
+}
+const nextJr = () => gotoStepJr(S.i + 1);
+function jInfo(st) { show(h('h1', null, TJ(st.title)), h('div', { class: 'card' }, jrParas(st.paras), listenBtn(() => (st.paras || []).join(' '))), h('div', { class: 'row' }, btn('Continue', nextJr, 'primary'))); }
+function jIntro(st) { show(h('h1', null, TJ(st.title)), h('div', { class: 'card' }, para(TJ(st.text)), listenBtn(() => st.text)), btn('Start', nextJr, 'primary')); }
+function jStretch(st) { show(h('h1', null, 'Stretch'), h('div', { class: 'card stretch' }, para(TJ(st.text || (S.texts.stretch || 'Stand up and wiggle for 30 seconds. Then press Continue.')))), btn('Continue', nextJr, 'primary')); }
+function jBreak(st) { show(h('h1', null, 'Break'), h('div', { class: 'card' }, para(TJ(st.text || S.texts.break))), h('div', { class: 'row' }, btn('Continue', nextJr, 'primary'), btn('Stop for now', async () => { await A.save.flush(S.n, true); showHomeJr('Saved. Come back whenever you like. The code works on any device.'); }, 'secondary'))); }
+function jContent(st) {
+  const go = btn(st.button || 'Start', nextJr, 'primary', { disabled: !!st.min_ms });
+  show(h('h1', null, TJ(st.title)), h('div', { class: 'card' }, para(TJ(st.body)), listenBtn(() => st.body)), h('div', { class: 'row' }, go));
+  if (st.min_ms) setTimeout(() => { go.disabled = false; }, Math.min(st.min_ms, 4000));
+}
+async function jBonus(st) {
+  const b = st.buttons || ['Have a go', 'Finish here'];
+  const pick = async choice => { const r = await A.api.call('bonusChoice', { n: S.n, choice }); if (r.ok) S.routing = r.routing; else S.routing.declined = choice === 'finish'; nextJr(); };
+  show(h('h1', null, TJ(st.title)), h('div', { class: 'card' }, para(TJ(st.body)), para(TJ(st.finish_note), 'hint')), h('div', { class: 'row' }, btn(b[0], () => pick('go'), 'primary'), btn(b[1], () => pick('finish'), 'secondary')));
+}
+function jAssent(st) {
+  const bt = st.buttons || S.texts.assent_buttons || {};
+  show(h('h1', null, TJ(st.title)), h('div', { class: 'card' }, jrParas(st.paras), listenBtn(() => (st.paras || []).join(' '))),
+    h('div', { class: 'row' }, btn(bt.agree || 'I\'m happy to start', () => { A.save.extra.assent = true; nextJr(); }, 'primary'), btn(bt.decline || 'Not right now', () => show(h('h1', null, 'That is fine'), h('div', { class: 'card' }, para(bt.decline_note || 'Nothing from you is saved.')), btn('Back', () => showHomeJr(), 'secondary')), 'secondary'),
+      btn(bt.ask || 'I want to ask a grown-up first', async () => { await A.api.call('talkFirst', { n: S.n }); show(h('h1', null, 'That is fine'), h('div', { class: 'card' }, para(bt.ask_text || 'Close this page and ask. Your resume code works whenever you are ready.')), btn('Back to start', () => showHomeJr(), 'secondary')); }, 'secondary')));
+}
+function jAdult(st) {
+  const a = S.texts.adult_confirm || {}, boxes = (a.ticks || []).map(([k, lab]) => ({ k, el: h('label', { class: 'tick' }, h('input', { type: 'checkbox', id: 'ad_' + k }), ' ' + lab) }));
+  show(h('h1', null, a.title || 'For the adult'), h('div', { class: 'card' }, para(a.text || ''), h('fieldset', null, h('legend', { class: 'sr-only' }, 'Conditions for this sitting'), boxes.map(b => b.el)), a.note ? para(a.note, 'hint') : null),
+    h('div', { class: 'row' }, btn('Continue', () => { const o = {}; boxes.forEach(b => (o[b.k] = b.el.querySelector('input').checked)); A.save.extra.adult = o; nextJr(); }, 'primary')));
+}
+
+// ---------------------------------------------------------------------------------------------- practice with feedback
+function jPractice(st) {
+  let k = 0;
+  const step = () => {
+    const item = S.items[st.itemIds[k]], fb = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
+    const it = makeItemJr(item, { onChange: () => { chk.disabled = it.get() === null; }, chips: false, working: false, paperTick: false });
+    const chk = btn('Check my answer', async () => {
+      const v = it.get(); if (v === null) return; chk.disabled = true;
+      const r = await A.api.call('checkPractice', { itemId: item.id, v });
+      fb.replaceChildren(h('strong', null, r.correct ? 'Yes, that is right. ' : 'Not quite. '), TJ(r.line || '')); fb.className = 'feedback ' + (r.correct ? 'ok' : 'no'); nxt.hidden = false; nxt.focus();
+    }, 'primary', { disabled: true });
+    const nxt = btn(k + 1 < st.itemIds.length ? 'Next practice' : 'Finish practice', () => { k++; if (k < st.itemIds.length) step(); else nextJr(); }, 'primary', { hidden: true });
+    show(h('h1', null, TJ(st.title) + ' (practice ' + (k + 1) + ' of ' + st.itemIds.length + ')'), para(TJ(st.instruction), 'hint'), h('div', { class: 'practice-banner' }, 'Practice. Not scored.'), h('div', { class: 'qa' }, h('div', { class: 'qcol' }, it.el)), fb, h('div', { class: 'row' }, chk, nxt));
+  };
+  step();
+}
+
+// ---------------------------------------------------------------------------------------------- self-report blocks (tired, check-in, interests, habits, feelings, reflection)
+function jBlock(st) {
+  const ids = st.itemIds, per = st.perScreen || 6, screens = []; for (let i = 0; i < ids.length; i += per) screens.push(ids.slice(i, i + per));
+  let k = 0;
+  const finishStep = async () => { await A.save.flush(S.n, true); nextJr(); };
+  const draw = () => {
+    const t0 = performance.now(), group = screens[k];
+    const els = group.map(id => { const item = S.items[id], prev = S.answers[id], e = makeItemJr(item, { skip: st.kind === 'block' && item.type !== 'text_open_short' || (item.skippable && item.type !== 'text_open_short'), hideStem: false }); if (prev) { if (prev.skipped) e.el.classList.add('skipped'); else e.set(prev.v); } return e; });
+    const msg = h('p', { class: 'notice', role: 'alert' }, '');
+    const cont = btn(k + 1 < screens.length ? 'Continue' : 'Finish this part', () => {
+      const unanswered = els.filter((e, j) => e.get() === null && !e.isSkipped() && S.items[group[j]].type !== 'text_open_short');
+      if (unanswered.length && !cont.dataset.warned && st.kind === 'block') { cont.dataset.warned = '1'; msg.textContent = unanswered.length + (unanswered.length > 1 ? ' are' : ' is') + ' blank. That is fine. Press the button again to carry on, or answer first.'; unanswered[0].focus(); return; }
+      const rt = Math.round(performance.now() - t0);
+      els.forEach((e, j) => { const id = group[j], v = e.get(); A.save.put(id, v === null ? { v: null, skipped: true, rt, scr: group.length } : { v, rt, scr: group.length }); });
+      k++; if (k < screens.length) draw(); else finishStep();
+    }, 'primary');
+    const title = TJ(st.title || (st.kind === 'tired' ? 'One quick question' : st.kind === 'checkin' ? 'How did that feel?' : 'About you'));
+    show(h('h1', { class: 'sub' }, title), st.instruction ? para(TJ(st.instruction), 'inst') : null, st.scaleNote ? para('Choices: ' + st.scaleNote + '.', 'hint') : null, listenBtn(() => (st.instruction || '') + ' ' + group.map(id => S.items[id].text || S.items[id].prompt).join('. ')),
+      screens.length > 1 ? h('p', { class: 'progress' }, 'Screen ' + (k + 1) + ' of ' + screens.length) : null, h('div', { class: 'items' }, els.map(e => e.el)), msg, h('div', { class: 'row' }, cont));
+  };
+  draw();
+}
+
+// ---------------------------------------------------------------------------------------------- the question runner (all sections)
+/** opts.reviewOnly: show the "check your answers" grid first. Soft sections never close on their own when noAutoClose is set: after the guide time and the extra time the child simply sees "Take your time". */
+async function rSectionJr(st, opts) {
+  opts = opts || {}; const sid = st.kind === 'review' || st.kind === 'intro' ? st.section : st.id;
+  const r = await A.api.call('startSection', { n: S.n, sectionId: sid });
+  if (!r.ok) { show(h('h1', null, 'Sorry'), para(r.error === 'network' ? 'We could not reach the server. Please check the internet and press the button.' : 'Something went wrong.'), btn('Try again', () => rSectionJr(st, opts), 'primary')); return; }
+  if (r.closed || !r.items.length) { show(h('h1', null, 'This part is finished'), para('Your answers so far are saved.'), btn('Continue', nextJr, 'primary')); return; }
+  const def = r.section || S.sections[sid] || {}, mode = r.mode, soft = mode === 'soft', noClose = !!r.noAutoClose || !!def.noAutoClose, mult = S.mult || 1;
+  const all = r.items, total = all.length, byId = {}; all.forEach(i => (byId[i.id] = i));
+  const answers = Object.assign({}, r.answers); Object.keys(S.answers).forEach(id => { if (byId[id] && !answers[id]) answers[id] = S.answers[id]; });
+  Object.assign(S.hintsUsed, r.hints || {});
+  const voided = new Set(r.voided || []);
+  const isAns = id => { const a = answers[id]; return !!a && !a.skipped && a.v !== null && a.v !== undefined && a.v !== ''; };
+  const isSkip = id => !!answers[id] && !!answers[id].skipped;
+  const useReview = !!def.review, useConf = !!def.conf, showHint = !!def.hints, race = mode === 'timed';
+  let vis = r.visibleMs || 0, limit = (def.limitSec || 0) * 1000 * mult, softShown = vis >= limit, paused = false, over = false, cur = null, raf = 0, itemTick = null, endAt = Date.now() + r.remainingMs, hideClock = false;
+  A.save.sectionId = sid; A.save.vis = vis;
+  const timer = h('div', { class: 'timer', role: 'timer', 'aria-live': 'off' }), counter = h('div', { class: 'counter' }), area = h('div', { class: 'area' });
+  const clockBtn = race ? btn('Hide clock', () => { hideClock = !hideClock; clockBtn.textContent = hideClock ? 'Show clock' : 'Hide clock'; tickTimer(); }, 'secondary small') : null;
+  const pauseBtn = race ? btn('Pause', () => doPause(), 'secondary small') : null;
+  const bar = h('div', { class: 'jrprog', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': total, 'aria-valuenow': 0, 'aria-label': 'How far through this part' }, h('div', { class: 'jrprog-fill' }));
+  show(h('div', { class: 'secbar' }, h('div', null, counter), timer, h('div', { class: 'row tight' }, clockBtn, pauseBtn)), bar, area);
+  const doneCount = () => all.filter(i => isAns(i.id) || isSkip(i.id)).length;
+  const setBar = () => { const n = doneCount(); bar.setAttribute('aria-valuenow', n); bar.firstChild.style.width = Math.round(100 * n / total) + '%'; };
+  function tickTimer() {
+    if (race) { const left = endAt - Date.now(); timer.textContent = hideClock ? 'Clock hidden' : mmss(left); if (left <= 0 && !paused && !over) timeUp(); return; }
+    const left = limit - vis;
+    timer.textContent = left > 0 ? 'About ' + Math.ceil(left / 60000) + ' min is the guide' : (noClose ? 'Take your time' : (vis < limit + (r.extraMs || 0) ? 'Extra time' : 'Time is up'));
+  }
+  const ticker = setInterval(() => {
+    if (paused || over) return;
+    if (soft) {
+      if (document.visibilityState === 'visible') { vis += 250; A.save.vis = vis; }
+      tickTimer(); if (vis >= limit && !softShown) { softShown = true; softPrompt(); }
+      if (!noClose && vis >= limit + (r.extraMs || 0)) timeUp();      // only sections that do not carry noAutoClose can ever be closed by the clock
+    } else tickTimer();
+  }, 250);
+  function cleanup() { clearInterval(ticker); clearInterval(itemTick); cancelAnimationFrame(raf); }
+  async function finish(close) { over = true; cleanup(); if (close) A.save.closedSection = sid; await A.save.flush(S.n, true); A.save.sectionId = null; }
+  async function timeUp() {
+    if (over) return; if (cur && cur.get() !== null) record(cur.item, cur.get(), false);
+    await finish(true); show(h('h1', null, 'Time is up for this part'), para('Well done. Your answers are saved.'), btn('Continue', nextJr, 'primary'));
+  }
+  function softPrompt() {
+    if (over || paused) return;
+    const bx = h('div', { class: 'card softnote', role: 'status' }, para(TJ(def.softText || S.texts.soft_text || 'That is the guide time. There is no rush.')),
+      h('div', { class: 'row' }, btn('Keep going', () => bx.remove(), 'primary'), btn('Stop here', async () => { await finish(false); nextJr(); }, 'secondary')));
+    area.prepend(bx);
+  }
+  function record(item, v, skipped) {
+    const ms = cur && cur.item === item ? Math.round(performance.now() - cur.t0) : 0; S.itemMs[item.id] = (S.itemMs[item.id] || 0) + ms;
+    const ex = cur && cur.item === item && cur.extras ? cur.extras() : {};
+    const rec = skipped ? { v: null, skipped: true, rt: S.itemMs[item.id], scr: 1 } : Object.assign({ v, rt: S.itemMs[item.id], scr: 1 }, ex);
+    if (!skipped && cur && cur.item === item && cur.fa) rec.fa = cur.fa; if (!skipped && cur && cur.conf && cur.conf.get()) rec.conf = cur.conf.get();
+    A.save.put(item.id, rec); answers[item.id] = rec; setBar();
+  }
+  async function doPause() {
+    if (paused || over || !race) return; const item = cur && cur.item, pr = await A.api.call('pause', { n: S.n, sectionId: sid, voidItem: item && item.id });
+    if (!pr.ok) { announce(pr.message || 'Pause is not available.'); return; }
+    paused = true; if (item) { voided.add(item.id); queue = queue.filter(i => i.id !== item.id); } cancelAnimationFrame(raf);
+    let pleft = 180000; const t0 = Date.now(), out = h('p', { class: 'big' }, mmss(pleft)), iv = setInterval(() => { pleft = 180000 - (Date.now() - t0); out.textContent = mmss(pleft); if (pleft <= 0) resume(); }, 500);
+    const resume = async () => { clearInterval(iv); const rr = await A.api.call('resume', { n: S.n, sectionId: sid }); if (rr.ok) endAt = Date.now() + rr.remainingMs; paused = false; draw(); };
+    area.replaceChildren(h('h1', { tabindex: '-1' }, 'Paused'), h('div', { class: 'card' }, para('The clock is stopped. You have up to 3 minutes. The problem you were on is skipped.'), out), btn('Resume', resume, 'primary')); area.querySelector('h1').focus();
+  }
+  // ------- the order of questions
+  let queue = all.filter(i => !isAns(i.id) && !isSkip(i.id) && !voided.has(i.id)), skippedOnce = new Set(), revisiting = null;
+  function draw() {
+    if (over) return; revisiting = null;
+    if (!queue.length) return endQuestions();
+    drawItem(queue[0], false);
+  }
+  async function endQuestions() { await finish(false); nextJr(); }
+  // one question screen. fromGrid: opened from the check list, so "Save" returns to the list
+  function drawItem(item, fromGrid) {
+    cancelAnimationFrame(raf); clearInterval(itemTick);
+    const idx = all.findIndex(i => i.id === item.id) + 1; counter.textContent = 'Problem ' + idx + ' of ' + total;
+    const showMethod = !!def.chips || item.type === 'final_answer_method';
+    const conf = (useConf || item.conf) && !race ? confidenceRow(() => { if (it.get() !== null) save(); }) : null;
+    let first = null, changed = false;
+    const it = makeItemJr(item, { chips: !!def.chips, working: !!def.working, paperTick: !!def.used_paper_tick, workingMax: def.working_max_chars, onChange: v => { ok.disabled = it.get() === null; if (!first && it.get() !== null) first = Math.round(performance.now() - cur.t0); cur.fa = first; changed = true; } });
+    const prev = answers[item.id]; if (prev && !prev.skipped) { it.set(prev.v); it.setExtra && it.setExtra(prev); if (conf && prev.conf) conf.set(prev.conf); }
+    cur = { item, get: it.get, t0: performance.now(), extras: () => it.extras(), conf };
+    const save = () => { const v = it.get(); if (v !== null) { record(item, v, false); cur.t0 = performance.now(); } };
+    const ok = btn(fromGrid ? 'Save and go back to the list' : (queue.length === 1 && !useReview ? 'Finish' : 'Next'), () => {
+      const v = it.get(); if (v === null) return; clearInterval(itemTick); record(item, v, false);
+      if (fromGrid) { visited.add(item.id); return saveReview(true).then(showGrid); }
+      if (queue[0] === item) queue.shift(); draw();
+    }, 'primary', { disabled: it.get() === null });
+    const buttons = [ok];
+    if (!race && !fromGrid) buttons.push(btn(skippedOnce.has(item.id) && !useReview ? 'Leave blank' : 'Skip for now', () => {
+      clearInterval(itemTick);
+      if (useReview || skippedOnce.has(item.id)) { record(item, null, true); queue.shift(); draw(); }          // with a check list the skipped ones are waiting there; otherwise the second skip leaves it blank
+      else { skippedOnce.add(item.id); queue.shift(); queue.push(item); draw(); }
+    }, 'secondary'));
+    if (fromGrid) buttons.push(btn('Back to the list', () => { clearInterval(itemTick); showGrid(); }, 'secondary'));
+    const flagBox = useReview ? h('label', { class: 'tick flag' }, h('input', { type: 'checkbox', checked: !!S.flagged[item.id], onchange: e => { S.flagged[item.id] = e.target.checked; } }), ' Look at this one again later') : null;
+    // hints: the button appears after a while; the text comes from the server, one level at a time
+    const hintBox = h('div', { class: 'hintbox' }), prompt = h('p', { class: 'notice', role: 'status', hidden: true }, TJ(def.prompt_text || 'Stuck? Keep going, take a hint, or skip.'));
+    const canHint = showHint && item.hintAfterS && item.hintLevels;
+    if (canHint) hintArea(item, hintBox, prompt);
+    const lis = !isMathsItem(item) ? listenBtn(() => stemSpeech(item)) : null;
+    const paper = null;
+    area.replaceChildren(...[lis, h('div', { class: 'qa' }, h('div', { class: 'qcol' }, it.el)), conf ? conf.el : null, prompt, hintBox, flagBox, h('div', { class: 'row' }, buttons), paper].filter(x => x != null && x !== false));   // DOM replaceChildren turns null into the text "null"
+    it.focus(); announce('Problem ' + idx + ' of ' + total); setBar();
+    if (race) raceTick(item);
+  }
+  function raceTick(item) { const tick = () => { if (over || paused || !cur || cur.item !== item) return; tickTimer(); raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); }
+  // ------- hints
+  function hintArea(item, box, prompt) {
+    const levels = Number(item.hintLevels) || 2, need = item.hintAfterS * 1000 * mult, promptAt = (item.promptAfterS || 0) * 1000 * mult; let shown = 0;
+    const texts = S.hintTexts[item.id] = S.hintTexts[item.id] || [];
+    const onMs = () => (S.itemMs[item.id] || 0) + (cur && cur.item === item ? performance.now() - cur.t0 : 0);
+    const msg = h('p', { class: 'hint', role: 'status' }, ''), askBtn = btn('I would like a hint', () => ask(shown + 1), 'secondary', { hidden: true });
+    const list = h('div', { class: 'hintlist' });
+    async function ask(level) {
+      askBtn.disabled = true; const rr = await A.api.call('hint', { n: S.n, itemId: item.id, level, onScreenMs: Math.round(onMs()) }); askBtn.disabled = false;
+      if (!rr.ok) { msg.textContent = rr.message || 'No hint just now.'; return; }
+      texts[rr.level - 1] = rr.text; S.hintsUsed[item.id] = Math.max(S.hintsUsed[item.id] || 0, rr.used); msg.textContent = ''; render(rr.max || levels);
+    }
+    function render(max) {
+      shown = texts.filter(Boolean).length; list.replaceChildren(...texts.filter(Boolean).map((t, i) => h('div', { class: 'card hintcard' }, h('strong', null, 'Hint ' + (i + 1) + '. '), TJ(t))));
+      askBtn.textContent = shown ? 'Another hint' : 'I would like a hint'; askBtn.hidden = shown >= (max || levels) || onMs() < need && !shown;
+    }
+    box.append(list, askBtn, msg);
+    const used = S.hintsUsed[item.id] || 0; if (used > texts.filter(Boolean).length) { for (let l = 1; l <= used; l++) if (!texts[l - 1]) A.api.call('hint', { n: S.n, itemId: item.id, level: l, onScreenMs: 0 }).then(rr => { if (rr.ok) { texts[rr.level - 1] = rr.text; render(rr.max); } }); }
+    render(levels);
+    itemTick = setInterval(() => { const t = onMs(); if (askBtn.hidden && t >= need && shown < levels) askBtn.hidden = false; if (promptAt && t >= promptAt && prompt.hidden) prompt.hidden = false; }, 500);
+  }
+  // ------- the "check your answers" list
+  const visited = new Set(); let gridOpened = 0;
+  async function saveReview(opened) { A.save.extra.review = { sid, opened: !!opened, visited: Array.from(visited), ms: Math.round(performance.now() - gridOpened) }; await A.save.flush(S.n, true); }
+  function showGrid() {
+    cancelAnimationFrame(raf); clearInterval(itemTick); cur = null; counter.textContent = 'Check your answers'; if (!gridOpened) gridOpened = performance.now(); setBar();
+    const tiles = all.map((i, k) => { const st2 = isAns(i.id) ? 'answered' : isSkip(i.id) ? 'skipped' : 'blank', fl = !!S.flagged[i.id];
+      return h('button', { type: 'button', class: 'tile ' + st2 + (fl ? ' flagged' : ''), 'aria-label': 'Problem ' + (k + 1) + ': ' + (st2 === 'answered' ? 'answered' : st2 === 'skipped' ? 'skipped' : 'not answered') + (fl ? ', marked to look at again' : ''), onclick: () => { visited.add(i.id); drawItem(i, true); } },
+        h('span', { class: 'tn' }, k + 1), h('span', { class: 'ts' }, st2 === 'answered' ? 'Answered' : st2 === 'skipped' ? 'Skipped' : 'Not yet'), fl ? h('span', { class: 'tf' }, 'Flag') : null); });
+    const open = all.filter(i => !isAns(i.id)).length, msg = h('p', { class: 'notice', role: 'status' }, '');
+    const done = btn('I\'m done', async () => { if (open && !done.dataset.warned) { done.dataset.warned = '1'; msg.textContent = open + (open === 1 ? ' problem has' : ' problems have') + ' no answer yet. That is fine. Press the button again to finish, or go back to one first.'; return; } await saveReview(true); await finish(false); S.reviewed = S.reviewed || {}; S.reviewed[sid] = true; nextJr(); }, 'primary');
+    area.replaceChildren(h('h1', { tabindex: '-1' }, 'Check your answers'), h('div', { class: 'card' }, para(TJ(S.steps[S.i].text || 'Here are your problems. Press one to go back to it. Press "I\'m done" when you are ready.'))), h('div', { class: 'grid-tiles' }, tiles), msg, h('div', { class: 'row' }, done));
+    saveReview(true);
+  }
+  if (opts.reviewOnly) { gridOpened = performance.now(); showGrid(); } else draw();
+}
+
+// ---------------------------------------------------------------------------------------------- submit and the end
+function jSubmit(st) {
+  const msg = h('p', { class: 'notice', role: 'status' }, '');
+  const go = async () => {
+    sub.disabled = true; msg.textContent = 'Sending...'; await A.save.flush(S.n, true);
+    const r = await A.api.call('submit', { n: S.n, answers: Object.assign({}, A.save.pending) });
+    if (!r.ok && r.error === 'network') { fallbackPanel(st, msg, sub); return; }
+    if (!r.ok) { msg.textContent = r.message || 'That did not work. Please tell your parent.'; sub.disabled = false; return; }
+    jDone(st, r);
+  };
+  const sub = btn('Submit', go, 'primary');
+  show(h('h1', null, TJ(st.title)), h('div', { class: 'card' }, para(TJ(st.text))), msg, h('div', { class: 'row' }, sub));
+}
+async function jDone(st, r) {
+  LS.del('pending'); A.save.reset(); S.hintTexts = {};
+  const sr = await A.api.call('state'); if (sr.ok) S.state = sr.state; const stt = S.state || {}, finalCore = stt.allDone || st.final;
+  const raceCard = (st.sitting === 6 || stt.allDone) && stt.sittings && stt.sittings.some(x => x.optional && x.access.allowed && x.status !== 'locked') ? h('div', { class: 'card' }, h('h2', null, 'One more part, if you want it'), para(TJ(S.texts.race_offer || '')), btn('Go to Race mode', () => startSittingJr(stt.sittings.find(x => x.optional).n), 'primary')) : null;
+  show(h('h1', null, finalCore ? 'All done. Well done!' : 'Sitting ' + st.sitting + ' is finished'),
+    h('div', { class: 'card' }, finalCore ? para('You finished all the sittings, ' + (S.name || '') + '. Your parent has the reports and will choose when to share yours with you.') : para('Thank you. Your answers are saved. Your parent has been told. The next sitting is ready whenever you like. There is no waiting time.')), raceCard, h('div', { class: 'row' }, btn('Back to start', () => showHomeJr(), 'primary')));
+}
+
+/* jr_report.js - the CHILD report page and the online solutions book (try again, hint, solution), and the demo-only sample parent report.
+   The server only sends any of this after the owner has ticked release_child_report. Text is shown as text, never as markup. */
+'use strict';
+function dotsRow(x, n) { const w = h('span', { class: 'dots', 'aria-hidden': 'true' }); for (let i = 0; i < n; i++) w.append(h('span', { class: 'dot' + (i < x ? ' on' : '') })); return w; }
+async function showChildReport(sample) {
+  if (sample && !S.pass) S.pass = 'demo';
+  const r = await A.api.call('getReport');
+  if (!r.ok) return home(r.error === 'not_released' ? 'Your report is not ready yet. Your parent will share it when they are ready.' : 'We could not get the report. Try again.');
+  setSittingMode(false); const rep = r.report, box = h('div', { class: 'report childrep' });
+  show(box); renderChildReport(box, rep);
+  box.prepend(h('div', { class: 'row noprint' }, sample && !S.rid ? btn('Back', () => showAccess(), 'secondary') : btn('Back', () => home(), 'secondary'), btn('Print or save as PDF', () => window.print(), 'secondary'), btn('Open my solutions book', () => showBook(rep), 'primary')));
+  window.scrollTo(0, 0);
+}
+function renderChildReport(box, rep) {
+  box.append(h('h1', null, 'Your report, ' + (rep.nickname || '')));
+  (rep.sections || []).forEach(sec => {
+    const card = h('section', { class: 'card rsec', id: 'rs_' + sec.id, 'aria-labelledby': 'rh_' + sec.id }, h('h2', { id: 'rh_' + sec.id }, sec.title));
+    (sec.paras || []).forEach(p => card.append(para(p)));
+    if (sec.cards) card.append(h('div', { class: 'pcards' }, sec.cards.map(c => h('div', { class: 'pcard' }, h('h3', null, c.name), h('p', null, c.line, ' ', dotsRow(c.x, c.n)), c.note ? h('p', { class: 'hint' }, c.note) : null))));
+    if (sec.tiles) card.append(h('div', { class: 'tiles2' }, sec.tiles.map(t => h('div', { class: 'tile2' }, h('h3', null, t.title), h('p', null, t.text)))));
+    if (sec.bullets && sec.bullets.length) card.append(h('ul', null, sec.bullets.map(b => h('li', null, b))));
+    if (sec.problems) card.append(h('div', { class: 'trynext' }, sec.problems.map(p => bookCard(Object.assign({ band: '', n: '', next: true }, p), true))));
+    box.append(card);
+  });
+  if (rep.credit) box.append(para(rep.credit, 'hint'));
+}
+
+// ---------------------------------------------------------------------------------------------- the solutions book
+async function showBook(rep) {
+  const r = await A.api.call('getBook'); if (!r.ok) return home('The solutions book is not open yet.');
+  const list = h('div', { class: 'book' }), sel = h('select', { id: 'bookfilter', 'aria-label': 'Which problems to show' }, [['all', 'All problems'], ['todo', 'Not yet right'], ['done', 'Got it']].map(([v, t]) => h('option', { value: v }, t)));
+  const draw = () => { const f = sel.value; list.replaceChildren(...r.problems.filter(p => f === 'all' || (f === 'todo' ? !p.correct : p.correct)).map(p => bookCard(p, false))); };
+  sel.addEventListener('change', draw);
+  show(h('h1', null, 'My solutions book'), h('div', { class: 'row noprint' }, btn('Back to my report', () => showChildReport(), 'secondary'), h('label', { for: 'bookfilter', class: 'lbl inline' }, 'Show: '), sel),
+    para('For each problem you can try again, ask for a hint, or see the solution. **Why, not just what:** try to say why each step works.', 'hint'), list,
+    r.next && r.next.length ? h('div', null, h('h2', null, 'Try next'), h('div', { class: 'trynext' }, r.next.map(p => bookCard(Object.assign({ band: '', n: '', next: true }, p), true)))) : null);
+  draw();
+}
+/** One problem. Nothing is stored on the server when a child tries again. */
+function bookCard(p, isNext) {
+  const out = h('div', { class: 'revealbox', 'aria-live': 'polite' }), tryBox = h('div', { class: 'trybox' });
+  const stem = Array.isArray(p.stem) ? stemNodes(p.stem) : [para(p.stem || '')];
+  const opts = p.options && p.type !== 'matrix_svg' ? h('ol', { class: 'bookopts', type: 'A' }, p.options.map(o => h('li', null, o.text))) : null;
+  const status = isNext ? null : (p.skipped ? 'Skipped' : p.correct ? 'Got it' : 'Not yet'), mine = isNext ? null : (p.skipped ? 'You skipped this one.' : 'Your answer: ' + p.answer + '.');
+  let hint1 = false;
+  const hb1 = p.hasHints ? btn('Hint 1', async () => { const r = await A.api.call('reveal', { itemId: p.id, what: 'hint1' }); if (r.ok) { out.append(h('div', { class: 'card hintcard' }, h('strong', null, 'Hint 1. '), r.reveal.text)); hint1 = true; hb1.disabled = true; hb2.hidden = false; } else out.append(para(r.message || 'No hint here.', 'hint')); }, 'secondary small') : null;
+  const hb2 = p.hasHints ? btn('Hint 2', async () => { const r = await A.api.call('reveal', { itemId: p.id, what: 'hint2' }); if (r.ok) { out.append(h('div', { class: 'card hintcard' }, h('strong', null, 'Hint 2. '), r.reveal.text)); hb2.disabled = true; } else out.append(para(r.message || 'No hint here.', 'hint')); }, 'secondary small', { hidden: true }) : null;
+  const sol = btn('Show the solution', async () => {
+    const r = await A.api.call('reveal', { itemId: p.id, what: 'solution' }); if (!r.ok) { out.append(para(r.message || 'No solution here.', 'hint')); return; }
+    const x = r.reveal; out.append(h('div', { class: 'card solcard' }, h('strong', null, 'Solution'), h('ol', null, (x.steps || []).map(t => h('li', null, t))), x.trap ? para('**Watch out:** ' + x.trap) : null, x.altMethod ? para('**Another way:** ' + x.altMethod) : null)); sol.disabled = true;
+  }, 'secondary small');
+  const tryBtn = btn('Try again', () => {
+    const base = Object.assign({}, p, { stem: p.stem, options: p.options, text: undefined }), it = makeItemJr(Object.assign({}, base, { type: p.type === 'mc5_rich' || p.options ? (p.type === 'matrix_svg' ? 'matrix_svg' : 'mc5_rich') : 'num_entry' }), { chips: false, working: false, paperTick: false, onChange: () => { go.disabled = it.get() === null; } });
+    const fb = h('p', { role: 'status', class: 'feedback' }, ''), go = btn('Check', async () => { const v = it.get(); if (v === null) return; go.disabled = true; const r = await A.api.call('tryAgain', { itemId: p.id, v }); fb.textContent = r.ok ? (r.correct ? 'Yes! That is it. Well done for coming back to it.' : 'Not yet. You could ask for a hint, or try another way.') : (r.message || 'That did not work.'); fb.className = 'feedback ' + (r.ok && r.correct ? 'ok' : 'no'); go.disabled = false; }, 'primary small', { disabled: true });
+    tryBox.replaceChildren(it.el, h('div', { class: 'row' }, go), fb); it.focus();
+  }, 'primary small');
+  return h('article', { class: 'card bookp', dataset: { id: p.id } }, h('h3', null, isNext ? (p.strand || 'Problem') : 'Problem ' + p.n + (p.band ? ' (' + (p.band === 'R' ? 'Race' : 'level ' + p.band) + ')' : '')), status ? h('p', { class: 'bookstatus' }, h('strong', null, status), ' ', mine) : null,
+    h('div', { class: 'stem' }, stem), opts, h('div', { class: 'row tight' }, tryBtn, hb1, hb2, sol), tryBox, out);
+}
+
+// ---------------------------------------------------------------------------------------------- demo only: sample parent report
+function showSampleParent() {
+  const f = h('iframe', { class: 'parentframe', title: 'Sample parent report', sandbox: '', srcdoc: DEMO_PARENT_HTML });
+  show(h('h1', { class: 'sr-only' }, 'Sample parent report'), h('p', { class: 'demo-note' }, 'SAMPLE: made-up answers, so you can see the parent report without taking the test.'), h('div', { class: 'row' }, btn('Sample child report', () => showChildReport(true), 'secondary'), btn('Back', () => showAccess(), 'secondary')), f);
 }
 
 boot();
