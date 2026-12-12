@@ -163,6 +163,9 @@ textarea.working{width:100%;font:inherit;padding:.6rem;border:2px solid var(--gr
 @media (max-width:700px){.opts.matrix6{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.junior .notice:empty{display:none}
 
+#busynote{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2937;color:#fff;padding:10px 16px;border-radius:999px;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s;z-index:1000}
+#busynote.show{opacity:1}
+
 </style>
 </head>
 <body>
@@ -222,6 +225,11 @@ A.api = {
     if (A.demo) return (A.test === 'junior' ? DemoServerJr : DemoServer).call(JSON.parse(body));
     if (!A.cfg.serverUrl) return { ok: false, error: 'not_configured' };
     const tries = opts.tries || 3;
+    // a visible 'working' note when the server is slow, so a click never looks ignored (saves already show 'Saving...')
+    let busyT = null; if (action !== 'save' && !opts.keepalive && !opts.quiet) busyT = setTimeout(() => A.busyNote(true), 600);
+    try { return await this._call(action, body, opts, tries); } finally { if (busyT) clearTimeout(busyT); A.busyNote(false); }
+  },
+  async _call(action, body, opts, tries) {
     for (let i = 0; i < tries; i++) {
       try {
         const r = await fetch(A.cfg.serverUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, keepalive: !!opts.keepalive });
@@ -231,6 +239,11 @@ A.api = {
     }
     return { ok: false, error: 'network' };
   }
+};
+A.busyNote = function (on) {
+  let e = document.getElementById('busynote');
+  if (!e && on) { e = document.createElement('div'); e.id = 'busynote'; e.setAttribute('role', 'status'); e.textContent = 'Working on it... this can take a few seconds.'; document.body.appendChild(e); }
+  if (e) e.classList.toggle('show', !!on);
 };
 A.online = true;
 A.setOnline = function (on) {
@@ -1519,7 +1532,7 @@ async function boot() {
   document.getElementById('stopbtn').addEventListener('click', async () => { await A.save.flush(S.n, true); home(A.test === 'junior' ? 'Saved. You can close this page and carry on later with your resume code.' : 'Saved. You can close this page and carry on later with your resume code. Timed puzzles keep their clock running on the server.'); });
   document.getElementById('demobanner').hidden = !A.demo;
   document.getElementById('offline').hidden = true;
-  if (!A.demo && A.cfg.serverUrl) { const p = await A.api.call('ping', null, { tries: 2 }); if (p.ok) { A.brandSenior = p.brand; A.brandJr = p.brandJunior || null; A.consentJr = p.consentJr || null; A.curricula = p.curricula; A.requireInvite = p.requireInvite; applyBrand(A.test === 'junior' && p.brandJunior ? p.brandJunior : p.brand); } if (!p.ok && p.error === 'network') return show(h('h1', null, 'We cannot reach the test server'), para('Please check your internet connection and try again in a moment. Nothing has started.'), btn('Try again', () => location.reload(), 'primary')); if (p.ok && !p.configured) return show(h('h1', null, 'This test is not set up yet'), para('The server is there but setup has not been run. Please contact the practice.')); }
+  if (!A.demo && A.cfg.serverUrl) { let cached = null; try { cached = JSON.parse(localStorage.getItem('ca_ping') || 'null'); } catch (e) { } const live = A.api.call('ping', null, { tries: 2, quiet: true }).then(r => { if (r && r.ok && r.configured) { try { localStorage.setItem('ca_ping', JSON.stringify(r)); } catch (e) { } } return r; }); const p = (cached && cached.ok && cached.configured) ? (live.then(r => { if (r && r.ok) { A.brandSenior = r.brand; A.brandJr = r.brandJunior || null; A.consentJr = r.consentJr || null; A.curricula = r.curricula; A.requireInvite = r.requireInvite; } }), cached) : await live; if (p.ok) { A.brandSenior = p.brand; A.brandJr = p.brandJunior || null; A.consentJr = p.consentJr || null; A.curricula = p.curricula; A.requireInvite = p.requireInvite; applyBrand(A.test === 'junior' && p.brandJunior ? p.brandJunior : p.brand); } if (!p.ok && p.error === 'network') return show(h('h1', null, 'We cannot reach the test server'), para('Please check your internet connection and try again in a moment. Nothing has started.'), btn('Try again', () => location.reload(), 'primary')); if (p.ok && !p.configured) return show(h('h1', null, 'This test is not set up yet'), para('The server is there but setup has not been run. Please contact the practice.')); }
   if (A.demo) { const pj = A.test === 'junior' ? await A.api.call('ping') : null; A.brandSenior = DEMO_BRAND; if (pj) { A.brandJr = pj.brandJunior; A.consentJr = pj.consentJr; } applyBrand(pj ? pj.brandJunior : DEMO_BRAND); A.curricula = DEMO_CURRICULA; A.requireInvite = true; if (A.sample) { setTheme(); return A.test === 'junior' ? showChildReport(true) : showSample('student'); } }
   setTheme();
   let p = null; try { p = sessionStorage.getItem('ca_pass' + (A.demo ? '_d' : '')); } catch (e) { }
@@ -1758,6 +1771,7 @@ async function rSectionJr(st, opts) {
     const left = limit - vis;
     timer.textContent = left > 0 ? 'About ' + Math.ceil(left / 60000) + ' min is the guide' : (noClose ? 'Take your time' : (vis < limit + (r.extraMs || 0) ? 'Extra time' : 'Time is up'));
   }
+  setTimeout(tickTimer, 0);   // show the clock straight away, not after the first tick
   const ticker = setInterval(() => {
     if (paused || over) return;
     if (soft) {
