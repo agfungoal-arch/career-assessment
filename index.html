@@ -167,6 +167,10 @@ body.junior .notice:empty{display:none}
 #busynote.show{opacity:1}
 .linkbtn{background:none;border:0;padding:0;margin-top:12px;color:#1d4ed8;text-decoration:underline;cursor:pointer;font:inherit;font-size:.95em}
 .lostbox{margin-top:12px;display:grid;gap:8px}
+.practice-area{margin-top:1.5rem;padding-top:.5rem;border-top:2px dashed var(--line,#b9c7d3)}
+.practice-area h2{margin-bottom:.25rem}.sit.practice h3{margin:0 0 .25rem;font-size:1.05rem}
+.practice-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.75rem}
+.practice-done{border-left:6px solid #2e7d32}
 
 </style>
 </head>
@@ -1648,10 +1652,18 @@ async function showHomeJr(note) {
     else line = 'Not open right now. Ask your parent.';
     return h('li', { class: 'card sit' + (x.status === 'locked' ? ' done' : '') }, h('h2', null, (x.optional ? 'Extra: ' : 'Sitting ' + x.n + ': ') + x.title), para(line), action);
   });
+  const pr = st.practice || [], prCards = pr.map(x => {
+    let line, action = null; const sc = x.score;
+    if (x.status === 'locked') line = 'Finished.' + (sc ? ' Maths ' + sc.maths.x + ' out of ' + sc.maths.n + (sc.science.n ? ', science ' + sc.science.x + ' out of ' + sc.science.n : '') + '.' : '') + (x.emailed ? ' Your worked solutions were emailed to you.' : '');
+    else { line = x.started || x.lastStep ? 'In progress. Carry on when you are ready.' : 'Ready when you are.'; action = btn((x.started || x.lastStep ? 'Carry on with ' : 'Start ') + x.title, () => startSittingJr(x.n), 'primary'); }
+    return h('li', { class: 'card sit practice' + (x.status === 'locked' ? ' done' : ''), dataset: { practice: x.n } }, h('h3', null, x.title), para(line), action);
+  });
+  const prArea = pr.length ? h('section', { class: 'practice-area', 'aria-labelledby': 'practice-h' }, h('h2', { id: 'practice-h' }, 'Practice'),
+    para('Extra practice, just for you. Open any time, in any order, with hints when you want them and no time limit. Each one teaches a problem-solving strategy, then has maths problems and science questions. It does not change your results. When you finish one, the worked solutions are emailed to you.', 'hint'), h('ol', { class: 'sits practice-list' }, prCards)) : null;
   const rel = st.released ? h('div', { class: 'card' }, h('h2', null, 'Your report is ready'), para('Your parent has shared it with you.'), btn('Read my report', showChildReport, 'primary')) : null;
   const wait = st.allDone && !st.released ? h('div', { class: 'card' }, h('h2', null, 'All done'), para('You finished all the sittings. Your parent has your reports and will choose when to share yours with you.')) : null;
   show(h('h1', null, 'Hello' + (S.name ? ' ' + S.name : '') + '!'), note ? h('p', { class: 'notice', role: 'status' }, note) : null, rel, wait,
-    h('ol', { class: 'sits' }, cards), para('Sittings can be on different days or on the same day. There is no waiting time. Take breaks when you want them.', 'hint'),
+    h('ol', { class: 'sits' }, cards), para('Sittings can be on different days or on the same day. There is no waiting time. Take breaks when you want them.', 'hint'), prArea,
     btn('Sign out', () => { S.pass = null; try { sessionStorage.removeItem('ca_pass' + (A.demo ? '_d' : '')); } catch (e) { } showAccess(); }, 'link'));
 }
 
@@ -1660,6 +1672,7 @@ async function startSittingJr(n) {
   const r = await A.api.call('getSitting', { n, dev: A.deviceId(), localTime: new Date().toString() });
   if (!r.ok) return showHomeJr(r.error === 'network' ? 'We could not reach the server. Try again in a moment.' : 'Something went wrong. Try again.');
   if (r.blocked) return showHomeJr('This sitting is not open right now.');
+  S.practice = !!((S.state && S.state.practice) || []).some(x => x.n === n);
   S.n = n; S.steps = r.steps; S.items = r.items; S.texts = r.texts || {}; S.sections = r.sections || {}; S.mult = r.multiplier || 1; S.name = r.name || S.name; S.readAloud = !!r.readAloud;
   S.routing = r.routing || { bonus: false, declined: false }; S.adultDone = !!r.adultDone; S.assentDone = !!r.assentDone; S.hintsUsed = Object.assign({}, r.hints || {}); S.reviewState = {}; S.flagged = {}; S.itemMs = {}; S.hintTexts = {};
   S.answers = {}; Object.assign(S.answers, r.answers);
@@ -1690,7 +1703,11 @@ function gotoStepJr(i) {
   (R[st.kind] || jInfo)(st);
 }
 const nextJr = () => gotoStepJr(S.i + 1);
-function jInfo(st) { show(h('h1', null, TJ(st.title)), h('div', { class: 'card' }, jrParas(st.paras), listenBtn(() => (st.paras || []).join(' '))), h('div', { class: 'row' }, btn('Continue', nextJr, 'primary'))); }
+/** An info step (also the practice strategy cards). An optional st.figure (SVG text, e.g. the bar model on a strategy card) goes through the same cleanSvg whitelist as the item figures. */
+function jInfo(st) {
+  const fig = st.figure ? cleanSvg(st.figure, 'Diagram for ' + String(st.title || 'this card')) : null;
+  show(h('h1', null, TJ(st.title)), h('div', { class: 'card' + (st.card ? ' strategy-card' : '') }, jrParas(st.paras), fig ? h('div', { class: 'figbox' }, fig) : null, listenBtn(() => (st.paras || []).join(' '))), h('div', { class: 'row' }, btn('Continue', nextJr, 'primary')));
+}
 function jIntro(st) { show(h('h1', null, TJ(st.title)), h('div', { class: 'card' }, para(TJ(st.text)), listenBtn(() => st.text)), btn('Start', nextJr, 'primary')); }
 function jStretch(st) { show(h('h1', null, 'Stretch'), h('div', { class: 'card stretch' }, para(TJ(st.text || (S.texts.stretch || 'Stand up and wiggle for 30 seconds. Then press Continue.')))), btn('Continue', nextJr, 'primary')); }
 function jBreak(st) { show(h('h1', null, 'Break'), h('div', { class: 'card' }, para(TJ(st.text || S.texts.break))), h('div', { class: 'row' }, btn('Continue', nextJr, 'primary'), btn('Stop for now', async () => { await A.save.flush(S.n, true); showHomeJr('Saved. Come back whenever you like. The code works on any device.'); }, 'secondary'))); }
@@ -1916,10 +1933,17 @@ function jSubmit(st) {
 }
 async function jDone(st, r) {
   LS.del('pending'); A.save.reset(); S.hintTexts = {};
-  const sr = await A.api.call('state'); if (sr.ok) S.state = sr.state; const stt = S.state || {}, finalCore = stt.allDone || st.final;
+  const sr = await A.api.call('state'); if (sr.ok) S.state = sr.state; const stt = S.state || {};
+  if (S.practice && r.practice) {   // optional practice: no core messages, no race offer
+    const p = r.practice;
+    show(h('h1', null, 'Practice finished. Well done!'), h('div', { class: 'card practice-done' }, para('Maths: ' + p.maths.x + ' out of ' + p.maths.n + (p.science.n ? '. Science: ' + p.science.x + ' out of ' + p.science.n : '') + '.'), para(p.hints ? 'You used ' + p.hints + (p.hints === 1 ? ' hint.' : ' hints.') + ' Using hints is part of learning.' : 'You did it without any hints.'),
+      para(p.emailed ? 'Your worked solutions are on their way to your email inbox. They show every question, your answer, the right answer and the full working.' : 'Ask your parent if you would like the worked solutions.')), h('div', { class: 'row' }, btn('Back to start', () => showHomeJr(), 'primary')));
+    return;
+  }
+  const finalCore = stt.allDone || st.final;
   const raceCard = (st.sitting === 6 || stt.allDone) && stt.sittings && stt.sittings.some(x => x.optional && x.access.allowed && x.status !== 'locked') ? h('div', { class: 'card' }, h('h2', null, 'One more part, if you want it'), para(TJ(S.texts.race_offer || '')), btn('Go to Race mode', () => startSittingJr(stt.sittings.find(x => x.optional).n), 'primary')) : null;
   show(h('h1', null, finalCore ? 'All done. Well done!' : 'Sitting ' + st.sitting + ' is finished'),
-    h('div', { class: 'card' }, finalCore ? para('You finished all the sittings, ' + (S.name || '') + '. Your parent has the reports and will choose when to share yours with you.') : para('Thank you. Your answers are saved. Your parent has been told. The next sitting is ready whenever you like. There is no waiting time.')), raceCard, h('div', { class: 'row' }, btn('Back to start', () => showHomeJr(), 'primary')));
+    h('div', { class: 'card' }, finalCore ? para('You finished all the sittings, ' + (S.name || '') + '. Your parent has the reports and will choose when to share yours with you.') : para('Thank you. Your answers are saved. Your parent has been told. The next sitting is ready whenever you like. There is no waiting time.'), r.solutionsEmailed ? para('The worked solutions for this sitting are on their way to your email inbox.') : null), raceCard, h('div', { class: 'row' }, btn('Back to start', () => showHomeJr(), 'primary')));
 }
 
 /* jr_report.js - the CHILD report page and the online solutions book (try again, hint, solution), and the demo-only sample parent report.
