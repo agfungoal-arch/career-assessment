@@ -165,6 +165,8 @@ body.junior .notice:empty{display:none}
 
 #busynote{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2937;color:#fff;padding:10px 16px;border-radius:999px;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s;z-index:1000}
 #busynote.show{opacity:1}
+.linkbtn{background:none;border:0;padding:0;margin-top:12px;color:#1d4ed8;text-decoration:underline;cursor:pointer;font:inherit;font-size:.95em}
+.lostbox{margin-top:12px;display:grid;gap:8px}
 
 </style>
 </head>
@@ -1174,7 +1176,19 @@ async function showAccess(msg) {
   const seniorCard = h('div', { class: 'card choice' }, h('h2', null, A.test ? 'New here?' : 'Career assessment, ages 14 to 18'), para('You will need an invite code from the practice. Registering takes about three minutes, then you do three sittings of about 40 minutes, on the same day or on different days.'), btn('Register to start', () => { A.test = 'senior'; setTheme(); showRegister(); }, 'primary'));
   const juniorCard = h('div', { class: 'card choice jr-choice' }, h('h2', null, A.test ? 'New here?' : 'Junior strengths and maths assessment, ages 10 to 13'), para('A parent or guardian registers the child, with an invite code from the practice. Then the child does six short sittings of puzzles, maths problems and questions about what they enjoy.'), btn('Register a child', () => { A.test = 'junior'; setTheme(); showRegisterJr(); }, 'primary'));
   const cards = A.test === 'junior' ? [juniorCard] : A.test === 'senior' ? [seniorCard] : [seniorCard, juniorCard];
-  const resume = h('div', { class: 'card' }, h('h2', null, 'Already registered?'), h('label', { for: 'pass', class: 'lbl' }, 'Your resume code'), inp, h('p', { id: 'passhelp', class: 'hint' }, 'Four words, like word-word-word-word. Capitals and dashes do not matter. It works on any device.'), err, goBtn);
+  const lost = h('div', { class: 'lostbox', hidden: 'hidden' });
+  const lostLink = h('button', { type: 'button', class: 'linkbtn' }, 'Lost the code? Get a new one by email');
+  lostLink.addEventListener('click', () => {
+    lostLink.hidden = true; lost.hidden = false;
+    const em = h('input', { type: 'email', id: 'lostemail', autocomplete: 'email' }), out = h('p', { class: 'hint', role: 'status' }, '');
+    const send = btn('Email me a new code', async () => {
+      const v = em.value.trim(); if (!v) { out.textContent = 'Please type the email address used to register.'; return; }
+      send.disabled = true; send.textContent = 'Sending...'; const r = await A.api.call('recover', { email: v }); send.disabled = false; send.textContent = 'Email me a new code';
+      out.textContent = r.message || (r.ok ? 'Done. Please check your email.' : errText(r));
+    }, 'secondary');
+    lost.replaceChildren(h('label', { for: 'lostemail', class: 'lbl' }, 'Email address used to register (the child\'s or the parent\'s)'), em, send, out); em.focus();
+  });
+  const resume = h('div', { class: 'card' }, h('h2', null, 'Already registered?'), h('label', { for: 'pass', class: 'lbl' }, 'Your resume code'), inp, h('p', { id: 'passhelp', class: 'hint' }, 'Four words, like word-word-word-word. Capitals and dashes do not matter. It works on any device.'), err, goBtn, lostLink, lost);
   show(h('h1', null, A.test === 'junior' ? (A.brand.name || 'Junior assessment') : A.brand.name), A.test === 'junior' ? h('p', { class: 'poc' }, 'A guidance tool for finding strengths and next steps. Not a school test, not a diagnosis and not an intelligence test.') : h('p', { class: 'poc' }, 'Proof of concept. Not for clinical or commercial use. An unvalidated guidance tool: not a diagnosis and not an IQ test. Use it with a professional.'),
     A.test ? null : h('p', { class: 'hint' }, 'Please choose the test that fits.'), h('div', { class: 'grid2' }, cards, resume), extra);
   inp.focus();
@@ -1220,13 +1234,13 @@ function showRegister(prefill) {
     h('details', { class: 'card' }, h('summary', null, 'Privacy notice'), para(A.brand.privacy || 'Your answers are stored privately by the practice.'), para('This is a proof of concept. It is an unvalidated guidance tool, not a diagnosis, to be used with professional interpretation.')));
   const submit = btn('Register and get my resume code', null, 'primary', { type: 'submit' });
   const back = btn('Back', () => showAccess(), 'secondary');
-  form.append(h('div', { class: 'row' }, submit, back));
+  const bottomErr = h('p', { class: 'error', role: 'alert' }, ''); form.append(bottomErr, h('div', { class: 'row' }, submit, back));
   const val = () => { const o = {}; Object.keys(ids).forEach(k => (o[k] = ids[k].value.trim())); return o; };
   const upd = () => { const a = Number(ids.age.value); const minor = a && a < 18; consentBox.hidden = !(minor); };
   const validate = o => {
     const e = {}; const age = Number(o.age); const mail = x => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x);
     if (o.fullName.length < 2) e.fullName = 'Please enter your full name.'; if (!o.firstName) e.firstName = 'Please enter the name you like to be called.';
-    if (!(age >= 14 && age <= 19 && age % 1 === 0)) e.age = 'Age must be a whole number from 14 to 19.'; if (!o.year) e.year = 'Please enter your school year or grade.';
+    if (!(age >= 14 && age <= 19 && age % 1 === 0)) e.age = (age >= 10 && age <= 13) ? 'This test is for ages 14 to 19. For ages 10 to 13, please use the junior assessment: ' + location.origin + '/?test=junior' : 'Age must be a whole number from 14 to 19.'; if (!o.year) e.year = 'Please enter your school year or grade.';
     if (!o.curriculum) e.curriculum = 'Please choose a curriculum.'; if (!o.country) e.country = 'Please enter the country you live in.';
     if (o.studentEmail && !mail(o.studentEmail)) e.studentEmail = 'That email address does not look right.';
     if (age < 18 && o.parentName.length < 2) e.parentName = 'A parent or guardian name is needed for under-18s.';
@@ -1237,7 +1251,7 @@ function showRegister(prefill) {
   };
   const paint = e => {
     Object.keys(ids).concat(['consent']).forEach(k => { const m = document.getElementById('f_' + k + '_e'); if (m) m.textContent = e[k] || ''; const c = k === 'consent' ? consent : ids[k]; if (c) c.setAttribute('aria-invalid', e[k] ? 'true' : 'false'); });
-    const keys = Object.keys(e); summary.textContent = keys.length ? 'Please fix ' + keys.length + (keys.length === 1 ? ' answer' : ' answers') + ' below.' : '';
+    const keys = Object.keys(e); summary.textContent = keys.length ? 'Please fix ' + keys.length + (keys.length === 1 ? ' answer' : ' answers') + ' below.' : ''; if (typeof bottomErr !== 'undefined') bottomErr.textContent = summary.textContent ? summary.textContent + ' The first one is highlighted above.' : '';
     if (keys.length) { const first = keys[0] === 'consent' ? consent : ids[keys[0]]; summary.focus(); setTimeout(() => first && first.focus(), 50); }
   };
   form.addEventListener('submit', async ev => {
@@ -1245,7 +1259,7 @@ function showRegister(prefill) {
     submit.disabled = true; submit.textContent = 'Registering...';
     const r = await A.api.call('register', { invite: o.invite || '', reg: { fullName: o.fullName, firstName: o.firstName, age: Number(o.age), year: o.year, curriculum: o.curriculum, school: o.school, country: o.country, nationality: o.nationality, studentEmail: o.studentEmail, parentName: o.parentName, parentEmail: o.parentEmail, consent: consent.checked, referredBy: o.referredBy } });
     submit.disabled = false; submit.textContent = 'Register and get my resume code';
-    if (!r.ok) { if (r.error === 'invalid' && r.fields) { paint(r.fields); return; } if (r.error === 'bad_invite') { paint({ invite: r.message }); return; } summary.textContent = errText(r); summary.focus(); return; }
+    if (!r.ok) { if (r.error === 'invalid' && r.fields) { paint(r.fields); return; } if (r.error === 'bad_invite') { paint({ invite: r.message }); return; } summary.textContent = errText(r); bottomErr.textContent = errText(r); summary.focus(); return; }
     S.reg = { firstName: o.firstName, fullName: o.fullName, age: Number(o.age), year: o.year, curriculum: o.curriculum, country: o.country, nationality: o.nationality };
     showCode(r);
   });
@@ -1583,7 +1597,7 @@ function showRegisterJr(prefill) {
     h('fieldset', { class: 'card', 'aria-describedby': 'consent-intro' }, h('legend', null, 'Your consent'), h('p', { id: 'consent-intro' }, cj.intro || ''), ticks, consentErr, cj.notCollected ? h('p', { class: 'hint' }, cj.notCollected) : null),
     h('details', { class: 'card' }, h('summary', null, 'Privacy notice'), para(A.brand.privacy || 'Your child\'s answers are stored privately by the practice.'), para('This is a guidance tool for finding strengths and next steps. It is not a diagnosis and not an intelligence test.')));
   const submit = btn('Register and get the resume code', null, 'primary', { type: 'submit' }), back = btn('Back', () => showAccess(), 'secondary');
-  form.append(h('div', { class: 'row' }, submit, back));
+  const bottomErr = h('p', { class: 'error', role: 'alert' }, ''); form.append(bottomErr, h('div', { class: 'row' }, submit, back));
   const val = () => { const o = {}; Object.keys(ids).forEach(k => (o[k] = ids[k].value.trim())); return o; };
   const validate = o => {
     const e = {}, mail = x => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x), age = Number(o.age);
@@ -1597,7 +1611,7 @@ function showRegisterJr(prefill) {
   };
   const paint = e => {
     Object.keys(ids).concat(['consent']).forEach(k => { const m = document.getElementById('f_' + k + '_e'); if (m) m.textContent = e[k] || ''; if (ids[k]) ids[k].setAttribute('aria-invalid', e[k] ? 'true' : 'false'); });
-    const keys = Object.keys(e); summary.textContent = keys.length ? 'Please fix ' + keys.length + (keys.length === 1 ? ' answer' : ' answers') + ' below.' : '';
+    const keys = Object.keys(e); summary.textContent = keys.length ? 'Please fix ' + keys.length + (keys.length === 1 ? ' answer' : ' answers') + ' below.' : ''; if (typeof bottomErr !== 'undefined') bottomErr.textContent = summary.textContent ? summary.textContent + ' The first one is highlighted above.' : '';
     if (keys.length) { summary.focus(); setTimeout(() => { const f = ids[keys[0]] || ticks[0].querySelector('input'); f && f.focus(); }, 50); }
   };
   form.addEventListener('submit', async ev => {
@@ -1605,7 +1619,7 @@ function showRegisterJr(prefill) {
     submit.disabled = true; submit.textContent = 'Registering...';
     const r = await A.api.call('register', { invite: o.invite, test: 'junior', reg: { firstName: o.firstName, age: Number(o.age), year: o.year, schoolInUk: o.schoolInUk, studentEmail: o.studentEmail, parentName: o.parentName, parentEmail: o.parentEmail, timeMultiplier: o.timeMultiplier, readAloud: o.readAloud, consentTicks: ticks.map(l => l.querySelector('input').checked) } });
     submit.disabled = false; submit.textContent = 'Register and get the resume code';
-    if (!r.ok) { if (r.error === 'invalid' && r.fields) { paint(r.fields); return; } if (r.error === 'bad_invite') { paint({ invite: r.message }); return; } summary.textContent = errText(r); summary.focus(); return; }
+    if (!r.ok) { if (r.error === 'invalid' && r.fields) { paint(r.fields); return; } if (r.error === 'bad_invite') { paint({ invite: r.message }); return; } summary.textContent = errText(r); bottomErr.textContent = errText(r); summary.focus(); return; }
     A.test = 'junior'; S.name = r.name; showCodeJr(r);
   });
   show(h('h1', null, 'Register your child'), para('This page is for the parent or guardian. Registering takes about three minutes. Your child does six short sittings on days that suit you. Each one is about 30 to 45 minutes.', 'hint'), form);
