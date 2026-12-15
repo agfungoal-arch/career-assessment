@@ -172,6 +172,60 @@ body.junior .notice:empty{display:none}
 .practice-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.75rem}
 .practice-done{border-left:6px solid #2e7d32}
 
+/* ===== UPDATE 3: the level game. Summit trail theme: navy ink, alpine teal, gold stars, a little coral. System fonts only (single-file site). ===== */
+body.junior{--navy:#10243e;--teal:#0b7476;--teal-d:#085456;--gold:#f2b705;--gold-d:#8a6500;--coral:#c4411d;--snow:#f4f8fb;--rock:#dfe9ef}
+.gamebar{margin:.5rem 0 1rem}
+.gchips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
+.gchip{background:var(--navy);color:#fff;border-radius:16px;padding:.55rem .9rem;display:flex;flex-direction:column;line-height:1.25;border-bottom:4px solid var(--gold)}
+.gchip-k{font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;opacity:.9}.gchip-v{font-size:1.5rem;font-weight:800}.gchip-s{font-size:.85rem;opacity:.9}
+.gchip.streak{border-bottom-color:var(--coral)}
+.beat{margin:.6rem 0 0;font-weight:700;color:var(--navy)}
+.mapsec h2{margin-bottom:.1rem}
+.trail-scroll{overflow-x:auto;border-radius:22px;border:2px solid var(--navy);background:linear-gradient(#dff1f6,#f4f8fb 60%,#e6efe2);-webkit-overflow-scrolling:touch}
+.trail{position:relative;min-width:640px;aspect-ratio:10/8.2;margin:0 auto}
+.trail-svg{position:absolute;inset:0;width:100%;height:100%}
+.trail-svg .ridge{fill:#c5d6df}.trail-svg .snow{fill:#fff}
+.trail-svg .trail-bed{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-width:14px}
+.trail-svg .trail-line{fill:none;stroke:var(--navy);stroke-width:3px;stroke-dasharray:2 9;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.camp{position:absolute;transform:translate(-50%,-50%);width:68px;min-height:68px;border-radius:50%;border:3px solid var(--navy);background:#fff;color:var(--navy);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;line-height:1.05;box-shadow:0 3px 0 var(--navy)}
+.camp-n{font-size:1.35rem;font-weight:800}
+.camp-stars{position:absolute;bottom:-1.25rem;font-size:1rem;color:var(--gold-d);text-shadow:0 0 0 #fff;white-space:nowrap;background:#fff;border-radius:10px;padding:0 .3rem;border:1px solid var(--navy);line-height:1.2}
+.camp-lock,.camp-flag{position:absolute;bottom:-1.2rem;font-size:.78rem;font-weight:700;background:#fff;border:1px solid var(--navy);border-radius:10px;padding:0 .35rem;line-height:1.25;color:var(--navy);white-space:nowrap}
+.camp-open{background:var(--teal);color:#fff}.camp-open.current{background:var(--gold);color:var(--navy);animation:campPulse 2.2s ease-in-out infinite}
+.camp-done{background:var(--navy);color:#fff}
+.camp-locked,.camp-soon{background:var(--rock);color:#41525f;border-style:dashed;box-shadow:none}
+.camp.picked{outline:4px solid var(--coral);outline-offset:3px}
+.camp:focus-visible{outline:4px solid #ffbf47;outline-offset:3px}
+@keyframes campPulse{0%,100%{box-shadow:0 3px 0 var(--navy),0 0 0 0 rgba(242,183,5,.7)}50%{box-shadow:0 3px 0 var(--navy),0 0 0 12px rgba(242,183,5,0)}}
+@media (prefers-reduced-motion:reduce){.camp-open.current{animation:none}}
+.levelpanel{border-top:0;margin-top:2.2rem}
+.lvhead{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;justify-content:space-between}
+.lvmeta{display:flex;gap:1rem;align-items:center;font-weight:700}
+.stars{color:var(--gold-d);letter-spacing:.1em;font-size:1.3rem}.stars.big{font-size:2.2rem}
+.rulebox{background:var(--snow);border:2px solid var(--teal);border-radius:16px;padding:.4rem 1.1rem;margin:.8rem 0}
+.rulebox ul{margin:.3rem 0;padding-left:1.2rem}.rulebox li{margin:.25rem 0}
+.rulebox .warn-neg{margin:.3rem 0 .5rem;padding:.35rem .7rem;border-left:6px solid var(--coral);background:#fff;font-weight:700;color:var(--navy)}
+.corecard{border:2px solid var(--navy);border-radius:18px;background:#fff;margin:1.5rem 0;padding:.2rem 1rem}
+.corecard summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:.2rem 1rem;justify-content:space-between;padding:.7rem 0;font-weight:800;color:var(--navy);font-size:1.2rem;min-height:48px}
+.corecard.is-done summary .core-s{color:var(--ok)}.corecard .core-s{font-weight:600}
+.powerups{border:2px solid var(--line);border-radius:18px;background:#fff;margin:1.2rem 0;padding:.2rem 1rem}
+.powerups summary{cursor:pointer;font-weight:800;padding:.7rem 0;color:var(--navy);font-size:1.2rem;min-height:48px}
+.pu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem}
+.badges{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.6rem}
+.badge{border-radius:14px;padding:.5rem .8rem;border:2px solid var(--line);display:flex;flex-direction:column}
+.badge.got{background:#fff6d6;border-color:var(--gold)}.badge.todo{opacity:.75;border-style:dashed}
+.badge-n{font-weight:800;color:var(--navy)}.badge-d{font-size:.95rem}
+.bigscore{font-size:1.8rem;font-weight:800;color:var(--navy);margin:.2rem 0}
+.card.pb,.card.levelwin,.card.newbadges{border-color:var(--gold);background:#fff9e2}
+.card.levelwin{text-align:center}
+.timer.over{color:var(--coral)}.softnote.overtime{border-color:var(--coral)}
+.recbox{margin:.8rem 0}.recbar{height:12px;border-radius:8px;background:var(--rock);margin:.7rem 0;overflow:hidden}.recfill{height:100%;width:0;background:var(--coral)}
+.recplay{width:100%;max-width:420px;margin:.5rem 0}
+.commnote{border-left:6px solid var(--teal)}
+textarea.ownwords{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:.6rem}
+.passage{background:var(--snow);border-left:6px solid var(--teal);margin:.6rem 0;padding:.5rem 1rem}
+@media (max-width:760px){.camp{width:60px;min-height:60px}}
+
 </style>
 </head>
 <body>
@@ -266,7 +320,7 @@ const LS = {
   del(k) { try { localStorage.removeItem(this.key(k)); } catch (e) { } }
 };
 A.save = {
-  pending: {}, extra: {}, step: null, timer: null, busy: false, sectionId: null, vis: 0, closedSection: null,
+  pending: {}, extra: {}, step: null, timer: null, busy: false, sectionId: null, vis: 0, closedSection: null, keepVis: false,
   /** Queue answers; they are written to the cache at once and to the server within about a second. */
   put(id, rec, n) {
     this.pending[id] = rec;
@@ -288,7 +342,7 @@ A.save = {
     return r;
   },
   retry(n) { clearTimeout(this.timer); this.fails = (this.fails || 0) + 1; this.timer = setTimeout(() => { this.flush(n, true); }, Math.min(30000, 2000 * this.fails)); },
-  reset() { this.pending = {}; this.extra = {}; this.step = null; this.sectionId = null; this.vis = 0; }
+  reset() { this.pending = {}; this.extra = {}; this.step = null; this.sectionId = null; this.vis = 0; this.keepVis = false; }
 };
 function setSaving(on) { const e = document.getElementById('saving'); if (e) { e.textContent = on ? 'Saving...' : 'Saved'; } }
 window.addEventListener('online', () => { A.save.flush(A.S.n, true); });
@@ -302,7 +356,7 @@ A.para = {
       if (document.visibilityState === 'hidden') { this.tabAways++; this.hiddenAt = Date.now(); if (A.S.n) A.save.flush(A.S.n, true); }
       else if (this.hiddenAt) { this.hiddenMs += Date.now() - this.hiddenAt; this.hiddenAt = null; }
     });
-    window.addEventListener('pagehide', () => { if (A.S.n && !A.demo && A.cfg.serverUrl && Object.keys(A.save.pending).length) A.api.call('save', { n: A.S.n, answers: A.save.pending, step: A.save.step, para: this.snapshot(), sectionId: A.save.sectionId, vis: A.save.vis }, { keepalive: true, tries: 1 }); });
+    window.addEventListener('pagehide', () => { if (A.S.n && !A.demo && A.cfg.serverUrl && (Object.keys(A.save.pending).length || A.save.keepVis)) A.api.call('save', { n: A.S.n, answers: A.save.pending, step: A.save.step, para: this.snapshot(), sectionId: A.save.sectionId, vis: A.save.vis }, { keepalive: true, tries: 1 }); });
   }
 };
 A.deviceId = function () { return [navigator.userAgent.replace(/\d+(\.\d+)*/g, '').slice(0, 60), screen.width + 'x' + screen.height, Intl.DateTimeFormat().resolvedOptions().timeZone].join('|'); };
@@ -603,11 +657,63 @@ function makeItemJr(item, opt) {
     fs.append(...[h('legend', { class: 'q' }, item.prompt), item.warn_personal ? h('p', { class: 'notice' }, 'Your parent can read this. Please do not write your full name, your school or anything private. You can leave it blank.') : null, ta, cnt].filter(x => x != null));
     ta.addEventListener('input', () => { cnt.textContent = ta.value.length + ' / ' + max; onChange(ta.value); });
     getter = () => ta.value.trim() || null; setter = v => { ta.value = v || ''; cnt.textContent = ta.value.length + ' / ' + max; }; focusEl = ta;
+  } else if (t === 'own_words_text') {
+    // UPDATE 3: typed answer in the child's own words. Not marked. The parent and the practice read it (said plainly below).
+    const lo = item.min_words || 20, hi = item.max_words || 120, ta = h('textarea', { rows: 6, maxlength: hi * 12, id: name + '_ow', 'aria-describedby': name + '_owh', class: 'ownwords' }), cnt = h('p', { id: name + '_owh', class: 'hint wordcount', 'aria-live': 'polite' }, '');
+    const words = () => (ta.value.trim().match(/\S+/g) || []).length;
+    const upd = () => { const w = words(); cnt.textContent = w + (w === 1 ? ' word' : ' words') + '. A good answer is about ' + lo + ' to ' + hi + ' words.' + (w && w < lo ? ' Can you add a little more?' : (w > hi ? ' That is plenty. You can stop here.' : '')); };
+    fs.append(...[h('legend', { class: 'q' }, item.prompt), item.passage ? h('blockquote', { class: 'passage' }, item.passage) : null, h('p', { class: 'notice commnote' }, 'This is not marked. Your parent and your teacher at the practice will read what you write, so it helps them to help you. Spelling does not matter.'), ta, cnt].filter(x => x != null));
+    ta.addEventListener('input', () => { upd(); skipped = false; fs.classList.remove('skipped'); onChange(getter()); }); upd();
+    getter = () => ta.value.trim() || null; setter = v => { ta.value = v || ''; upd(); }; focusEl = ta;
+  } else if (t === 'audio_record') {
+    const rec = audioRecorder(item, name, onChange); fs.append(...rec.nodes); getter = rec.get; setter = rec.set; focusEl = rec.focusEl;
   } else {
     return makeItem(item, opt);   // shared types (matrix_svg and cubes handled above)
   }
   if (opt.skip) fs.append(h('button', { type: 'button', class: 'skip', onclick: () => { skipped = true; setter(null); fs.classList.add('skipped'); fs.querySelectorAll('input[type=radio]').forEach(r => (r.checked = false)); onChange('__skip'); } }, 'Skip this question'));
   return { el: fs, get: getter, set: v => { setter(v); }, setExtra: e => fs._setExtra && fs._setExtra(e), extras: () => extraGet(), isSkipped: () => skipped, focus: () => (focusEl || fs.querySelector('input,button') || fs).focus() };
+}
+
+// ---------------------------------------------------------------------------------------------- UPDATE 3: the voice recorder (audio_record)
+/** Records 10 to 20 seconds with MediaRecorder, lets the child listen and record again, then sends it to the server (action uploadAudio, base64, size limited).
+ *  iPad Safari records audio/mp4 (AAC), other browsers webm/ogg: the first type the browser can make is used. No microphone or no MediaRecorder: a plain message, the child can skip. */
+function audioRecorder(item, name, onChange) {
+  const MIN = (item.min_s || 10) * 1000, MAX = (item.max_s || 20) * 1000; let value = null, blob = null, mime = '', durMs = 0, stream = null, mr = null, chunks = [], t0 = 0, tick = null, busy = false, webText = '', sr = null, url = null;
+  const can = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  const status = h('p', { class: 'recstatus', role: 'status', 'aria-live': 'polite' }, ''), meter = h('div', { class: 'recbar', 'aria-hidden': 'true' }, h('div', { class: 'recfill' })), player = h('audio', { controls: true, class: 'recplay', hidden: true, 'aria-label': 'Listen to your recording' });
+  const bRec = btn('Start recording', () => start(), 'primary'), bStop = btn('Stop', () => stop(), 'secondary'), bKeep = btn('Keep this recording', () => keep(), 'primary'), bAgain = btn('Record again', () => reset(true), 'secondary');
+  [bStop, bKeep, bAgain].forEach(b => (b.hidden = true));
+  const nodes = [h('legend', { class: 'q' }, item.prompt), h('p', { class: 'notice commnote' }, 'This is not marked. Your parent and your teacher at the practice will listen to your recording. Speak for ' + (MIN / 1000) + ' to ' + (MAX / 1000) + ' seconds. You can listen and record again.')];
+  if (!can) { nodes.push(h('p', { class: 'notice', role: 'status' }, 'This device cannot record sound in the browser. That is fine: press "Skip this question" below and carry on.')); return { nodes, get: () => null, set: () => { }, focusEl: null }; }
+  nodes.push(h('div', { class: 'recbox' }, h('div', { class: 'row tight' }, bRec, bStop, bKeep, bAgain), meter, status, player));
+  const pickMime = () => { const c = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus']; for (const m of c) { try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (e) { } } return ''; };
+  function reset(again) { if (url) { URL.revokeObjectURL(url); url = null; } blob = null; player.hidden = true; player.removeAttribute('src'); bKeep.hidden = bAgain.hidden = bStop.hidden = true; bRec.hidden = false; meter.firstChild.style.width = '0%'; status.textContent = again ? 'Ready when you are.' : ''; if (again) { value = null; onChange(null); } }
+  async function start() {
+    if (busy) return; status.textContent = 'Asking for the microphone...';
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { status.textContent = 'The microphone is not allowed. Ask your parent to allow it for this page, or skip this question.'; return; }
+    const m = pickMime(); try { mr = m ? new MediaRecorder(stream, { mimeType: m }) : new MediaRecorder(stream); } catch (e) { mr = new MediaRecorder(stream); }
+    mime = (mr.mimeType || m || 'audio/webm').split(';')[0]; chunks = []; webText = '';
+    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); }; mr.onstop = onStopped;
+    const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR && !iOS) { try { sr = new SR(); sr.lang = 'en-GB'; sr.continuous = true; sr.interimResults = false; sr.onresult = ev => { for (let i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) webText += ev.results[i][0].transcript + ' '; }; sr.onerror = () => { }; sr.start(); } catch (e) { sr = null; } }   // a backup transcript only; the server never trusts it for marks
+    mr.start(); t0 = Date.now(); bRec.hidden = true; bStop.hidden = false; bKeep.hidden = bAgain.hidden = true; player.hidden = true;
+    tick = setInterval(() => { const el = Date.now() - t0; meter.firstChild.style.width = Math.min(100, 100 * el / MAX) + '%'; status.textContent = 'Recording... ' + Math.floor(el / 1000) + ' s'; if (el >= MAX) stop(); }, 200);
+  }
+  function stop() { if (!mr || mr.state === 'inactive') return; clearInterval(tick); durMs = Date.now() - t0; try { mr.stop(); } catch (e) { } try { sr && sr.stop(); } catch (e) { } stream && stream.getTracks().forEach(x => x.stop()); }
+  function onStopped() {
+    blob = new Blob(chunks, { type: mime }); url = URL.createObjectURL(blob); player.src = url; player.hidden = false; bStop.hidden = true; bKeep.hidden = bAgain.hidden = false;
+    status.textContent = durMs < 2500 ? 'That was very short. Record again, or keep it.' : (durMs < MIN ? 'Nice. Next time try to speak for about ' + (MIN / 1000) + ' seconds. Listen, then keep it or record again.' : 'Listen to it, then keep it or record again.');
+  }
+  function b64(b) { return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1] || ''); fr.onerror = rej; fr.readAsDataURL(b); }); }
+  async function keep() {
+    if (!blob || busy) return; busy = true; bKeep.disabled = bAgain.disabled = true; status.textContent = 'Saving your recording...';
+    try {
+      const data = await b64(blob), r = await A.api.call('uploadAudio', { n: A.S.n, itemId: item.id, data, mime, durationMs: durMs, webTranscript: webText.trim().slice(0, 1500) });
+      if (r && r.ok) { value = r.v; status.textContent = 'Saved. Well done!'; bKeep.hidden = true; onChange(value); } else status.textContent = (r && r.message) || 'The recording could not be saved. Try again, or skip this question.';
+    } catch (e) { status.textContent = 'The recording could not be saved. Try again, or skip this question.'; }
+    busy = false; bKeep.disabled = bAgain.disabled = false;
+  }
+  return { nodes, get: () => value, set: v => { value = v || null; if (v) status.textContent = 'Your recording is saved. You can record again if you like.'; }, focusEl: bRec };
 }
 
 /** Three-face confidence question for the maths sections. Returns {el, get(), set()}. */
@@ -1639,10 +1745,11 @@ function showCodeJr(r) {
 }
 
 // ---------------------------------------------------------------------------------------------- home
-async function showHomeJr(note) {
-  setSittingMode(false); S.n = null; A.save.reset();
+async function showHomeJr(note, level) {
+  setSittingMode(false); S.n = null; S.lvl = null; A.save.reset();
   const r = await A.api.call('state'); if (r.ok) S.state = r.state;
   const st = S.state; S.mult = st.multiplier || 1; S.name = st.name || S.name;
+  if (st.game && st.game.levels) return showGameHome(note, level);   // UPDATE 3: the level map; without state.game (old server, demo) the old layout below is used
   const sits = st.sittings.filter(x => !x.optional || x.access.allowed || x.status === 'locked');
   const cards = sits.map(x => {
     let line, action = null;
@@ -1679,6 +1786,8 @@ async function startSittingJr(n) {
   const local = LS.get('pending', {}); Object.keys(local).forEach(id => { S.answers[id] = local[id]; A.save.pending[id] = local[id]; });
   setSittingMode(true);
   let i = 0; if (r.lastStep) { const k = S.steps.findIndex(x => x.id === r.lastStep); if (k >= 0) i = k; }
+  S.lvl = r.level || null; if (S.lvl) S.lvl.t0 = Date.now() - 0;
+  if (S.lvl) return levelBriefing(S.lvl, () => gotoStepJr(i), !!r.lastStep);   // the clock and the rule, before the first question
   gotoStepJr(i);
 }
 const BONUS = 'bonus_if_A_lt_6';
@@ -1760,7 +1869,7 @@ function jBlock(st) {
     const els = group.map(id => { const item = S.items[id], prev = S.answers[id], e = makeItemJr(item, { skip: st.kind === 'block' && item.type !== 'text_open_short' || (item.skippable && item.type !== 'text_open_short'), hideStem: false }); if (prev) { if (prev.skipped) e.el.classList.add('skipped'); else e.set(prev.v); } return e; });
     const msg = h('p', { class: 'notice', role: 'alert' }, '');
     const cont = btn(k + 1 < screens.length ? 'Continue' : 'Finish this part', () => {
-      const unanswered = els.filter((e, j) => e.get() === null && !e.isSkipped() && S.items[group[j]].type !== 'text_open_short');
+      const unanswered = els.filter((e, j) => e.get() === null && !e.isSkipped() && !/^(text_open_short|audio_record|own_words_text)$/.test(S.items[group[j]].type));
       if (unanswered.length && !cont.dataset.warned && st.kind === 'block') { cont.dataset.warned = '1'; msg.textContent = unanswered.length + (unanswered.length > 1 ? ' are' : ' is') + ' blank. That is fine. Press the button again to carry on, or answer first.'; unanswered[0].focus(); return; }
       const rt = Math.round(performance.now() - t0);
       els.forEach((e, j) => { const id = group[j], v = e.get(); A.save.put(id, v === null ? { v: null, skipped: true, rt, scr: group.length } : { v, rt, scr: group.length }); });
@@ -1785,11 +1894,18 @@ async function rSectionJr(st, opts) {
   const answers = Object.assign({}, r.answers); Object.keys(S.answers).forEach(id => { if (byId[id] && !answers[id]) answers[id] = S.answers[id]; });
   Object.assign(S.hintsUsed, r.hints || {});
   const voided = new Set(r.voided || []);
+  const lvl = S.lvl && S.lvl.timed && S.lvl.timerMs ? Object.assign(S.lvl, r.lvl ? { elapsedMs: r.lvl.elapsedMs, timerMs: r.lvl.timerMs } : {}) : null, lvBase = lvl ? Math.max(0, (lvl.elapsedMs || 0) - (r.visibleMs || 0)) : 0; let lvOver = false, lvWarned = false;
   const isAns = id => { const a = answers[id]; return !!a && !a.skipped && a.v !== null && a.v !== undefined && a.v !== ''; };
   const isSkip = id => !!answers[id] && !!answers[id].skipped;
   const useReview = !!def.review, useConf = !!def.conf, showHint = !!def.hints, race = mode === 'timed';
-  let vis = r.visibleMs || 0, limit = (def.limitSec || 0) * 1000 * mult, softShown = vis >= limit, paused = false, over = false, cur = null, raf = 0, itemTick = null, endAt = Date.now() + r.remainingMs, hideClock = false;
-  A.save.sectionId = sid; A.save.vis = vis;
+  let vis = r.visibleMs || 0, limit = (def.limitSec || 0) * 1000 * mult, softShown = vis >= limit || !!lvl, paused = false, over = false, cur = null, raf = 0, itemTick = null, endAt = Date.now() + r.remainingMs, hideClock = false;
+  A.save.sectionId = sid; A.save.vis = vis; A.save.keepVis = !!lvl;
+  // LEVEL CLOCK (review 50). 1) Time away from the page counts, up to LV_AWAY_CAP per spell: switching to another tab or app with a question on screen no longer stops the
+  // clock, while a real break (lid closed, away for dinner) costs at most 5 minutes. 2) A save every 30 s while the page is open, and one when the page closes, so a reload
+  // can no longer roll the clock back to the last answer.
+  const LV_AWAY_CAP = 5 * 60000; let lvHidden = null, lvBeat = 0;
+  const onLvVis = () => { if (!lvl || paused || over) return; if (document.visibilityState === 'hidden') lvHidden = Date.now(); else if (lvHidden) { vis += Math.min(Math.max(0, Date.now() - lvHidden), LV_AWAY_CAP); lvHidden = null; A.save.vis = vis; tickTimer(); } };
+  if (lvl) document.addEventListener('visibilitychange', onLvVis);
   const timer = h('div', { class: 'timer', role: 'timer', 'aria-live': 'off' }), counter = h('div', { class: 'counter' }), area = h('div', { class: 'area' });
   const clockBtn = race ? btn('Hide clock', () => { hideClock = !hideClock; clockBtn.textContent = hideClock ? 'Show clock' : 'Hide clock'; tickTimer(); }, 'secondary small') : null;
   const pauseBtn = race ? btn('Pause', () => doPause(), 'secondary small') : null;
@@ -1799,6 +1915,9 @@ async function rSectionJr(st, opts) {
   const setBar = () => { const n = doneCount(); bar.setAttribute('aria-valuenow', n); bar.firstChild.style.width = Math.round(100 * n / total) + '%'; };
   function tickTimer() {
     if (race) { const left = endAt - Date.now(); timer.textContent = hideClock ? 'Clock hidden' : mmss(left); if (left <= 0 && !paused && !over) timeUp(); return; }
+    if (lvl) { const lft = lvl.timerMs - (lvBase + vis); timer.textContent = lft > 0 ? 'Clock ' + mmss(lft) + ' left' : 'Past the timer: half marks'; timer.classList.toggle('over', lft <= 0);
+      if (lft <= 0 && !lvOver) { lvOver = true; timer.setAttribute('aria-live', 'polite'); const bx = h('div', { class: 'card softnote overtime', role: 'status' }, para('The timer has run out. Nothing stops you: keep going. Answers you save from now on earn half marks.'), btn('OK', () => bx.remove(), 'secondary small')); area.prepend(bx); announce('The timer has run out. You can keep going. Answers now earn half marks.'); }
+      else if (lft > 0 && lft <= 60000 && !lvWarned) { lvWarned = true; announce('One minute left on the clock.'); } return; }
     const left = limit - vis;
     timer.textContent = left > 0 ? 'About ' + Math.ceil(left / 60000) + ' min is the guide' : (noClose ? 'Take your time' : (vis < limit + (r.extraMs || 0) ? 'Extra time' : 'Time is up'));
   }
@@ -1806,12 +1925,12 @@ async function rSectionJr(st, opts) {
   const ticker = setInterval(() => {
     if (paused || over) return;
     if (soft) {
-      if (document.visibilityState === 'visible') { vis += 250; A.save.vis = vis; }
+      if (document.visibilityState === 'visible') { vis += 250; A.save.vis = vis; if (lvl && ++lvBeat % 120 === 0) A.save.flush(S.n); }
       tickTimer(); if (vis >= limit && !softShown) { softShown = true; softPrompt(); }
       if (!noClose && vis >= limit + (r.extraMs || 0)) timeUp();      // only sections that do not carry noAutoClose can ever be closed by the clock
     } else tickTimer();
   }, 250);
-  function cleanup() { clearInterval(ticker); clearInterval(itemTick); cancelAnimationFrame(raf); }
+  function cleanup() { clearInterval(ticker); clearInterval(itemTick); cancelAnimationFrame(raf); if (lvl) document.removeEventListener('visibilitychange', onLvVis); A.save.keepVis = false; }
   async function finish(close) { over = true; cleanup(); if (close) A.save.closedSection = sid; await A.save.flush(S.n, true); A.save.sectionId = null; }
   async function timeUp() {
     if (over) return; if (cur && cur.get() !== null) record(cur.item, cur.get(), false);
@@ -1828,6 +1947,7 @@ async function rSectionJr(st, opts) {
     const ex = cur && cur.item === item && cur.extras ? cur.extras() : {};
     const rec = skipped ? { v: null, skipped: true, rt: S.itemMs[item.id], scr: 1 } : Object.assign({ v, rt: S.itemMs[item.id], scr: 1 }, ex);
     if (!skipped && cur && cur.item === item && cur.fa) rec.fa = cur.fa; if (!skipped && cur && cur.conf && cur.conf.get()) rec.conf = cur.conf.get();
+    if (lvl) rec.vt = Math.round(lvBase + vis);   // visible time in this sitting when the answer was saved: the server decides half marks from it
     A.save.put(item.id, rec); answers[item.id] = rec; setBar();
   }
   async function doPause() {
@@ -1934,6 +2054,7 @@ function jSubmit(st) {
 async function jDone(st, r) {
   LS.del('pending'); A.save.reset(); S.hintTexts = {};
   const sr = await A.api.call('state'); if (sr.ok) S.state = sr.state; const stt = S.state || {};
+  if (r.game && r.game.sitting) { S.lvl = null; return gameDone(st, r); }
   if (S.practice && r.practice) {   // optional practice: no core messages, no race offer
     const p = r.practice;
     show(h('h1', null, 'Practice finished. Well done!'), h('div', { class: 'card practice-done' }, para('Maths: ' + p.maths.x + ' out of ' + p.maths.n + (p.science.n ? '. Science: ' + p.science.x + ' out of ' + p.science.n : '') + '.'), para(p.hints ? 'You used ' + p.hints + (p.hints === 1 ? ' hint.' : ' hints.') + ' Using hints is part of learning.' : 'You did it without any hints.'),
@@ -1944,6 +2065,169 @@ async function jDone(st, r) {
   const raceCard = (st.sitting === 6 || stt.allDone) && stt.sittings && stt.sittings.some(x => x.optional && x.access.allowed && x.status !== 'locked') ? h('div', { class: 'card' }, h('h2', null, 'One more part, if you want it'), para(TJ(S.texts.race_offer || '')), btn('Go to Race mode', () => startSittingJr(stt.sittings.find(x => x.optional).n), 'primary')) : null;
   show(h('h1', null, finalCore ? 'All done. Well done!' : 'Sitting ' + st.sitting + ' is finished'),
     h('div', { class: 'card' }, finalCore ? para('You finished all the sittings, ' + (S.name || '') + '. Your parent has the reports and will choose when to share yours with you.') : para('Thank you. Your answers are saved. Your parent has been told. The next sitting is ready whenever you like. There is no waiting time.'), r.solutionsEmailed ? para('The worked solutions for this sitting are on their way to your email inbox.') : null), raceCard, h('div', { class: 'row' }, btn('Back to start', () => showHomeJr(), 'primary')));
+}
+
+/* jr_game.js - UPDATE 3: the level game. The summit trail map of 25 camps, the level panel, the core assessment card, the briefing with the clock rule,
+ * the sitting clock (never cuts the child off), the game done screen and "Your power-ups". Renders ONLY from what the server already returned (state.game, getSitting.level, submit.game).
+ * No keys, solutions or level content are in this file. Without state.game (old server, demo) the home screen falls back to the old layout. */
+'use strict';
+const GAME = { sel: 0 };
+const NEG_WARNING = 'From the next level there may be negative marking, so be careful.';
+const STAR = '★', STAR_O = '☆';
+const starsText = n => STAR.repeat(n) + STAR_O.repeat(3 - n);
+const mins = ms => Math.max(1, Math.round(ms / 60000));
+function starsEl(n, cls) { return h('span', { class: 'stars ' + (cls || ''), role: 'img', 'aria-label': n + (n === 1 ? ' star' : ' stars') + ' out of 3' }, h('span', { 'aria-hidden': 'true' }, starsText(n))); }
+
+/** The rule of a level in plain words, for the briefing and the level panel. */
+function ruleBox(lv, timerMin, panel) {
+  const timed = !!lv.timed, neg = Number(lv.negative) || 0, items = [], L = lv.n || lv.level || 1;
+  if (!timed) items.push(h('li', null, h('strong', null, 'No timer. '), 'Take your time. Hints are there when you want them.'));
+  else {
+    items.push(h('li', null, h('strong', null, 'The clock: '), (panel ? 'each sitting has its own clock' + (panel === 'cards' ? ' (the time is on each card below)' : '') + '.' : 'about ' + (timerMin ? timerMin + ' minutes' : 'a set time') + ' for this sitting.') + ' You can see it all the time. It keeps going if you switch to another tab or app. It never stops you: you can always carry on.'));
+    items.push(h('li', null, h('strong', null, 'After the timer: '), 'answers you save after the clock runs out earn half marks. You can still finish every question.'));
+  }
+  if (neg > 0) items.push(h('li', null, h('strong', null, 'Negative marking: '), 'a wrong multiple-choice answer loses ' + Math.round(neg * 100) + '% of that question\'s marks' + (timed ? ' (half of that if you answer after the timer)' : '') + '. A blank answer scores 0, and number answers never lose marks. If you are really not sure, it is fine to skip.'));
+  else if (L >= 2) items.push(h('li', null, h('strong', null, 'No negative marking '), 'in this level. A wrong answer scores 0.'));
+  return h('div', { class: 'rulebox', role: 'group', 'aria-label': 'The rules of this level' }, h('ul', null, items), h('p', { class: 'warn-neg' }, NEG_WARNING));
+}
+
+// ---------------------------------------------------------------------------------------------- the summit trail map
+/** A winding trail: 5 camps a row, rows go up the mountain, level 1 at the bottom. Camps are real buttons placed on top of the SVG path. */
+function trailPoints() {
+  const pts = []; for (let L = 1; L <= 25; L++) { const row = Math.floor((L - 1) / 5), col = (L - 1) % 5, c = row % 2 === 0 ? col : 4 - col; pts.push({ x: 10 + c * 20, y: 90 - row * 18 - Math.sin(c * 1.3 + row) * 2.2 }); }
+  return pts;
+}
+function levelMap(g, onPick) {
+  const pts = trailPoints();
+  const smooth = pts.map((p, i) => i ? 'L ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) : 'M ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' ');
+  const bg = s('svg', { class: 'trail-svg', viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' },
+    s('path', { class: 'ridge', d: 'M0 100 L0 62 L12 46 L22 56 L38 24 L50 42 L64 12 L76 36 L88 20 L100 40 L100 100 Z' }),
+    s('path', { class: 'snow', d: 'M32 33 L38 24 L44 34 L38 31 Z M58 22 L64 12 L70 24 L64 20 Z M83 28 L88 20 L93 29 L88 26 Z' }),
+    s('path', { class: 'trail-bed', d: smooth }), s('path', { class: 'trail-line', d: smooth }));
+  const wrap = h('div', { class: 'trail', role: 'group', 'aria-label': 'The level map: 25 camps up the mountain' }, bg);
+  g.levels.forEach((lv, i) => {
+    const p = pts[i], st = lv.status, cur = lv.n === g.current && st === 'open', pick = lv.n === GAME.sel;
+    const label = 'Level ' + lv.n + (lv.name && lv.name !== 'Level ' + lv.n ? ', ' + lv.name : '') + ': ' + (st === 'done' ? 'complete, ' + lv.stars + (lv.stars === 1 ? ' star, ' : ' stars, ') + lv.points + ' points' : st === 'open' ? (lv.done ? lv.done + ' of 6 sittings done' : 'open, ready to start') : st === 'soon' ? 'coming soon' : 'locked, finish level ' + (lv.n - 1) + ' first');
+    wrap.append(h('button', { type: 'button', class: 'camp camp-' + st + (cur ? ' current' : '') + (pick ? ' picked' : ''), style: 'left:' + p.x + '%;top:' + p.y + '%', 'aria-label': label, 'aria-pressed': String(pick), dataset: { level: lv.n, state: st }, onclick: () => onPick(lv.n) },
+      h('span', { class: 'camp-n', 'aria-hidden': 'true' }, lv.n),
+      st === 'done' ? h('span', { class: 'camp-stars', 'aria-hidden': 'true' }, starsText(lv.stars)) : (st === 'locked' || st === 'soon') ? h('span', { class: 'camp-lock', 'aria-hidden': 'true' }, st === 'soon' ? 'soon' : 'locked') : h('span', { class: 'camp-flag', 'aria-hidden': 'true' }, lv.done + '/6')));
+  });
+  return h('div', { class: 'trail-scroll' }, wrap);
+}
+
+// ---------------------------------------------------------------------------------------------- bars and cards
+function gameBar(g) {
+  const chip = (k, v, sub, cls) => h('div', { class: 'gchip ' + (cls || '') }, h('span', { class: 'gchip-k' }, k), h('span', { class: 'gchip-v' }, v), sub ? h('span', { class: 'gchip-s' }, sub) : null);
+  const best = g.bests && g.bests.sitting, lbest = g.bests && g.bests.level;
+  const pc = v => (Math.round(Number(v) * 10) / 10) + '%';   // personal bests are shares of the points, so sittings with different maximums compare fairly
+  const beat = best ? 'Your best sitting so far: ' + pc(best.pct) + ' of the points (level ' + best.L + ').' + (best.pct >= 100 ? ' A full score!' : ' Can you beat it?') + (lbest ? ' Your best level: level ' + lbest.n + ', ' + pc(lbest.pct) + ' of the points.' : '') : 'Finish a sitting to set your first personal best.';
+  return h('section', { class: 'gamebar', 'aria-label': 'Your game progress' },
+    h('div', { class: 'gchips' }, chip('Day streak', g.streak + (g.streak === 1 ? ' day' : ' days'), g.studiedToday ? 'done today' : (g.streak ? 'play today to keep it' : 'play today to start one'), 'streak'), chip('Points', String(g.points), 'all levels', 'pts'),
+      chip('Levels done', g.levelsDone + ' of 25', null, 'lv'), chip('Badges', String(g.badges.length), 'of ' + g.badgeCatalog.length, 'bd')), h('p', { class: 'beat', role: 'status' }, beat));
+}
+function coreCard(st) {
+  const sits = st.sittings.filter(x => !x.optional || x.access.allowed || x.status === 'locked'), core = sits.filter(x => !x.optional), done = core.length && core.every(x => x.status === 'locked');
+  const cards = sits.map(x => {
+    let line, action = null;
+    if (x.status === 'locked') line = 'Finished.';
+    else if (x.access.allowed) { line = x.lastStep ? 'In progress. Carry on when you are ready.' : (x.optional ? 'Optional. Ready when you are.' : 'Ready.'); action = btn(x.lastStep ? 'Carry on with ' + x.title : 'Start ' + x.title, () => startSittingJr(x.n), 'primary'); }
+    else if (x.access.reason === 'previous') line = 'Opens after the one before it is finished.';
+    else line = 'Not open right now. Ask your parent.';
+    return h('li', { class: 'card sit' + (x.status === 'locked' ? ' done' : '') }, h('h3', null, (x.optional ? 'Extra: ' : 'Sitting ' + x.n + ': ') + x.title), para(line), action);
+  });
+  const nd = core.filter(x => x.status === 'locked').length;
+  return h('details', { class: 'corecard ' + (done ? 'is-done' : 'is-open'), open: (!done || sits.some(x => x.status !== 'locked' && x.access.allowed)) ? true : null },
+    h('summary', null, h('span', { class: 'core-t' }, 'The core assessment'), h('span', { class: 'core-s' }, done ? 'Completed' : nd + ' of ' + core.length + ' done. Available now')),
+    h('p', { class: 'hint' }, 'The core sittings are separate from the levels. The levels do not change them.'), h('ol', { class: 'sits' }, cards));
+}
+function sittingRows(L, lv, st) {
+  if (L === 1 && (st.practice || []).length) {
+    return (st.practice || []).map(x => {
+      let line, action = null; const sc = x.score;
+      if (x.status === 'locked') line = 'Finished.' + (sc ? ' Maths ' + sc.maths.x + ' out of ' + sc.maths.n + (sc.science.n ? ', science ' + sc.science.x + ' out of ' + sc.science.n : '') + '.' : '') + (x.emailed ? ' Your worked solutions were emailed to you.' : '');
+      else { line = x.started || x.lastStep ? 'In progress. Carry on when you are ready.' : 'Ready when you are.'; action = btn((x.started || x.lastStep ? 'Carry on with ' : 'Start ') + x.title, () => startSittingJr(x.n), 'primary'); }
+      return h('li', { class: 'card sit practice' + (x.status === 'locked' ? ' done' : ''), dataset: { practice: x.n } }, h('h3', null, x.title), para(line), action);
+    });
+  }
+  return (lv.sittings || []).map(x => {
+    let line, action = null;
+    if (x.status === 'locked') line = 'Finished. ' + (x.pts !== null && x.pts !== undefined ? x.pts + ' of ' + x.max + ' points' + (x.acc !== null ? ', ' + x.acc + '% right' : '') + (x.min ? ', ' + x.min + ' min' : '') + (x.late ? ', ' + x.late + ' after the timer' : '') + '.' : '');
+    else { line = (x.status === 'started' ? 'In progress. Carry on when you are ready.' : 'Ready when you are.') + (lv.timed && x.timerMin ? ' Timer: about ' + Math.round(x.timerMin) + ' min.' : ''); action = btn((x.status === 'started' ? 'Carry on with ' : 'Start ') + x.title, () => startSittingJr(x.n), 'primary'); }
+    return h('li', { class: 'card sit practice' + (x.status === 'locked' ? ' done' : ''), dataset: { practice: x.n, level: L } }, h('h3', null, x.title), para(line), action);
+  });
+}
+function weakCard(lv) {
+  const w = lv.weak; if (!w) return null;
+  let line, action = null; const r = w.result;
+  if (w.status === 'locked') line = 'Done.' + (r ? ' ' + r.right + ' of ' + r.items + ' right' + (r.easyN ? '. Easy ones: ' + r.easyRight + ' of ' + r.easyN : '') + '.' : '');
+  else if (!w.available) line = lv.done >= w.unlockedAt ? 'Not ready yet. It needs a few missed questions or spare questions to build from.' : 'Opens after ' + w.unlockedAt + ' sittings of this level are finished.';
+  else { line = 'A short round built from the topics you found tricky, plus a "slow down on the easy ones" challenge. Not timed.'; action = btn((w.status === 'started' ? 'Carry on with ' : 'Start ') + 'the Weak spots round', () => startSittingJr(w.n), 'primary'); }
+  return h('div', { class: 'card weakcard', dataset: { weak: lv.n } }, h('h3', null, 'Weak spots round'), para(line), action);
+}
+function levelPanel(g, st, L) {
+  const lv = g.levels[L - 1]; if (!lv) return null;
+  const head = h('div', { class: 'lvhead' }, h('h2', { id: 'practice-h' }, 'Level ' + L + (lv.name && lv.name !== 'Level ' + L ? ': ' + lv.name : '')),
+    h('div', { class: 'lvmeta' }, lv.status === 'done' ? [starsEl(lv.stars, 'big'), h('span', null, lv.points + ' points'), lv.accuracy !== null ? h('span', null, lv.accuracy + '% right') : null] : null));
+  const nx = g.levels[L];
+  const nextBtn = lv.status === 'done' && nx && nx.status === 'open' ? h('div', { class: 'card nextlv' }, h('p', null, h('strong', null, 'Level ' + (L + 1) + ' is open.')), btn('Go to level ' + (L + 1), () => { GAME.sel = L + 1; drawGameHome(); }, 'primary')) : null;
+  const body = [];
+  if (lv.status === 'locked') body.push(h('div', { class: 'card locked-card' }, h('p', null, 'This level opens when all 6 sittings of level ' + (L - 1) + ' are finished.')), ruleBox(lv, 0, 'locked'));
+  else if (lv.status === 'soon') body.push(h('div', { class: 'card locked-card' }, h('p', null, 'This level is still being built. It will open here when it is ready.')));
+  else { const t0 = (lv.sittings || [])[0]; body.push(ruleBox(lv, t0 && t0.timerMin ? Math.round(t0.timerMin) : 0, 'cards'), h('ol', { class: 'sits practice-list' }, sittingRows(L, lv, st)), weakCard(lv), nextBtn); }
+  return h('section', { class: 'practice-area levelpanel', 'aria-labelledby': 'practice-h', dataset: { level: L } }, head, lv.status === 'open' ? para(lv.done + ' of 6 sittings finished. ' + (!nx ? 'Finish all 6 to reach the summit.' : nx.ready ? 'Finish all 6 and the next level opens straight away.' : 'Finish all 6 to complete this level. Level ' + (L + 1) + ' is still being built and will open here when it is ready.'), 'hint') : null, body);
+}
+function powerUps(g) {
+  const p = g.powerups || { strengths: [], train: [], tips: [] };
+  const bd = g.badgeCatalog.map(b => { const got = g.badges.some(x => x.id === b.id); return h('li', { class: 'badge ' + (got ? 'got' : 'todo') }, h('span', { class: 'badge-n' }, b.name), h('span', { class: 'badge-d' }, b.desc), h('span', { class: 'sr-only' }, got ? ' (earned)' : ' (not yet)')); });
+  return h('details', { class: 'powerups' }, h('summary', null, 'Your power-ups and badges'),
+    h('div', { class: 'pu-grid' }, h('div', { class: 'card' }, h('h3', null, 'Your strengths'), p.strengths.length ? h('ul', null, p.strengths.map(x => h('li', null, x))) : para('Play a few more sittings and your strengths show up here.')),
+      h('div', { class: 'card' }, h('h3', null, 'Train next'), p.train.length ? h('ul', null, p.train.map(x => h('li', null, x))) : para('Nothing to train yet.')),
+      h('div', { class: 'card' }, h('h3', null, 'Tips for you'), (p.tips || []).length ? h('ul', null, p.tips.map(x => h('li', null, h('strong', null, x.title + '. '), x.text))) : para('Tips appear after a few sittings.'))),
+    h('h3', null, 'Badges'), h('ul', { class: 'badges' }, bd));
+}
+
+// ---------------------------------------------------------------------------------------------- home
+let GAME_NOTE = '';
+function drawGameHome() {
+  const st = S.state, g = st.game; if (!GAME.sel || GAME.sel < 1 || GAME.sel > 25) GAME.sel = g.current;
+  const pick = n => { GAME.sel = n; drawGameHome(); setTimeout(() => { const t = document.querySelector('.levelpanel h2'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: false }); } }, 0); };
+  const rel = st.released ? h('div', { class: 'card' }, h('h2', null, 'Your report is ready'), para('Your parent has shared it with you.'), btn('Read my report', showChildReport, 'primary')) : null;
+  show(h('h1', null, 'Hello' + (S.name ? ' ' + S.name : '') + '!'), GAME_NOTE ? h('p', { class: 'notice', role: 'status' }, GAME_NOTE) : null, rel, st.allDone && !st.released ? h('div', { class: 'card' }, h('h2', null, 'All done'), para('You finished all the sittings. Your parent has your reports and will choose when to share yours with you.')) : null, gameBar(g),
+    h('section', { class: 'mapsec', 'aria-labelledby': 'map-h' }, h('h2', { id: 'map-h' }, 'Your mountain'), para('25 levels up to the summit. Pick a camp to see its sittings. Finish all 6 sittings of a level and the next one opens straight away. Camps marked "soon" are still being built.', 'hint'), levelMap(g, pick)),
+    levelPanel(g, st, GAME.sel), coreCard(st), powerUps(g),
+    para('Sittings can be on different days or on the same day. Take breaks when you want them.', 'hint'),
+    btn('Sign out', () => { S.pass = null; try { sessionStorage.removeItem('ca_pass' + (A.demo ? '_d' : '')); } catch (e) { } showAccess(); }, 'link'));
+  GAME_NOTE = '';
+}
+function showGameHome(note, level) { GAME_NOTE = note || ''; GAME.sel = level || 0; drawGameHome(); }
+
+// ---------------------------------------------------------------------------------------------- briefing, clock and done screen
+/** Before a level sitting: the clock and the rule, in plain words. */
+function levelBriefing(lv, go, resuming) {
+  const tmin = lv.timerMs ? mins(lv.timerMs) : 0;
+  show(h('h1', null, lv.weak ? 'Weak spots round' : 'Level ' + lv.level + ', sitting ' + lv.k), h('div', { class: 'card briefing' }, h('h2', null, lv.name || ('Level ' + lv.level)), ruleBox(lv, tmin), lv.weak ? para('This round is built from your own tricky topics. Easy questions count too: slow down and read them twice.') : null),
+    h('div', { class: 'row' }, btn(resuming ? 'Carry on' : 'Start', go, 'primary')));
+}
+function gameDone(st, r) {
+  const g = r.game, sit = g.sitting || {}, lv = g.level || {}, nodes = [], notes = [];
+  if (sit.late) notes.push(sit.late + (sit.late === 1 ? ' answer was' : ' answers were') + ' saved after the timer, so ' + (sit.late === 1 ? 'it earned' : 'they earned') + ' half marks.');
+  if (sit.neg) notes.push('Wrong multiple-choice answers lost ' + (Math.round(sit.neg * 100) / 100) + ' points in total.');
+  nodes.push(h('div', { class: 'card gdone' }, h('h2', null, g.weak ? 'Weak spots round finished' : 'Sitting finished'), h('p', { class: 'bigscore' }, sit.pts + ' out of ' + sit.max + ' points, ' + sit.acc + '% right'),
+    h('p', null, 'Time: ' + (sit.min ? Math.round(sit.min) + ' min' : 'under a minute') + (sit.timerMin ? ' (timer ' + Math.round(sit.timerMin) + ' min)' : '') + '. Hints used: ' + (sit.hints || 0) + '.'), notes.map(x => para(x, 'hint'))));
+  const pc = v => (Math.round(Number(v) * 10) / 10) + '%', hasPrev = sit.prevBest !== null && sit.prevBest !== undefined;
+  if (sit.newBest) nodes.push(h('div', { class: 'card pb', role: 'status' }, h('strong', null, 'New personal best! '), 'You earned ' + pc(sit.pct) + ' of the points. Your old best was ' + pc(sit.prevBest) + '.'));
+  else if (!g.weak && hasPrev) nodes.push(h('div', { class: 'card', role: 'status' }, 'This sitting: ' + pc(sit.pct) + ' of the points. Your best sitting so far is ' + pc(sit.prevBest) + '.' + (sit.pct >= sit.prevBest ? ' You matched your best!' : ' Every sitting is a new chance to beat it.')));
+  if (g.weak && g.weak.easyN) nodes.push(h('div', { class: 'card' }, h('strong', null, 'Easy ones: '), g.weak.easyRight + ' of ' + g.weak.easyN + ' right. ' + (g.weak.easyRight === g.weak.easyN ? 'Perfect care.' : 'Read each one twice.')));
+  if (g.streak) nodes.push(h('p', { class: 'streakline', role: 'status' }, 'Day streak: ' + g.streak + (g.streak === 1 ? ' day.' : ' days in a row.')));
+  if ((g.newBadges || []).length) nodes.push(h('div', { class: 'card newbadges', role: 'status' }, h('h3', null, 'New ' + (g.newBadges.length === 1 ? 'badge' : 'badges') + '!'), h('ul', { class: 'badges' }, g.newBadges.map(b => h('li', { class: 'badge got' }, h('span', { class: 'badge-n' }, b.name))))));
+  const complete = !g.weak && lv.complete, goNext = complete && lv.next && lv.nextReady;
+  if (complete) nodes.push(h('div', { class: 'card levelwin', role: 'status' }, h('h2', null, 'Level ' + lv.n + ' complete!'), starsEl(lv.stars, 'big'), h('p', null, lv.points + ' points, ' + lv.accuracy + '% right.'),
+    lv.next ? (lv.nextReady ? h('p', null, h('strong', null, 'Level ' + lv.next + ' is open.')) : h('p', null, 'Level ' + lv.next + ' is still being built. It will open on your map when it is ready.')) : h('p', null, 'You finished every level!'), lv.summaryEmailed ? para('An email with your summary is on its way.', 'hint') : null));
+  else if (!g.weak) nodes.push(h('p', { class: 'hint' }, 'Level ' + lv.n + ': ' + lv.done + ' of 6 sittings finished.'));
+  const back = btn(goNext ? 'Go to level ' + lv.next : 'Back to the map', () => showHomeJr(null, goNext ? lv.next : lv.n), 'primary');
+  const old = S.practice && r.practice ? h('div', { class: 'card practice-done' }, para('Maths: ' + r.practice.maths.x + ' out of ' + r.practice.maths.n + (r.practice.science.n ? '. Science: ' + r.practice.science.x + ' out of ' + r.practice.science.n : '') + '.'), para(r.practice.hints ? 'You used ' + r.practice.hints + (r.practice.hints === 1 ? ' hint.' : ' hints.') + ' Using hints is part of learning.' : 'You did it without any hints.'),
+    para(r.practice.emailed ? 'Your worked solutions are on their way to your email inbox. They show every question, your answer, the right answer and the full working.' : 'Ask your parent if you would like the worked solutions.')) : (r.solutionsEmailed ? para('The worked solutions for this sitting are on their way to your email inbox.') : null);
+  show(h('h1', null, g.weak ? 'Well done!' : 'Sitting finished. Well done!'), ...nodes, old, h('div', { class: 'row' }, back));
 }
 
 /* jr_report.js - the CHILD report page and the online solutions book (try again, hint, solution), and the demo-only sample parent report.
